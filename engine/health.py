@@ -37,6 +37,15 @@ def url_key(url):
     return hashlib.sha1(url.strip().encode("utf-8")).hexdigest()[:16]
 
 
+def stream_key(url, headers=None):
+    """Yay?n adresi ve HTTP ba?l?klar?n?n birlikte kimli?i."""
+    normalized = sorted((key.lower().strip(), value.strip())
+                        for key, value in (headers or {}).items())
+    if not normalized:
+        return url_key(url)
+    return url_key(json.dumps([url.strip(), normalized], ensure_ascii=False))
+
+
 def _load(path):
     try:
         with open(path, encoding="utf-8") as f:
@@ -68,12 +77,18 @@ class UrlState:
     def __init__(self, path=None):
         self.path = path or C.URL_STATE
         self.data = _load(self.path).get("urls", {})
+        for key, record in list(self.data.items()):
+            if record.get("url") and key == url_key(record["url"]):
+                variant = stream_key(record["url"], record.get("headers"))
+                if variant != key:
+                    self.data.setdefault(variant, record)
+                    del self.data[key]
 
-    def get(self, url):
-        return self.data.get(url_key(url))
+    def get(self, url, headers=None):
+        return self.data.get(stream_key(url, headers))
 
     def ensure(self, ch):
-        k = url_key(ch.url)
+        k = stream_key(ch.url, ch.headers)
         rec = self.data.get(k)
         if rec is None:
             rec = self.data[k] = {"url": ch.url, "first_seen": now_ts(), "runs": [],
@@ -84,8 +99,8 @@ class UrlState:
                     "armored": bool(ch.armored), "seen": now_ts()})
         return rec
 
-    def quarantined(self, url, t=None):
-        rec = self.get(url)
+    def quarantined(self, url, t=None, headers=None):
+        rec = self.get(url, headers)
         return bool(rec and rec.get("q_until", 0) > (t or now_ts()))
 
     def record(self, ch, p):
@@ -123,11 +138,11 @@ class UrlState:
         return [r for r in self.data.values() if r.get("last_ok", 0) >= lim
                 or (include_blocked and r.get("status") == "blocked")]
 
-    def prune(self, live_urls):
+    def prune(self, live_urls, live_keys=None):
         """Uzun süredir ölü ve hiçbir kaynakta artık görünmeyen adresleri unut."""
         drop = [k for k, r in self.data.items()
                 if r.get("fails_row", 0) >= C.FORGET_AFTER_FAILS and not r.get("armored")
-                and r.get("url") not in live_urls]
+                and (k not in live_keys if live_keys is not None else r.get("url") not in live_urls)]
         for k in drop:
             del self.data[k]
         return len(drop)

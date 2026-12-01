@@ -5,6 +5,7 @@ Akış:  topla → ayrıştır → temizle → kimlik ver → test (hızlı → 
 """
 import logging
 import os
+import re
 import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as FutTimeout
@@ -15,7 +16,7 @@ from . import site_providers
 from . import budget
 from . import config as C
 from .fetch import get_json, get_text
-from .health import SourceState, UrlState, geo_grace
+from .health import SourceState, UrlState, geo_grace, stream_key
 
 log = logging.getLogger("build")
 
@@ -90,11 +91,21 @@ def _apply_identity(reg, c, source_is_tr=False):
 def fetch_source(item):
     url, kind = item
     txt = get_text(url, timeout=C.HTTP_TIMEOUT)
-    if not txt or "#EXTINF" not in txt.upper():
+    if not txt:
         return url, kind, None
+    txt = txt.lstrip("\ufeff")
     if any(m in txt[:200000] for m in C.OWN_OUTPUT_MARKERS):
         log.info("Kendi çıktımızın kopyası, atlandı: %s", url)
         return url, "own", []
+    if re.search(r"^\s*#EXT-X-(?:STREAM-INF|TARGETDURATION|MEDIA-SEQUENCE|I-FRAME-STREAM-INF|PART-INF):",
+                 txt, re.MULTILINE | re.IGNORECASE):
+        name = sources.filbox_channel_name(url)
+        if not name:
+            return url, kind, []
+        group = "Filbox" if "/filbox/world/" in url else "Filbox TR"
+        return url, kind, [parse.Channel(name, url, group=group, source=url)]
+    if not re.search(r"^\s*#EXTINF:", txt, re.MULTILINE | re.IGNORECASE):
+        return url, kind, None
     return url, kind, parse.parse(txt, source=url)
 
 
@@ -132,11 +143,12 @@ def gather(reg, opts, st, src_state, url_state, armor_urls):
         c.raw_name = c.name
     # Hafıza: kaynak listesi bu tur gelmese bile son günlerde sağlam olan adresleri tekrar dene.
     # Bunlar da aynı süzgeçlerden geçer (yabancı / radyo / şifreli adresler geri gelmez).
-    have = {c.url.strip() for c in pool}
+    have = {stream_key(c.url, c.headers) for c in pool}
     for rec in url_state.recent_good(include_blocked=not opts.fetch_sources):
         u = rec.get("url", "")
         srcu = rec.get("source") or "memory"
-        if (not u or u in have or rec.get("armored") or not rec.get("name")
+        key = stream_key(u, rec.get("headers"))
+        if (not u or key in have or rec.get("armored") or not rec.get("name")
                 or sources.excluded(srcu) or sources.foreign_path(srcu)):
             continue
         c = parse.Channel(name=rec["name"], url=u, logo=rec.get("logo", ""), group="",
@@ -144,9 +156,9 @@ def gather(reg, opts, st, src_state, url_state, armor_urls):
         c.raw_name = c.name
         c.alive = "memory"
         pool.append(c)
-        have.add(u)
+        have.add(key)
     # Kardeş sunucu adayları (TRT medya↔live, Turkuvaz turknet↔trkvz …)
-    sib = siblings.expand(list(pool), have)
+    sib = siblings.expand(list(pool), {c.url.strip() for c in pool})
     pool.extend(sib)
     st.from_siblings = len(sib)
     st.raw = len(pool)
@@ -167,14 +179,14 @@ def gather(reg, opts, st, src_state, url_state, armor_urls):
                  for c in refined}
     out, seen = [], set(armor_urls)
     for c in refined:
-        u = c.url.strip()
-        if u in seen:
+        key = stream_key(c.url, c.headers)
+        if key in seen:
             continue
         known = known_map[id(c)]
         if not reg.tr_relevant(c, known, c.source in tr_strong):
             st.filtered["foreign"] += 1
             continue
-        seen.add(u)
+        seen.add(key)
         out.append(c)
         if c.alive == "memory":
             st.from_memory += 1
@@ -197,7 +209,7 @@ def prioritize(cands, reg, url_state, src_state, limit):
         return cands
 
     def k(c):
-        rec = url_state.get(c.url) or {}
+        rec = url_state.get(c.url, c.headers) or {}
         return ((3 if reg.is_known(c.cid) else 0)
                 + 2 * src_state.quality(c.source)
                 + (rec.get("score", 40) / 25.0)
@@ -385,20 +397,20 @@ def run(opts=None):
     reg = identity.load_registry(get_json if opts.fetch_sources else None)
 
     armor_block, armor = load_armor(reg)
-    armor_urls = {c.url.strip() for c in armor}
+    armor_urls = {stream_key(c.url, c.headers) for c in armor}
     cands = gather(reg, opts, st, src_state, url_state, armor_urls)
 
     # karantinadakileri bu tur test etme (zamanı gelince otomatik tekrar denenir)
     active = []
     for c in cands:
-        if url_state.quarantined(c.url):
+        if url_state.quarantined(c.url, headers=c.headers):
             st.quarantined += 1
         else:
             active.append(c)
     active = prioritize(active, reg, url_state, src_state, opts.max_test)
     to_test = armor + active
 
-    all_urls = {c.url for c in to_test}
+    live_keys = {stream_key(c.url, c.headers) for c in armor + cands}
     cut_sources = set()   # adreslerinden en az biri süre yüzünden test edilemeyen m3u kaynakları
     probes, tested = test_all(to_test, opts, st)
     if len(tested) < len(to_test):
@@ -432,7 +444,7 @@ def run(opts=None):
 
     fetch_args = (st.sources_ok, st.sources_total) if opts.fetch_sources else (None, None)
     st.publish, st.guard_reason = guard.check(healthy, *fetch_args)
-    st.pruned = url_state.prune(all_urls)
+    st.pruned = url_state.prune(set(), live_keys=live_keys)
 
     if opts.dry_run:
         log.info("Deneme modu: dosyalar yazılmadı. Sağlam kanal: %d", healthy)

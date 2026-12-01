@@ -31,6 +31,38 @@ log = logging.getLogger("sources")
 GH_RE = re.compile(r"^https?://(?:www\.)?github\.com/([^/\s]+)/([^/\s#?]+)(?:/(tree|blob|raw)/([^/\s]+)(/[^\s#?]*)?)?/?$", re.I)
 GIST_RE = re.compile(r"^https?://gist\.github(?:usercontent)?\.com/([^/\s]+)/([0-9a-f]{8,})", re.I)
 M3U_EXT = (".m3u", ".m3u8")
+FILBOX_SOURCE = "https://github.com/yaskar661-lgtm/stream/tree/main/filbox"
+_FILBOX_NAMES = {
+    "24tv": "24 TV", "ahaber": "A Haber", "akittv": "Akit TV", "anews": "A News",
+    "apara": "A Para", "aspor": "A Spor", "atvavrupa": "ATV Avrupa",
+    "beinsportshaber": "beIN Sports Haber", "benguturk": "Beng\u00fc T\u00fcrk",
+    "beyaz": "Beyaz TV", "cartoonnetworktr": "Cartoon Network T\u00fcrk\u00e7e",
+    "cartoonnetworkeng": "Cartoon Network \u0130ngilizce", "cnnturk": "CNN T\u00fcrk",
+    "ekoltv": "Ekol TV", "haberglobal": "Haber Global", "halktv": "Halk TV",
+    "kabetv": "Kabe TV", "kanal1": "Kanal 1", "kanal7": "Kanal 7", "kanald": "Kanal D",
+    "koytv": "K\u00f6y TV", "kozatv": "Koza TV", "liderhaber": "Lider Haber",
+    "minikacocuk": "Minika \u00c7ocuk", "show": "Show TV", "showturk": "Show T\u00fcrk",
+    "sifirtv": "S\u0131f\u0131r TV", "startv": "Star TV", "szc": "S\u00f6zc\u00fc TV",
+    "tarimturk": "Tar\u0131m T\u00fcrk", "telenews": "Tele News", "tgrtbelgesel": "TGRT Belgesel",
+    "tgrthaber": "TGRT Haber", "thturkhaber": "TH T\u00fcrk Haber", "trt1": "TRT 1",
+    "trtcocuk": "TRT \u00c7ocuk", "trthaber": "TRT Haber", "tv2": "teve2",
+    "tytturk": "TYT T\u00fcrk", "ulketv": "\u00dclke TV", "bextv": "BEX TV",
+}
+
+
+def filbox_channel_name(url):
+    parsed = urllib.parse.urlsplit(url)
+    path = urllib.parse.unquote(parsed.path).strip("/").split("/")
+    if parsed.hostname != "raw.githubusercontent.com" or path[:2] != ["yaskar661-lgtm", "stream"]:
+        return None
+    tail = path[5:] if path[2:4] == ["refs", "heads"] else path[3:]
+    if len(tail) < 2 or tail[0] != "filbox":
+        return None
+    stem, extension = os.path.splitext(tail[-1].lower())
+    if not stem or extension not in M3U_EXT:
+        return None
+    name = stem.removesuffix("hd")
+    return _FILBOX_NAMES.get(name, name.upper())
 
 
 SKIPPED = {"foreign": 0, "capped": 0}
@@ -84,7 +116,7 @@ def _list_jsdelivr(o, r, b):
     j = get_json(f"https://data.jsdelivr.com/v1/packages/gh/{o}/{r}@{_q(b)}?structure=flat")
     if not j:
         return None
-    return [f["name"].lstrip("/") for f in j.get("files", [])]
+    return [f["name"].lstrip("/") for f in j.get("files", [])] or None
 
 
 def _list_gh_tree(o, r, b):
@@ -92,6 +124,8 @@ def _list_gh_tree(o, r, b):
                  headers=gh_headers())
     if not j:
         return None
+    if j.get("truncated"):
+        log.warning("Incomplete GitHub tree: %s/%s (%s)", o, r, b)
     return [t["path"] for t in j.get("tree", []) if t.get("type") == "blob"]
 
 
@@ -118,7 +152,7 @@ def repo_m3u_urls(owner, repo, branch=None, subdir="", auto=False):
             n0 = len(picked)
             picked = [f for f in picked if not foreign_path(f)]
             SKIPPED["foreign"] += n0 - len(picked)
-            picked.sort(key=tr_path_score, reverse=True)
+            picked.sort(key=lambda f: (-tr_path_score(f), not f.lower().endswith(".m3u"), f))
             if len(picked) > C.MAX_FILES_PER_REPO:
                 SKIPPED["capped"] += len(picked) - C.MAX_FILES_PER_REPO
                 picked = picked[:C.MAX_FILES_PER_REPO]
@@ -178,23 +212,32 @@ def _search(url):
 
 def gh_search_repos():
     repos = {}
-    queries = [f"{t} pushed:>={_since()}" for t in C.SEARCH_TERMS] + \
-              [f"{t} pushed:>={_since()}" for t in C.TOPIC_SEARCH]
-    for q in queries:
-        if _search_over():
-            log.warning("Arama süresi doldu → depo araması %d sorguda kesildi", queries.index(q))
-            break
-        url = "https://api.github.com/search/repositories?" + urllib.parse.urlencode(
-            {"q": q, "sort": "updated", "order": "desc", "per_page": 40})
-        j = _search(url)
-        if not j:
-            continue
-        for it in j.get("items", []):
-            if it.get("archived") or it.get("fork") and not it.get("stargazers_count"):
-                continue
-            repos.setdefault(it["full_name"], (it["owner"]["login"], it["name"],
-                                               it.get("default_branch") or "main"))
-    return list(repos.values())[:C.MAX_REPOS]
+    since = _since()
+    queries = [f"{term} pushed:>={since}" for term in C.SEARCH_TERMS + C.TOPIC_SEARCH]
+    next_queries = []
+    for page in (1, 2):
+        for query in queries:
+            if _search_over() or len(repos) >= C.MAX_REPOS:
+                return list(repos.values())
+            params = {"q": query, "sort": "updated", "order": "desc",
+                      "per_page": 40, "page": page}
+            result = _search("https://api.github.com/search/repositories?"
+                             + urllib.parse.urlencode(params)) or {}
+            items = result.get("items", [])
+            if page == 1 and len(items) == 40 and result.get("total_count", 0) > 40:
+                next_queries.append(query)
+            for item in items:
+                if item.get("archived") or (item.get("fork") and not item.get("stargazers_count")):
+                    continue
+                repo = item["full_name"]
+                if excluded(f"https://github.com/{repo}"):
+                    continue
+                owner, name = repo.split("/", 1)
+                repos.setdefault(repo, (owner, name, item.get("default_branch") or "main"))
+                if len(repos) >= C.MAX_REPOS:
+                    return list(repos.values())
+        queries = next_queries
+    return list(repos.values())
 
 
 def gh_search_code():
@@ -288,17 +331,16 @@ def collect_all(search=True, source_state=None):
             add(lst, "manual")
     log.info("sources.txt: %d satır → %d m3u dosyası", len(manual), len(found))
     add(C.CURATED_SOURCES, "curated")
+    if FILBOX_SOURCE not in manual:
+        add(expand(FILBOX_SOURCE), "curated")
 
     if search and C.SEARCH_ENABLED:
         global _SEARCH_END
         t_search = time.time()
         _SEARCH_END = min(t_search + C.SEARCH_BUDGET_MIN * 60, budget.deadline() - 25 * 60)
-        repos = gh_search_repos()
-        forks = gh_fork_repos(source_state)
-        if forks:
-            log.info("Verimli depoların güncel fork'ları: %d", len(forks))
-            seen_r = {(o, r) for o, r, _ in repos}
-            repos += [f for f in forks if (f[0], f[1]) not in seen_r]
+        known = [(owner, repo, None) for owner, repo in top_repos(source_state, C.FORK_TRACK_TOP)]
+        repos = list({(o, r): (o, r, b) for o, r, b in
+                      known + gh_search_repos() + gh_fork_repos(source_state)}.values())
         log.info("GitHub aramasında %d depo bulundu, dosyalar listeleniyor...", len(repos))
         # Kod aramasına da süre kalsın: depo listeleme aramanın en fazla ~%75'i.
         list_end = t_search + (_SEARCH_END - t_search) * 0.75

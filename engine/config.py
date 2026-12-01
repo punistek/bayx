@@ -117,9 +117,9 @@ CODE_SEARCH_PER_PAGE = 100     # GitHub en fazla 100 verir (eskiden 30)
 FORK_TRACK_TOP   = _env_int("FORK_TRACK_TOP", 6)
 FORK_TRACK_MAX   = _env_int("FORK_TRACK_MAX", 30)    # depo başına en fazla fork
 
-RECENT_DAYS   = 45
+RECENT_DAYS   = _env_int("RECENT_DAYS", 90)
 MAX_REPOS     = _env_int("MAX_REPOS", 150)
-MAX_FILES_PER_REPO = _env_int("MAX_FILES_PER_REPO", 40)   # büyük depolarda TR'ye en yakın N dosya
+MAX_FILES_PER_REPO = _env_int("MAX_FILES_PER_REPO", 60)   # büyük depolarda TR'ye en yakın N dosya
 
 # Asla kaynak olarak kullanılmayacak depolar/adresler (kendi eski çıktıların, kopyaları).
 # Kendi deposu (GITHUB_REPOSITORY) ve içinde motor imzası olan her liste zaten otomatik dışlanır.
