@@ -14,39 +14,18 @@ from engine import config as C  # noqa: E402
 from engine.parse import Channel  # noqa: E402
 
 
-def test_sports_are_kept_and_paid_non_sports_are_filtered():
-    from engine.identity import Registry
-
-    for name in ["Baby TV", "Disney Junior", "Cine5", "BEIN MOVIES PREMIERE", "Exxen Film"]:
-        assert clean.is_paid(name), name
-    for name in ["TRT 1", "TRT Spor", "A Spor", "NTV", "Tay TV", "TV8,5", "HT Spor", "Show TV",
-                 "Beyaz TV", "TLC", "DMAX", "FB TV", "UFC NETWORK", "S Sport Plus"]:
-        assert not clean.is_paid(name), name
-
-    sports = {
-        "beIN SPORTS 1 HD": "beinsports1",
-        "Digiturk beIN Sports 2": "beinsports2",
-        "S Sport 2": "ssport2",
-        "S Sport+": "ssportplus",
-        "S Sport Plus": "ssportplus",
-        "tabii Spor 3": "tabiispor3",
-        "TIVIBU SPOR 2": "tivibuspor2",
-        "Exxen Sport": "exxenspor",
-        "SMART SPOR 1": "smartspor",
-    }
-    registry = Registry()
-    channels = [Channel(name, f"https://example.test/stream/{index}/index.m3u8")
-                for index, name in enumerate(sports)]
-    blocked = [
-        Channel("Disney Junior", "https://example.test/stream/disney.m3u8"),
-        Channel("beIN Sports 1", "https://example.test/live/user/password/123.ts"),
-    ]
-    stats = {}
-    result = clean.refine(channels + blocked, stats)
-    assert [registry.resolve(ch)[0] for ch in result] == list(sports.values())
-    assert stats == {"paid": 1, "credential": 1}
-    foreign = Channel("beIN Sports 1", "https://example.test/stream/fr.m3u8", tvg_id="BeinSports1.fr")
-    assert not registry.resolve(foreign)[1]
+def test_paid_channels_filtered():
+    for n in ["beIN SPORTS 1 HD", "S Sport Plus", "TIVIBU SPOR 2", "Exxen Spor", "SMART SPOR 1",
+              "UFC NETWORK", "Baby TV", "Disney Junior", "Cine5", "BEIN MOVIES PREMIERE"]:
+        assert clean.is_paid(n), n
+    for n in ["TRT 1", "TRT Spor", "A Spor", "NTV", "Tay TV", "TV8,5", "HT Spor", "Show TV",
+              "Beyaz TV", "TLC", "DMAX", "FB TV"]:
+        assert not clean.is_paid(n), n
+    st = {}
+    out = clean.refine([Channel("beIN SPORTS 1", "https://x.example/a.m3u8"),
+                        Channel("TRT 1", "https://y.example/b.m3u8")], st)
+    assert [c.url for c in out] == ["https://y.example/b.m3u8"]
+    assert st.get("paid") == 1
 
 
 def test_recent_repos_scan_nested_playlists_and_reuse_state(monkeypatch, tmp_path):

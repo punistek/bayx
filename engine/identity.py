@@ -99,35 +99,6 @@ CATALOG = [
     ("trtsporyildiz", "TRT Spor Yıldız", "TR-SPOR", ["trt spor 2", "trt spor yildiz"]),
     ("aspor", "A Spor", "TR-SPOR", []),
     ("beinsportshaber", "beIN Sports Haber", "TR-SPOR", ["bein haber"]),
-    ("beinsports", "beIN Sports", "TR-SPOR", ['bein sport', 'digiturk bein sports']),
-    ("beinsports1", "beIN Sports 1", "TR-SPOR", ['bein sport 1', 'be in sports 1', 'digiturk bein sports 1']),
-    ("beinsports2", "beIN Sports 2", "TR-SPOR", ['bein sport 2', 'be in sports 2', 'digiturk bein sports 2']),
-    ("beinsports3", "beIN Sports 3", "TR-SPOR", ['bein sport 3', 'be in sports 3', 'digiturk bein sports 3']),
-    ("beinsports4", "beIN Sports 4", "TR-SPOR", ['bein sport 4', 'be in sports 4', 'digiturk bein sports 4']),
-    ("beinsports5", "beIN Sports 5", "TR-SPOR", ['bein sport 5', 'be in sports 5', 'digiturk bein sports 5']),
-    ("beinsportsmax1", "beIN Sports Max 1", "TR-SPOR", ['bein max 1', 'bein sport max 1']),
-    ("beinsportsmax2", "beIN Sports Max 2", "TR-SPOR", ['bein max 2', 'bein sport max 2']),
-    ("ssport", "S Sport", "TR-SPOR", ['s sport 1', 's sports', 'ssports 1']),
-    ("ssport2", "S Sport 2", "TR-SPOR", ['s sports 2', 'ssports 2']),
-    ("ssportplus", "S Sport Plus", "TR-SPOR", ['s sports plus']),
-    ("tabiispor", "tabii Spor", "TR-SPOR", ['tabii spor ana kanal']),
-    ("tabiispor1", "tabii Spor 1", "TR-SPOR", ['tabii sport 1']),
-    ("tabiispor2", "tabii Spor 2", "TR-SPOR", ['tabii sport 2']),
-    ("tabiispor3", "tabii Spor 3", "TR-SPOR", ['tabii sport 3']),
-    ("tabiispor4", "tabii Spor 4", "TR-SPOR", ['tabii sport 4']),
-    ("tabiispor5", "tabii Spor 5", "TR-SPOR", ['tabii sport 5']),
-    ("tabiispor6", "tabii Spor 6", "TR-SPOR", ['tabii sport 6']),
-    ("tabiispor7", "tabii Spor 7", "TR-SPOR", ['tabii sport 7']),
-    ("tivibuspor", "Tivibu Spor", "TR-SPOR", ['tivibu spor 1']),
-    ("tivibuspor2", "Tivibu Spor 2", "TR-SPOR", []),
-    ("tivibuspor3", "Tivibu Spor 3", "TR-SPOR", []),
-    ("tivibuspor4", "Tivibu Spor 4", "TR-SPOR", []),
-    ("smartspor", "Smart Spor", "TR-SPOR", ['smart spor 1', 'd smart spor']),
-    ("smartspor2", "Smart Spor 2", "TR-SPOR", ['d smart spor 2']),
-    ("exxenspor", "Exxen Spor", "TR-SPOR", ['exxen sport']),
-    ("nbatv", "NBA TV", "TR-SPOR", ['nba tv tr']),
-    ("eurosport1", "Eurosport 1", "TR-SPOR", ['eurosport', 'eurosport 1 tr']),
-    ("eurosport2", "Eurosport 2", "TR-SPOR", ['eurosport 2 tr']),
     ("htspor", "HT Spor", "TR-SPOR", []),
     ("fbtv", "FB TV", "TR-SPOR", []),
     ("gstv", "GS TV", "TR-SPOR", []),
@@ -174,7 +145,7 @@ _FOREIGN_RE = re.compile(
 # ABD Bloomberg/Fox/Star...). Bunlar ancak Türkiye işareti varsa Türk kanalı sayılır.
 AMBIGUOUS = {"ntv", "startv", "showtv", "now", "tv8", "tv4", "tv5", "a2", "tlc", "dmax", "cartoonnetwork",
              "bloomberght", "tv24", "tv360", "cnbce", "powertv", "numberone", "spacetoon", "sportstv",
-             "flashtv", "birtv", "kanald", "kanal7", "atv", "nbatv", "eurosport1", "eurosport2"}
+             "flashtv", "birtv", "kanald", "kanal7", "atv"}
 # Türk yayıncı/CDN alan adları (adreste geçiyorsa güçlü Türkiye işareti)
 # Türk yayıncı/CDN alan adları. Uzun ve ayırt edici olanlar alt dize olarak aranır,
 # kısa olanlar (ciner, dogus, trt...) yalnızca alan adının TAM bir parçasıysa sayılır
@@ -246,8 +217,6 @@ def tr_evidence(ch):
 def key_of(name):
     """İsimden karşılaştırma anahtarı: 'TR: TRT-1 FHD' → 'trt1'."""
     k = fold(clean_name(name or ""))
-    if re.fullmatch(r"s\s*sports?\s*\+", k):
-        return "ssportplus"
     return re.sub(r"[^a-z0-9]+", "", k)
 
 
