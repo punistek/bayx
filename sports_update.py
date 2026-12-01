@@ -30,14 +30,14 @@ def main():
     matches = S.build(C.EPG_URLS, make_session(retries=2), now=now)
     if matches is None:
         logging.error("Hiçbir yayın akışı okunamadı; maclar.json değiştirilmedi.")
-        return 0
+        return 1
     canli = [m for m in matches if m["bas"] <= now < m["bit"]]
     logging.info("Bulunan maç: %d (şu an %d)", len(matches), len(canli))
-    for m in matches[:40]:
+    for m in canli[:40]:
         logging.info("  %s · %s · %s · %s", time.strftime("%d.%m %H:%M", time.localtime(m["bas"])),
                      m["kanal"], m["baslik"], m["lig"])
     if not a.dry_run:
-        S.write(a.out, matches, now)
+        S.write(a.out, canli, now)
     return 0
 
 
