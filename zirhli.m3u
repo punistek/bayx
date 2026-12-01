@@ -1,2 +1,115 @@
 https://79.76.50.223/get.php?username=iOS&password=SiNETECH&type=m3u_plus
 https://raw.githubusercontent.com/punistek/pars-web-config1/refs/heads/main/output/vavoo.m3u
+
+#EXTINF:-1 group-title="Filbox",24 TV HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/24tvhd.m3u8
+#EXTINF:-1 group-title="Filbox",360 HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/360hd.m3u8
+#EXTINF:-1 group-title="Filbox",a2 HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/a2hd.m3u8
+#EXTINF:-1 group-title="Filbox",A Haber HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/ahaberhd.m3u8
+#EXTINF:-1 group-title="Filbox",Akit TV HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/akittvhd.m3u8
+#EXTINF:-1 group-title="Filbox",A News HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/anewshd.m3u8
+#EXTINF:-1 group-title="Filbox",A Para HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/aparahd.m3u8
+#EXTINF:-1 group-title="Filbox",A Spor HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/asporhd.m3u8
+#EXTINF:-1 group-title="Filbox",ATV Avrupa
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/atvavrupa.m3u8
+#EXTINF:-1 group-title="Filbox",ATV HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/atvhd.m3u8
+#EXTINF:-1 group-title="Filbox",beIN Sports Haber
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/beinsportshaber.m3u8
+#EXTINF:-1 group-title="Filbox",Beng? T?rk HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/benguturkhd.m3u8
+#EXTINF:-1 group-title="Filbox",Beyaz TV HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/beyazhd.m3u8
+#EXTINF:-1 group-title="Filbox",Cartoon Network ?ngilizce
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/cartoonnetworkeng.m3u8
+#EXTINF:-1 group-title="Filbox",Cartoon Network T?rk?e
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/cartoonnetworktr.m3u8
+#EXTINF:-1 group-title="Filbox",CNN T?rk HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/cnnturkhd.m3u8
+#EXTINF:-1 group-title="Filbox",DMAX HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/dmaxhd.m3u8
+#EXTINF:-1 group-title="Filbox",Ekol TV HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/ekoltvhd.m3u8
+#EXTINF:-1 group-title="Filbox",GZT HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/gzthd.m3u8
+#EXTINF:-1 group-title="Filbox",Haber Global HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/haberglobalhd.m3u8
+#EXTINF:-1 group-title="Filbox",Habert?rk HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/haberturkhd.m3u8
+#EXTINF:-1 group-title="Filbox",Halk TV HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/halktvhd.m3u8
+#EXTINF:-1 group-title="Filbox",Kabe TV
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/kabetv.m3u8
+#EXTINF:-1 group-title="Filbox",Kanal 1 HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/kanal1hd.m3u8
+#EXTINF:-1 group-title="Filbox",Kanal 7 HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/kanal7hd.m3u8
+#EXTINF:-1 group-title="Filbox",Kanal D HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/kanaldhd.m3u8
+#EXTINF:-1 group-title="Filbox",K?y TV
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/koytv.m3u8
+#EXTINF:-1 group-title="Filbox",Koza TV HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/kozatvhd.m3u8
+#EXTINF:-1 group-title="Filbox",KRT HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/krthd.m3u8
+#EXTINF:-1 group-title="Filbox",Lider Haber HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/liderhaberhd.m3u8
+#EXTINF:-1 group-title="Filbox",Minika ?ocuk
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/minikacocuk.m3u8
+#EXTINF:-1 group-title="Filbox",NOW HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/nowhd.m3u8
+#EXTINF:-1 group-title="Filbox",NTV HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/ntvhd.m3u8
+#EXTINF:-1 group-title="Filbox",Show TV HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/showhd.m3u8
+#EXTINF:-1 group-title="Filbox",Show T?rk HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/showturkhd.m3u8
+#EXTINF:-1 group-title="Filbox",S?f?r TV HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/sifirtvhd.m3u8
+#EXTINF:-1 group-title="Filbox",Spacetoon HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/spacetoonhd.m3u8
+#EXTINF:-1 group-title="Filbox",Star TV HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/startvhd.m3u8
+#EXTINF:-1 group-title="Filbox",S?zc? TV HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/szchd.m3u8
+#EXTINF:-1 group-title="Filbox",Tar?m T?rk
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/tarimturk.m3u8
+#EXTINF:-1 group-title="Filbox",Tele News HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/telenewshd.m3u8
+#EXTINF:-1 group-title="Filbox",TGRT Belgesel HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/tgrtbelgeselhd.m3u8
+#EXTINF:-1 group-title="Filbox",TGRT Haber HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/tgrthaberhd.m3u8
+#EXTINF:-1 group-title="Filbox",TGRT HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/tgrthd.m3u8
+#EXTINF:-1 group-title="Filbox",TH T?rk Haber HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/thturkhaberhd.m3u8
+#EXTINF:-1 group-title="Filbox",TLC HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/tlchd.m3u8
+#EXTINF:-1 group-title="Filbox",TRT 1 HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/trt1hd.m3u8
+#EXTINF:-1 group-title="Filbox",TRT ?ocuk HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/trtcocukhd.m3u8
+#EXTINF:-1 group-title="Filbox",TRT Haber HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/trthaberhd.m3u8
+#EXTINF:-1 group-title="Filbox",TV100 HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/tv100hd.m3u8
+#EXTINF:-1 group-title="Filbox",teve2 HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/tv2hd.m3u8
+#EXTINF:-1 group-title="Filbox",TV5 HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/tv5hd.m3u8
+#EXTINF:-1 group-title="Filbox",TV8 HDD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/tv8hd.m3u8
+#EXTINF:-1 group-title="Filbox",TVNET HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/tvnethd.m3u8
+#EXTINF:-1 group-title="Filbox",TYT T?rk HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/tytturkhd.m3u8
+#EXTINF:-1 group-title="Filbox",?lke TV HD
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/ulketvhd.m3u8
