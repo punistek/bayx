@@ -4,6 +4,8 @@ resmî sayfa çözücü, kural dışa aktarımı, fork takibi."""
 import json
 import os
 import sys
+import time
+from urllib.parse import parse_qs, urlsplit
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
@@ -12,18 +14,76 @@ from engine import config as C  # noqa: E402
 from engine.parse import Channel  # noqa: E402
 
 
-def test_paid_channels_filtered():
-    for n in ["beIN SPORTS 1 HD", "S Sport Plus", "TIVIBU SPOR 2", "Exxen Spor", "SMART SPOR 1",
-              "UFC NETWORK", "Baby TV", "Disney Junior", "Cine5", "BEIN MOVIES PREMIERE"]:
-        assert clean.is_paid(n), n
-    for n in ["TRT 1", "TRT Spor", "A Spor", "NTV", "Tay TV", "TV8,5", "HT Spor", "Show TV",
-              "Beyaz TV", "TLC", "DMAX", "FB TV"]:
-        assert not clean.is_paid(n), n
-    st = {}
-    out = clean.refine([Channel("beIN SPORTS 1", "https://x.example/a.m3u8"),
-                        Channel("TRT 1", "https://y.example/b.m3u8")], st)
-    assert [c.url for c in out] == ["https://y.example/b.m3u8"]
-    assert st.get("paid") == 1
+def test_sports_are_kept_and_paid_non_sports_are_filtered():
+    from engine.identity import Registry
+
+    for name in ["Baby TV", "Disney Junior", "Cine5", "BEIN MOVIES PREMIERE", "Exxen Film"]:
+        assert clean.is_paid(name), name
+    for name in ["TRT 1", "TRT Spor", "A Spor", "NTV", "Tay TV", "TV8,5", "HT Spor", "Show TV",
+                 "Beyaz TV", "TLC", "DMAX", "FB TV", "UFC NETWORK", "S Sport Plus"]:
+        assert not clean.is_paid(name), name
+
+    sports = {
+        "beIN SPORTS 1 HD": "beinsports1",
+        "Digiturk beIN Sports 2": "beinsports2",
+        "S Sport 2": "ssport2",
+        "S Sport+": "ssportplus",
+        "S Sport Plus": "ssportplus",
+        "tabii Spor 3": "tabiispor3",
+        "TIVIBU SPOR 2": "tivibuspor2",
+        "Exxen Sport": "exxenspor",
+        "SMART SPOR 1": "smartspor",
+    }
+    registry = Registry()
+    channels = [Channel(name, f"https://example.test/stream/{index}/index.m3u8")
+                for index, name in enumerate(sports)]
+    blocked = [
+        Channel("Disney Junior", "https://example.test/stream/disney.m3u8"),
+        Channel("beIN Sports 1", "https://example.test/live/user/password/123.ts"),
+    ]
+    stats = {}
+    result = clean.refine(channels + blocked, stats)
+    assert [registry.resolve(ch)[0] for ch in result] == list(sports.values())
+    assert stats == {"paid": 1, "credential": 1}
+    foreign = Channel("beIN Sports 1", "https://example.test/stream/fr.m3u8", tvg_id="BeinSports1.fr")
+    assert not registry.resolve(foreign)[1]
+
+
+def test_recent_repos_scan_nested_playlists_and_reuse_state(monkeypatch, tmp_path):
+    from engine.health import SourceState
+
+    repo = {"full_name": "someone/traffic-questions", "default_branch": "main",
+            "pushed_at": "2026-12-01T10:00:00Z"}
+    playlist = "oyun/oyun2/arsiv/liste.m3u"
+    new_playlist = "odev/a/b/liste.m3u8"
+    tree = [{"type": "blob", "path": playlist, "sha": "old"},
+            {"type": "blob", "path": "README.md", "sha": "readme"}]
+    scans = []
+
+    def get_json(url, **kwargs):
+        if "/search/repositories" in url:
+            query = parse_qs(urlsplit(url).query)["q"][0]
+            assert "is:public" in query and "iptv" not in query
+            return {"items": [repo]}
+        assert url.endswith("/git/trees/main?recursive=1")
+        scans.append(url)
+        return {"tree": tree}
+
+    monkeypatch.setattr(sources, "get_json", get_json)
+    previous = tmp_path / "sources.json"
+    state = SourceState(str(previous))
+    raw = "https://raw.githubusercontent.com/someone/traffic-questions/main/"
+    deadline = time.time() + 30
+    assert sources.gh_recent_sources(state, deadline) == [raw + playlist]
+    state.save()
+    state = SourceState(str(previous))
+    assert sources.gh_recent_sources(state, deadline) == [raw + playlist]
+    assert len(scans) == 1
+
+    repo["pushed_at"] = "2026-12-01T11:00:00Z"
+    tree.append({"type": "blob", "path": new_playlist, "sha": "new"})
+    assert sources.gh_recent_sources(state, deadline) == [raw + new_playlist, raw + playlist]
+    assert len(scans) == 2
 
 
 def test_yedek_attributes_become_candidates():

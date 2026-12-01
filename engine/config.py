@@ -101,14 +101,18 @@ SEARCH_TERMS = [
     "iptv turkey", "turkiye kanallar m3u", "canli tv m3u8", "tv kanal listesi",
     "turkiye iptv m3u8", "ulusal kanallar m3u", "yerel kanallar m3u", "turk iptv",
     "canli yayin m3u", "iptv tr", "kanal listesi m3u",
+    "turkiye spor kanallari m3u", "bein sports iptv turkiye", "tabii spor m3u",
 ]
 TOPIC_SEARCH = ["topic:iptv turkey", "topic:iptv turkiye", "topic:m3u turkey"]
 # GitHub kod araması (token gerekir) — taze .m3u dosyaları
-CODE_SEARCH_TERMS = ["trt1 extension:m3u", "trt1 extension:m3u8", "\"show tv\" extension:m3u",
-                     "atv extension:m3u", "trt spor extension:m3u",
-                     "\"kanal d\" extension:m3u", "ntv extension:m3u8", "\"trt haber\" extension:m3u",
-                     "tv8 extension:m3u8", "\"halk tv\" extension:m3u", "daioncdn extension:m3u",
-                     "ercdn extension:m3u8"]
+CODE_SEARCH_TERMS = [
+    "trt1 extension:m3u", '"beIN Sports" extension:m3u', '"S Sport" extension:m3u8',
+    '"tabii Spor" extension:m3u', "trt1 extension:m3u8", '"show tv" extension:m3u',
+    "atv extension:m3u", '"trt spor" extension:m3u8', '"tivibu spor" extension:m3u',
+    '"smart spor" extension:m3u8', '"kanal d" extension:m3u', "ntv extension:m3u8",
+    '"trt haber" extension:m3u', "tv8 extension:m3u8", '"halk tv" extension:m3u',
+    "daioncdn extension:m3u", "ercdn extension:m3u8",
+]
 CODE_SEARCH_PER_PAGE = 100     # GitHub en fazla 100 verir (eskiden 30)
 
 # Verimli depoların fork'ları: kaynakların çoğu birbirinin kopyası ama fork'larda
@@ -116,6 +120,12 @@ CODE_SEARCH_PER_PAGE = 100     # GitHub en fazla 100 verir (eskiden 30)
 # güncellenen fork'ları da taranır.
 FORK_TRACK_TOP   = _env_int("FORK_TRACK_TOP", 6)
 FORK_TRACK_MAX   = _env_int("FORK_TRACK_MAX", 30)    # depo başına en fazla fork
+
+RECENT_REPO_SCAN = _env_bool("RECENT_REPO_SCAN", True)
+RECENT_REPO_MAX = _env_int("RECENT_REPO_MAX", 18)
+RECENT_REPO_MAX_FILES = _env_int("RECENT_REPO_MAX_FILES", 24)
+RECENT_REPO_SOURCE_LIMIT = _env_int("RECENT_REPO_SOURCE_LIMIT", 100)
+RECENT_REPO_BUDGET_SEC = _env_int("RECENT_REPO_BUDGET_SEC", 45)
 
 RECENT_DAYS   = _env_int("RECENT_DAYS", 90)
 MAX_REPOS     = _env_int("MAX_REPOS", 150)
@@ -199,7 +209,7 @@ YASAKLI_SET = {
     "playboy", "penthouse", "vivid", "hustler", "erotic", "erotik", "forbidden", "sikis",
     # film / dizi / VOD (canlı TV değil)
     "film", "movie", "movies", "dizi", "diziler", "dizileri", "series", "sinema",
-    "vod", "yesilcam", "yeşilçam", "belgesel diziler", "netflix", "exxen", "gain",
+    "vod", "yesilcam", "yeşilçam", "belgesel diziler", "netflix", "gain",
     "blutv", "tod original", "disney+", "shahid",
     "s01", "s02", "s03", "s04", "e01", "e02", "e03", "e04", "e05", "sezon",
     # radyo
@@ -237,7 +247,7 @@ SITE_RE     = _re.compile(r"\b[\w\-]+\.(com|net|org|tv|site|online|club|info|xyz
 SYMBOL_RE   = _re.compile(r"[^\w\sğüşıöçĞÜŞİÖÇ&/+-]", _re.UNICODE)
 MULTISPACE_RE = _re.compile(r"\s+")
 
-KEEP_WHOLE = ["trt haber", "trt spor", "trt 1", "trt 2", "a haber", "a spor", "tv 8", "tv8.5"]
+KEEP_WHOLE = ["trt haber", "trt spor", "trt 1", "trt 2", "a haber", "a spor", "tv 8", "tv8.5", "s sport plus", "s sports plus"]
 
 # ================================================================= gruplama
 # Uygulamada görünen kategoriler YALNIZCA bunlar. Kaynaktaki "ULUSAL ➤ DİNİ", "*TÜRK_SPOR",
@@ -292,17 +302,14 @@ tarsus edessa erciyes""".split()
 PLAKA_RE = _re.compile(r"\b(?:kanal|tv)\s?(1\d|[2-7]\d|8[01])\b", _re.I)
 
 # ================================================================= paralı kanallar
-# Paralı platform kanallarının (beIN, S Sport, Tivibu Spor, Exxen, Digiturk…) izinsiz
-# kopyaları listeye ALINMAZ. Kalıplar sadeleştirilmiş (fold), başına/sonuna boşluk
-# eklenmiş kanal adı üzerinde çalışır. Uygulama (tv_rules.dart) aynı listeyi
-# channels.json "rules.paid" alanından okur — ikisi hep aynı kalır.
+# Canli spor kanallari normal yayin sagligi kontrollerinden gecer.
+# Kalan ucretli platform kurallari channels.json uzerinden uygulamaya da aktarilir.
 PAID_PATTERNS = [
-    r" be ?in ", r" bein", r" s ?sport", r" tivibu ?spor", r" smart ?spor", r" exxen", r" digiturk",
-    r" tabii ?spor", r" eurosport", r" dazn", r" nba ?tv", r" nfl ", r" ufc", r" nhl ", r" espn",
-    r" sky ?(sport|cinema|movies)", r" hbo", r" cinemax", r" movie ?smart", r" moviemax", r" filmbox",
+    r" exxen(?! *sport?\b)", r" digiturk(?! *(?:bein|be in|spor)\b)",
+    r" be ?in ?(cinema|movies)", r" sky ?(cinema|movies)", r" hbo", r" cinemax", r" movie ?smart", r" moviemax", r" filmbox",
     r" disney ?(\+|plus|jr|junior|channel)", r" netflix", r" blu ?tv", r" sinema ?tv ", r" dizi ?smart",
     r" baby ?tv", r" nat ?geo", r" national geographic", r" discovery (channel|science|showcase)",
-    r" animal planet", r" history ", r" cine ?5 ", r" fx ", r" fox (crime|life|sports)",
+    r" animal planet", r" history ", r" cine ?5 ", r" fx ", r" fox (crime|life)",
     r" bbc (first|earth)", r" viasat",
 ]
 PAID_RE = _re.compile("|".join(PAID_PATTERNS), _re.I)

@@ -195,7 +195,9 @@ def geo_grace(rec):
 class SourceState:
     def __init__(self, path=None):
         self.path = path or C.SOURCE_STATE
-        self.data = _load(self.path).get("sources", {})
+        stored = _load(self.path)
+        self.data = stored.get("sources", {})
+        self.recent_repos = stored.get("recent_repos", {})
 
     def rec(self, url):
         return self.data.setdefault(url, {"runs": 0, "fetch_ok": 0, "fails_row": 0,
@@ -235,4 +237,5 @@ class SourceState:
         return min(1.0, sum(h) / len(h) / 20.0) + 0.1
 
     def save(self):
-        dump_json(self.path, {"updated": iso(now_ts()), "sources": self.data})
+        dump_json(self.path, {"updated": iso(now_ts()), "sources": self.data,
+                              "recent_repos": self.recent_repos})

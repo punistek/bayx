@@ -239,6 +239,91 @@ def gh_search_repos():
     return list(repos.values())
 
 
+def _recent_repo_tree(repo, branch, previous, timeout):
+    branch_ref = urllib.parse.quote(branch, safe="")
+    url = f"https://api.github.com/repos/{repo}/git/trees/{branch_ref}?recursive=1"
+    tree = get_json(url, headers=gh_headers(), timeout=timeout)
+    if not isinstance(tree, dict) or not isinstance(tree.get("tree"), list):
+        return None
+    if tree.get("truncated"):
+        log.warning("Recent repository tree truncated: %s (%s)", repo, branch)
+        return None
+    files = {item["path"]: item["sha"] for item in tree["tree"]
+             if item.get("type") == "blob" and item["path"].lower().endswith(M3U_EXT)}
+    old_files = previous.get("files", {})
+    changed = [path for path in files if files[path] != old_files.get(path)]
+    previously_selected = previous.get("selected", [])
+    selected = list(dict.fromkeys(changed + [path for path in previously_selected if path in files]
+                                  + list(files)))
+    return {"files": files, "selected": selected[:C.RECENT_REPO_MAX_FILES]}
+
+
+def gh_recent_sources(source_state, deadline):
+    """Sample new and pushed public repositories without name/path keyword filters."""
+    now = int(time.time())
+    since = datetime.fromtimestamp(now - 86400, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    stored = getattr(source_state, "recent_repos", {})
+    entries = {repo: entry for repo, entry in stored.items()
+               if entry.get("checked_at", 0) >= now - 7 * 86400}
+    batches = []
+    for field in ("pushed", "created"):
+        if time.time() >= deadline:
+            break
+        params = {"q": f"is:public size:>0 {field}:>={since}",
+                  "sort": "updated", "order": "desc", "per_page": 50}
+        result = get_json("https://api.github.com/search/repositories?" + urllib.parse.urlencode(params),
+                          headers=gh_headers(), timeout=5) or {}
+        batches.append(iter(result.get("items", [])))
+    repos = {}
+    while batches:
+        for batch in batches[:]:
+            item = next(batch, None)
+            if item is None:
+                batches.remove(batch)
+                continue
+            repo = item.get("full_name", "")
+            branch = item.get("default_branch")
+            pushed = item.get("pushed_at")
+            if (not branch or not pushed or not SLUG_RE.fullmatch(repo) or item.get("archived")
+                    or excluded(f"https://github.com/{repo}")):
+                continue
+            old = entries.get(repo, {})
+            if old.get("pushed_at") != pushed or old.get("branch") != branch:
+                repos.setdefault(repo, (branch, pushed, old))
+
+    done = 0
+    if repos and C.RECENT_REPO_MAX > 0 and time.time() < deadline:
+        with ThreadPoolExecutor(max_workers=min(6, C.THREADS_FETCH)) as pool:
+            def scan(repo, branch, previous):
+                remaining = deadline - time.time()
+                if remaining > 0:
+                    return _recent_repo_tree(repo, branch, previous, timeout=min(5, remaining))
+                return None
+
+            jobs = {pool.submit(scan, repo, branch, previous): (repo, branch, pushed)
+                    for repo, (branch, pushed, previous) in list(repos.items())[:C.RECENT_REPO_MAX]}
+            for future in as_completed(jobs):
+                repo, branch, pushed = jobs[future]
+                result = future.result()
+                if result is not None:
+                    entries[repo] = dict(result, branch=branch, pushed_at=pushed, checked_at=now)
+                    done += 1
+
+    if source_state is not None:
+        source_state.recent_repos = entries
+    # Reuse discovered URLs on later runs even when the repositories leave the search window.
+    urls = []
+    ranked = sorted(entries.items(), key=lambda pair: pair[1]["pushed_at"], reverse=True)
+    for repo, entry in ranked:
+        owner, name = repo.split("/", 1)
+        for path in entry["selected"]:
+            url = _raw(owner, name, entry["branch"], path)
+            if not source_state or not source_state.quarantined(url):
+                urls.append(url)
+    log.info("Recent public repos: %d new/updated trees, %d playlist candidates", done, len(urls))
+    return urls[:C.RECENT_REPO_SOURCE_LIMIT]
+
+
 def gh_search_code():
     if not C.GITHUB_TOKEN:
         log.info("GITHUB_TOKEN yok → kod araması atlandı")
@@ -335,6 +420,9 @@ def collect_all(search=True, source_state=None):
         global _SEARCH_END
         t_search = time.time()
         _SEARCH_END = min(t_search + C.SEARCH_BUDGET_MIN * 60, budget.deadline() - 25 * 60)
+        if C.RECENT_REPO_SCAN:
+            recent_end = min(_SEARCH_END, t_search + C.RECENT_REPO_BUDGET_SEC)
+            add(gh_recent_sources(source_state, recent_end), "auto")
         known = [(owner, repo, None) for owner, repo in top_repos(source_state, C.FORK_TRACK_TOP)]
         repos = list({(o, r): (o, r, b) for o, r, b in
                       known + gh_search_repos() + gh_fork_repos(source_state)}.values())
