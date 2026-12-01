@@ -31,7 +31,6 @@ log = logging.getLogger("sources")
 GH_RE = re.compile(r"^https?://(?:www\.)?github\.com/([^/\s]+)/([^/\s#?]+)(?:/(tree|blob|raw)/([^/\s]+)(/[^\s#?]*)?)?/?$", re.I)
 GIST_RE = re.compile(r"^https?://gist\.github(?:usercontent)?\.com/([^/\s]+)/([0-9a-f]{8,})", re.I)
 M3U_EXT = (".m3u", ".m3u8")
-FILBOX_SOURCE = "https://github.com/yaskar661-lgtm/stream/tree/main/filbox"
 _FILBOX_NAMES = {
     "24tv": "24 TV", "ahaber": "A Haber", "akittv": "Akit TV", "anews": "A News",
     "apara": "A Para", "aspor": "A Spor", "atvavrupa": "ATV Avrupa",
@@ -331,8 +330,6 @@ def collect_all(search=True, source_state=None):
             add(lst, "manual")
     log.info("sources.txt: %d satır → %d m3u dosyası", len(manual), len(found))
     add(C.CURATED_SOURCES, "curated")
-    if FILBOX_SOURCE not in manual:
-        add(expand(FILBOX_SOURCE), "curated")
 
     if search and C.SEARCH_ENABLED:
         global _SEARCH_END
