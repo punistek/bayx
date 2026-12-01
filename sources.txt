@@ -30,4 +30,11 @@ https://github.com/alpayaydemir-ui/tv-kanal-listesi/blob/main/turkiye-ucretsiz.m
 https://github.com/YosemiteSam6/turkiye-iptv-m3u-m3u8/blob/main/kanallar.m3u
 https://github.com/YosemiteSam6/turkiye-iptv-m3u-m3u8/blob/main/top50.m3u
 https://github.com/Hamsidenoyunlar/Turkiye-IPTV/blob/main/Turkiye_Duzenli_IPTV_Kasim_2026.m3u
-
+https://raw.githubusercontent.com/baycuman-hub/turk-tv/main/Turk-Kanallari.m3u.m3u
+https://raw.githubusercontent.com/gokhankemecc-sys/tivibul/main/kanal-listesi/tr.m3u
+https://raw.githubusercontent.com/mrmetinn-cmyk/turk-iptv/main/turk.m3u8
+https://raw.githubusercontent.com/kutukefe899-star/PRO-IPTV/main/turkiye-origin-iptv.m3u
+https://raw.githubusercontent.com/kodlama155-ctrl/tv/main/a.m3u
+https://raw.githubusercontent.com/qazim/IPTV/main/TurkAzeri.m3u
+https://raw.githubusercontent.com/kodlama155-ctrl/tv/main/browser_discovered.m3u
+https://raw.githubusercontent.com/akifdepoozel-crypto/car-tv-turkiye/main/CAR_TV_Turkiye_Tum_130_Calisan_Final.m3u
