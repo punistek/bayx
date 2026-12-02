@@ -1,5 +1,13 @@
 https://79.76.50.223/get.php?username=iOS&password=SiNETECH&type=m3u_plus
 https://raw.githubusercontent.com/punistek/pars-web-config1/refs/heads/main/output/vavoo.m3u
+https://raw.githubusercontent.com/mehmetey03/METV/refs/heads/main/zeus.m3u
+https://raw.githubusercontent.com/mehmetey03/METV/refs/heads/main/ulusal.m3u
+https://raw.githubusercontent.com/mehmetey03/METV/refs/heads/main/ulusal2.m3u
+https://raw.githubusercontent.com/mehmetey03/METV/refs/heads/main/ulusal3.m3u
+https://raw.githubusercontent.com/mehmetey03/METV/refs/heads/main/taraftarium24_kanallar.m3u8
+https://raw.githubusercontent.com/mehmetey03/METV/refs/heads/main/mahsun.m3u
+https://raw.githubusercontent.com/mehmetey03/METV/refs/heads/main/liste2.m3u
+https://raw.githubusercontent.com/mehmetey03/METV/refs/heads/main/atom_mac.m3u
 
 #EXTINF:-1 group-title="Filbox",24 TV HD
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/main/filbox/24tvhd.m3u8
