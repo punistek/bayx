@@ -19,8 +19,19 @@ def fold(s):
     return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
 
 
+def blocked_host(url):
+    """Adres engelli bir yayın sunucusunda mı? (config.BLOCKED_STREAM_HOSTS, alt alan adları dahil)"""
+    try:
+        host = (urlsplit(url.strip()).hostname or "").lower()
+    except ValueError:
+        return False
+    return any(host == b or host.endswith("." + b) for b in C.BLOCKED_STREAM_HOSTS)
+
+
 def is_banned(ch):
-    """Yetişkin / yabancı / VOD / radyo ise True döner (listeye alınmaz)."""
+    """Yetişkin / yabancı / VOD / radyo / engelli sunucu ise True döner (listeye alınmaz)."""
+    if blocked_host(ch.url):
+        return True
     blob = f"{ch.name} {ch.group}"
     if _BANNED_RE.search(blob):
         return True
@@ -135,12 +146,14 @@ def clean_name(name):
             placeholders[tag] = keep.upper()
 
     name = C.PREFIX_RE.sub("", name)
+    name = C.LEAD_NUM_RE.sub("", name)
     name = C.BRACKETS_RE.sub(" ", name)
     name = C.YEDEK_GLUED_RE.sub(" ", name.strip())
     name = C.SITE_RE.sub(" ", name)
     name = C.STRIP_TAGS_RE.sub(" ", name)
     name = C.SYMBOL_RE.sub(" ", name)
     name = C.MULTISPACE_RE.sub(" ", name).strip()
+    name = C.TRAIL_TAG_RE.sub("", name)
 
     for tag, val in placeholders.items():
         name = name.replace(tag, val)

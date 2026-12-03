@@ -41,6 +41,8 @@ def build_m3u(channels, armor_block, armor=None):
     if C.EPG_URLS:
         head += f' x-tvg-url="{",".join(C.EPG_URLS)}"'
     parts = [head]
+    if getattr(C, "M3U_SORTED", False):
+        return _build_m3u_sorted(parts, channels)
     if armor and C.ARMOR_NORMALIZE_GROUPS:
         parts.extend(armor_entries(armor))
     elif armor_block:
@@ -56,6 +58,27 @@ def build_m3u(channels, armor_block, armor=None):
         else:
             extra = working[:1 + C.M3U_BACKUPS]
             labels = [ch["name"]] + [f'{ch["name"]} (Yedek {i})' for i in range(1, len(extra))]
+        for s, label in zip(extra, labels):
+            c = Channel(name=label, url=s["url"], logo=ch["logo"], group=ch["group"],
+                        tvg_id=ch["tvg_id"], extra=s.get("_m3u_extra") or [],
+                        headers=s["headers"])
+            lines.append(c.to_m3u())
+            n += 1
+    parts.append(f"# --- GÜNCEL CANLI LİSTE ({_stamp()}) · {n} kayıt --- #")
+    parts.extend(lines)
+    return "\n".join(parts) + "\n", n
+
+
+def _build_m3u_sorted(parts, channels):
+    """Tüm kanallar tek parça, channels.json ile AYNI sırada (kategori → liste sırası).
+    Zırhlı kanal hiç sağlam kaynağı olmasa da düşmez: zırhlı adresiyle yazılır."""
+    lines, n = [], 0
+    for ch in channels:
+        working = [s for s in ch["sources"] if s["status"] in OK_SET]
+        extra = working[:1 + C.M3U_BACKUPS]
+        if not extra and ch["armored"]:
+            extra = [s for s in ch["sources"] if s["armored"]][:1]
+        labels = [ch["name"]] + [f'{ch["name"]} (Yedek {i})' for i in range(1, len(extra))]
         for s, label in zip(extra, labels):
             c = Channel(name=label, url=s["url"], logo=ch["logo"], group=ch["group"],
                         tvg_id=ch["tvg_id"], extra=s.get("_m3u_extra") or [],

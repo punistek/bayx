@@ -7,7 +7,9 @@ Kanal kimliği: "TRT 1", "TRT1 HD", "TR: TRT-1 FHD", "TRT1YEDEK3" → tek kimlik
 3. iptv-org veritabanı erişilebilirse alternatif adlar, tvg-id ve logo ile zenginleştirilir.
 4. Katalogda yoksa anahtarın kendisi kimlik olur ("x-" önekiyle).
 """
+import csv
 import logging
+import os
 import re
 
 from . import config as C
@@ -15,8 +17,12 @@ from .clean import clean_name, fold
 
 log = logging.getLogger("identity")
 
-# (kimlik, görünen ad, grup, [ek takma adlar])  — sıra = listede gösterim sırası
-CATALOG = [
+# (kimlik, görünen ad, grup, [ek takma adlar])
+# Bu eski katalog artık yalnızca KİMLİK ve TAKMA AD kaynağıdır (favoriler "trt1", "atv"… gibi
+# kimliklere bağlı, değişmemeli). Ad, kategori ve SIRA engine/kanal_listesi.csv'den gelir
+# (Excel'den üretilir: tools/excel_to_csv.py). CSV'de olmayan eski kayıtlar kendi
+# kategorilerinin sonuna eklenir.
+_BASE_CATALOG = [
     # ---------------------------------------------------------------- ulusal
     ("trt1", "TRT 1", "TR-ULUSAL", ["trt", "trt bir", "trt1 tr"]),
     ("atv", "ATV", "TR-ULUSAL", ["atv turkiye", "a tv"]),
@@ -126,6 +132,90 @@ CATALOG = [
     ("dreamturk", "Dream Türk", "TR-MÜZİK", []),
 ]
 
+KANAL_LISTESI_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kanal_listesi.csv")
+
+# Kaynaklarda Türkçe harfi düşmüş yazılışlar: "TRT OCUK", "MINIKA OCUK", "SHOW T RK".
+_TR_LETTERS_RE = re.compile(r"[çÇğĞıİöÖşŞüÜîÎâÂûÛ]")
+# Ada yapışık sıra numarası / kategori öneki: "179 TRT ÇOCUK", "2625 - MİNİKA ÇOCUK",
+# "COCUK TRT ÇOCUK", "ULUSAL ➤ ATV". Yalnızca katalogda EŞ ARANIRKEN atılır.
+_LEAD_NUM_RE = re.compile(r"^\s*\d{1,4}\s*[-–.:)|]*\s+")
+_LEAD_CAT_RE = re.compile(
+    r"^\s*(cocuk|ulusal|haber|spor|belgesel|muzik|dini|sinema|film|dizi|yerel|eglence)\b[\s\-:|>]+",
+    re.I)
+# CSV'den gelen YENİ (eski katalogda olmayan) kısa/genel adlar ("Kanal 3", "TV42", "GRT")
+# başka ülkelerde de var → yalnızca Türkiye işareti varsa eşlenir (AMBIGUOUS gibi).
+_GENERIC_KEY_RE = re.compile(r"^(?:(?:kanal|tv)\d+|.{3,5})$")
+
+
+def _key_forms(k):
+    """'halk' ↔ 'halktv' eşleşsin (Registry._add ile aynı kural)."""
+    forms = [k]
+    if k.endswith("tv") and len(k) > 4:
+        forms.append(k[:-2])
+    elif len(k) >= 3 and not k[-1].isdigit():
+        forms.append(k + "tv")
+    return forms
+
+
+def load_channel_list(path=None):
+    """kanal_listesi.csv → [(ad, grup, [takma adlar])] (dosya sırası = liste sırası)."""
+    path = path or KANAL_LISTESI_CSV
+    try:
+        with open(path, encoding="utf-8", newline="") as f:
+            rows = list(csv.DictReader(f))
+    except FileNotFoundError:
+        log.warning("Kanal listesi bulunamadı (%s) → yalnızca eski katalog", path)
+        return []
+    out = []
+    for r in rows:
+        ad = (r.get("kanal") or "").strip()
+        if not ad:
+            continue
+        grp = (r.get("grup") or "").strip()
+        if grp not in C.GROUP_ORDER:
+            grp = C.DEFAULT_GROUP
+        aliases = [a.strip() for a in (r.get("takma_adlar") or "").split("|") if a.strip()]
+        out.append((ad, grp, aliases))
+    return out
+
+
+def build_catalog(rows=None, base=None):
+    """Kanal listesi (Excel sırası) + eski katalog → (katalog, yeni_genel_kimlikler).
+    Eski katalogdaki kanal listede varsa: eski KİMLİK + eski takma adlar korunur,
+    ad/kategori/sıra listeden gelir. Listede olmayan eski kayıtlar en sona eklenir
+    (sıralamada kendi kategorilerinin sonuna düşerler)."""
+    base = _BASE_CATALOG if base is None else base
+    rows = load_channel_list() if rows is None else rows
+    base_by_cid = {e[0]: e for e in base}
+    base_key = {}
+    for cid, nm, _grp, al in base:
+        for a in (cid, nm, *al):
+            for k in _key_forms(key_of(a)):
+                if k:
+                    base_key.setdefault(k, cid)
+    out, used, generic = [], set(), set()
+    for ad, grp, aliases in rows:
+        k = key_of(ad)
+        cid = next((base_key[f] for f in _key_forms(k) if f in base_key), None) if k else None
+        is_new = cid is None
+        if is_new:
+            if len(k) < 3:        # "W", "E!", "ID": tek-iki harflik adlar güvenle eşlenemez
+                continue
+            cid = k
+        if cid in used:
+            continue
+        used.add(cid)
+        old = list(base_by_cid[cid][1:2]) + list(base_by_cid[cid][3]) if not is_new else []
+        out.append((cid, ad, grp, old + aliases))
+        if is_new and grp != C.DEFAULT_GROUP and _GENERIC_KEY_RE.match(k):
+            generic.add(cid)
+    for e in base:
+        if e[0] not in used:
+            out.append(e)
+            used.add(e[0])
+    return out, generic
+
+
 # Katalog dışı adlarda Türkiye'yle ilgili olduğunu gösteren işaretler.
 _TR_TOKENS = {"turk", "turkiye", "haber", "trt", "spor", "yerel", "kent", "sehir",
               "belediye", "medya", "televizyon", "muzik", "cocuk", "belgesel", "karadeniz",
@@ -220,14 +310,36 @@ def key_of(name):
     return re.sub(r"[^a-z0-9]+", "", k)
 
 
+def _match_keys(name):
+    """Katalogda aranacak anahtarlar (önce tam ad, sonra ön eki/numarası atılmış hali)."""
+    if not name:
+        return []
+    keys = [key_of(name)]
+    rest = _LEAD_NUM_RE.sub("", name)
+    rest = _LEAD_CAT_RE.sub("", fold(rest))
+    k2 = key_of(rest)
+    if k2 and k2 != keys[0] and len(k2) >= 3:
+        keys.append(k2)
+    return [k for k in keys if k]
+
+
 class Registry:
-    def __init__(self):
+    def __init__(self, catalog=None, generic=None):
+        if catalog is None:
+            catalog, generic = CATALOG, GENERIC_NEW
+        self.generic = set(generic or ())   # Türkiye işareti isteyen yeni genel adlar
         self.by_key = {}       # anahtar → kimlik
         self.meta = {}         # kimlik → {name, group, order, tvg_id, logo}
-        for i, (cid, nm, grp, aliases) in enumerate(CATALOG):
+        for i, (cid, nm, grp, aliases) in enumerate(catalog):
             self.meta[cid] = {"name": nm, "group": grp, "order": i, "tvg_id": "", "logo": ""}
             for a in [cid, nm, *aliases]:
                 self._add(key_of(a), cid)
+        # Türkçe harfi düşmüş yazılışlar ("TRT OCUK") ikinci geçişte: gerçek adları ezmesin.
+        for cid, nm, _grp, aliases in catalog:
+            for a in [nm, *aliases]:
+                bare = key_of(_TR_LETTERS_RE.sub("", a))
+                if len(bare) >= 4 and bare != key_of(a):
+                    self._add(bare, cid)
         self.enriched = 0
 
     def _add(self, key, cid):
@@ -278,14 +390,20 @@ class Registry:
         cc = tvg_country(ch.tvg_id)
         if cc and cc != "tr" and not ch.armored:
             return fallback
-        for cand in (ch.raw_name, ch.name, ch.tvg_id.split(".")[0] if ch.tvg_id else ""):
-            kk = key_of(cand)
-            if kk in self.by_key:
-                cid = self.by_key[kk]
-                if (cid in AMBIGUOUS and not ch.armored and not source_is_tr
-                        and not tr_evidence(ch)):
-                    return fallback
-                return cid, True
+        cands = (ch.raw_name, ch.name, ch.tvg_id.split(".")[0] if ch.tvg_id else "")
+        # 1. tur tam adlar, 2. tur "179 TRT ÇOCUK" / "COCUK TRT ÇOCUK" gibi önekli adlar
+        for depth in (0, 1):
+            for cand in cands:
+                keys = _match_keys(cand)
+                if len(keys) <= depth:
+                    continue
+                kk = keys[depth]
+                if kk in self.by_key:
+                    cid = self.by_key[kk]
+                    if ((cid in AMBIGUOUS or cid in self.generic) and not ch.armored
+                            and not source_is_tr and not tr_evidence(ch)):
+                        return fallback
+                    return cid, True
         return fallback
 
     def is_known(self, cid):
@@ -315,6 +433,9 @@ class Registry:
             return True
         # zayıf işaret: kaynağın çoğunluğu kesin Türk kanalıysa (≥%50) adı nötr olanları al
         return bool(source_is_tr)
+
+
+CATALOG, GENERIC_NEW = build_catalog()
 
 
 def load_registry(fetch_json=None):

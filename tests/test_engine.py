@@ -281,14 +281,15 @@ def test_end_to_end(server, tmp_path, monkeypatch):
     assert "x-foxnewschannel" not in byid and "ntv" not in byid and "tv8" not in byid
     assert st.filtered["credential"] == 2
     assert not any("panel.example" in s["url"] for c in data["channels"] for s in c["sources"])
-    # zırhlı sıra korunur ve en üstte
-    assert [c["id"] for c in data["channels"][:3]] == ["atv", "kanald", "halktv"]
-    # tr.m3u: zırhlı blok birebir + otomatik bölüm
+    # sıra: kategori (Ulusal → … → Haber) → kanal listesi (Excel) sırası; zırhlılar öne GEÇMEZ
+    ids = [c["id"] for c in data["channels"]]
+    assert ids[:3] == ["trt1", "atv", "kanald"]
+    assert ids.index("kanald") < ids.index("halktv")          # Halk TV: Haber, Ulusal'dan sonra
+    # tr.m3u: channels.json ile aynı sıra, temiz adlar; zırhlı ölü kanal da düşmez
     m3u = (tmp_path / "tr.m3u").read_text(encoding="utf-8")
-    assert ",ATVYEDEK1\n" in m3u and ",KANALDYEDEK9\n" in m3u          # zırhlı adlar aynen
-    assert 'group-title="TR-ULUSAL",ATVYEDEK1' in m3u                    # grup düzeltilmiş
-    assert m3u.index("ATVYEDEK1") < m3u.index("KANALDYEDEK9") < m3u.index("HALKTVYEDEK2")  # sıra aynen
-    assert "Kanal D (Otomatik)" in m3u and "TRT 1 (Yedek 1)" in m3u
+    assert m3u.index(",TRT 1\n") < m3u.index(",ATV\n") < m3u.index(",Kanal D\n") < m3u.index(",Halk TV\n")
+    assert 'group-title="TR-ULUSAL",ATV\n' in m3u and "TRT 1 (Yedek 1)" in m3u
+    assert "ATVYEDEK1" not in m3u                                       # ham yedek adı yok
     assert "panel.example" not in m3u
     health = json.loads((tmp_path / "health.json").read_text(encoding="utf-8"))
     assert health["published"] and health["armored"]["rescued_by_auto"] == 1

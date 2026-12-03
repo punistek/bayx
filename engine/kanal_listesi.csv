@@ -1,0 +1,613 @@
+sira,grup,kanal,takma_adlar,excel_bolum
+1,TR-ULUSAL,TRT 1,,1. Ulusal ve genel yayın kanalları
+2,TR-ULUSAL,TRT 2,,1. Ulusal ve genel yayın kanalları
+3,TR-ULUSAL,TRT 3,,1. Ulusal ve genel yayın kanalları
+4,TR-ULUSAL,TRT Türk,,1. Ulusal ve genel yayın kanalları
+5,TR-ULUSAL,TRT Avaz,,1. Ulusal ve genel yayın kanalları
+6,TR-ULUSAL,TRT Kurdî,,1. Ulusal ve genel yayın kanalları
+7,TR-ULUSAL,TRT Arabi,,1. Ulusal ve genel yayın kanalları
+8,TR-ULUSAL,ATV,,1. Ulusal ve genel yayın kanalları
+9,TR-ULUSAL,A2,,1. Ulusal ve genel yayın kanalları
+10,TR-ULUSAL,Kanal D,,1. Ulusal ve genel yayın kanalları
+11,TR-ULUSAL,Euro D,,1. Ulusal ve genel yayın kanalları
+12,TR-ULUSAL,Star TV,,1. Ulusal ve genel yayın kanalları
+13,TR-ULUSAL,Euro Star,,1. Ulusal ve genel yayın kanalları
+14,TR-ULUSAL,Show TV,,1. Ulusal ve genel yayın kanalları
+15,TR-ULUSAL,Show Türk,,1. Ulusal ve genel yayın kanalları
+16,TR-ULUSAL,NOW TV,,1. Ulusal ve genel yayın kanalları
+17,TR-ULUSAL,TV8,,1. Ulusal ve genel yayın kanalları
+18,TR-ULUSAL,"TV8,5",,1. Ulusal ve genel yayın kanalları
+19,TR-ULUSAL,Kanal 7,,1. Ulusal ve genel yayın kanalları
+20,TR-ULUSAL,Kanal 7 Avrupa,,1. Ulusal ve genel yayın kanalları
+21,TR-ULUSAL,Teve2,,1. Ulusal ve genel yayın kanalları
+22,TR-ULUSAL,360,,1. Ulusal ve genel yayın kanalları
+23,TR-ULUSAL,Beyaz TV,,1. Ulusal ve genel yayın kanalları
+24,TR-ULUSAL,TV4,,1. Ulusal ve genel yayın kanalları
+25,TR-ULUSAL,TV2,,1. Ulusal ve genel yayın kanalları
+26,TR-ULUSAL,TV5,,1. Ulusal ve genel yayın kanalları
+27,TR-ULUSAL,GZT TV,,1. Ulusal ve genel yayın kanalları
+28,TR-ULUSAL,Akit TV,,1. Ulusal ve genel yayın kanalları
+29,TR-ULUSAL,Türkhabet TV,,1. Ulusal ve genel yayın kanalları
+30,TR-ULUSAL,Meltem TV,,1. Ulusal ve genel yayın kanalları
+31,TR-ULUSAL,Bi Kanal,,1. Ulusal ve genel yayın kanalları
+32,TR-ULUSAL,TYT Türk,,1. Ulusal ve genel yayın kanalları
+33,TR-ULUSAL,Tivi6,,1. Ulusal ve genel yayın kanalları
+34,TR-ULUSAL,Kanal T,,1. Ulusal ve genel yayın kanalları
+35,TR-ULUSAL,Kıbrıs TV,,1. Ulusal ve genel yayın kanalları
+36,TR-ULUSAL,BRT 1,,1. Ulusal ve genel yayın kanalları
+37,TR-ULUSAL,BRT 2,,1. Ulusal ve genel yayın kanalları
+38,TR-ULUSAL,Ada TV,,1. Ulusal ve genel yayın kanalları
+39,TR-ULUSAL,Kıbrıs Genç TV,,1. Ulusal ve genel yayın kanalları
+40,TR-ULUSAL,TRT 4K,,1. Ulusal ve genel yayın kanalları
+41,TR-ULUSAL,TRT EBA TV Ortaokul,,1. Ulusal ve genel yayın kanalları
+42,TR-ULUSAL,TRT EBA TV Lise,,1. Ulusal ve genel yayın kanalları
+43,TR-ULUSAL,Show Max,,1. Ulusal ve genel yayın kanalları
+44,TR-ULUSAL,TGRT EU,,1. Ulusal ve genel yayın kanalları
+45,TR-ULUSAL,TV8 Int,,1. Ulusal ve genel yayın kanalları
+46,TR-ULUSAL,ATV Avrupa,,1. Ulusal ve genel yayın kanalları
+47,TR-ULUSAL,Kanal D Drama,,1. Ulusal ve genel yayın kanalları
+48,TR-ULUSAL,Kanal Avrupa,,1. Ulusal ve genel yayın kanalları
+49,TR-ULUSAL,Flash TV,,1. Ulusal ve genel yayın kanalları
+50,TR-ULUSAL,Kanal 1,,1. Ulusal ve genel yayın kanalları
+51,TR-ULUSAL,Samanyolu Haber,,1. Ulusal ve genel yayın kanalları
+52,TR-SPOR,beIN Sports 1,,3. Spor kanalları
+53,TR-SPOR,beIN Sports 2,,3. Spor kanalları
+54,TR-SPOR,beIN Sports 3,,3. Spor kanalları
+55,TR-SPOR,beIN Sports 4,,3. Spor kanalları
+56,TR-SPOR,beIN Sports 5,,3. Spor kanalları
+57,TR-SPOR,beIN Sports Max 1,,3. Spor kanalları
+58,TR-SPOR,beIN Sports Max 2,,3. Spor kanalları
+59,TR-SPOR,beIN Sports Haber,,3. Spor kanalları
+60,TR-SPOR,beIN Sports International,,3. Spor kanalları
+61,TR-SPOR,beIN Sports 90+1,,3. Spor kanalları
+62,TR-SPOR,beIN Sports XTRA,,3. Spor kanalları
+63,TR-SPOR,beIN Sports XTRA Español,,3. Spor kanalları
+64,TR-SPOR,S Sport,,3. Spor kanalları
+65,TR-SPOR,S Sport 2,,3. Spor kanalları
+66,TR-SPOR,Sport Digital,,3. Spor kanalları
+67,TR-SPOR,Eurosport 1,,3. Spor kanalları
+68,TR-SPOR,Eurosport 2,,3. Spor kanalları
+69,TR-SPOR,Tivibu Spor,,3. Spor kanalları
+70,TR-SPOR,Tivibu Spor 1,,3. Spor kanalları
+71,TR-SPOR,Tivibu Spor 2,,3. Spor kanalları
+72,TR-SPOR,Tivibu Spor 3,,3. Spor kanalları
+73,TR-SPOR,Tivibu Spor 4,,3. Spor kanalları
+74,TR-SPOR,A Spor,,3. Spor kanalları
+75,TR-SPOR,TRT Spor,,3. Spor kanalları
+76,TR-SPOR,TRT Spor Yıldız,,3. Spor kanalları
+77,TR-SPOR,HT Spor,,3. Spor kanalları
+78,TR-SPOR,FB TV,,3. Spor kanalları
+79,TR-SPOR,GS TV,,3. Spor kanalları
+80,TR-SPOR,BJK TV,,3. Spor kanalları
+81,TR-SPOR,Sports TV,,3. Spor kanalları
+82,TR-SPOR,TJK TV,,3. Spor kanalları
+83,TR-SPOR,Fight Network,,3. Spor kanalları
+84,TR-SPOR,NBA TV,,3. Spor kanalları
+85,TR-SPOR,tabii Spor,,3. Spor kanalları
+86,TR-SPOR,S Sport Plus,,3. Spor kanalları
+87,TR-SPOR,NTV Spor,,3. Spor kanalları
+88,TR-SPOR,Exxen Spor,,3. Spor kanalları
+89,TR-SPOR,Eurosport 4K,,3. Spor kanalları
+90,TR-SPOR,Real Madrid TV,,3. Spor kanalları
+91,TR-SPOR,Barça TV,,3. Spor kanalları
+92,TR-SPOR,MUTV,,3. Spor kanalları
+93,TR-SPOR,Chelsea TV,,3. Spor kanalları
+94,TR-SPOR,Liverpool FC TV,,3. Spor kanalları
+95,TR-SPOR,Benfica TV,,3. Spor kanalları
+96,TR-SPOR,Sporting TV,,3. Spor kanalları
+97,TR-SPOR,TS TV,,3. Spor kanalları
+98,TR-SPOR,Trace Sport Stars,,3. Spor kanalları
+99,TR-SPOR,Motorsport TV,,3. Spor kanalları
+100,TR-SPOR,Extreme Sports Channel,,3. Spor kanalları
+101,TR-SPOR,Fight Box,,3. Spor kanalları
+102,TR-SPOR,Golf Channel,,3. Spor kanalları
+103,TR-SPOR,Red Bull TV,,3. Spor kanalları
+104,TR-SPOR,Arena Sport 1,,3. Spor kanalları
+105,TR-SPOR,Arena Sport 2,,3. Spor kanalları
+106,TR-SPOR,Arena Sport 3,,3. Spor kanalları
+107,TR-SPOR,Sportklub,,3. Spor kanalları
+108,TR-SPOR,Premier Sports,,3. Spor kanalları
+109,TR-SPOR,Sky Sports Main Event,,3. Spor kanalları
+110,TR-SPOR,Sky Sports Premier League,,3. Spor kanalları
+111,TR-SPOR,Sky Sports Football,,3. Spor kanalları
+112,TR-SPOR,Sky Sports F1,,3. Spor kanalları
+113,TR-SPOR,Sky Sports Cricket,,3. Spor kanalları
+114,TR-SPOR,Sky Sports Golf,,3. Spor kanalları
+115,TR-SPOR,DAZN,,3. Spor kanalları
+116,TR-SPOR,Eleven Sports,,3. Spor kanalları
+117,TR-SPOR,Sport 1,,3. Spor kanalları
+118,TR-SPOR,Sport 2,,3. Spor kanalları
+119,TR-SPOR,ESPN,,3. Spor kanalları
+120,TR-SPOR,ESPN 2,,3. Spor kanalları
+121,TR-SPOR,Fox Sports,,3. Spor kanalları
+122,TR-SPOR,Fox Sports 1,,3. Spor kanalları
+123,TR-SPOR,TNT Sports,,3. Spor kanalları
+124,TR-SPOR,Tennis Channel,,3. Spor kanalları
+125,TR-SPOR,Lig TV,,3. Spor kanalları
+126,TR-HABER,CNN Türk,,2. Haber kanalları
+127,TR-HABER,NTV,,2. Haber kanalları
+128,TR-HABER,Habertürk,,2. Haber kanalları
+129,TR-HABER,TRT Haber,,2. Haber kanalları
+130,TR-HABER,A Haber,,2. Haber kanalları
+131,TR-HABER,A News,,2. Haber kanalları
+132,TR-HABER,Haber Global,,2. Haber kanalları
+133,TR-HABER,Bloomberg HT,,2. Haber kanalları
+134,TR-HABER,CNBC-e,,2. Haber kanalları
+135,TR-HABER,Ekotürk,,2. Haber kanalları
+136,TR-HABER,A Para,,2. Haber kanalları
+137,TR-HABER,Halk TV,,2. Haber kanalları
+138,TR-HABER,Sözcü TV,,2. Haber kanalları
+139,TR-HABER,Tele1,,2. Haber kanalları
+140,TR-HABER,KRT TV,,2. Haber kanalları
+141,TR-HABER,TVNET,,2. Haber kanalları
+142,TR-HABER,24 TV,,2. Haber kanalları
+143,TR-HABER,Ülke TV,,2. Haber kanalları
+144,TR-HABER,TGRT Haber,,2. Haber kanalları
+145,TR-HABER,Bengü Türk,,2. Haber kanalları
+146,TR-HABER,Ulusal Kanal,,2. Haber kanalları
+147,TR-HABER,Flash Haber,,2. Haber kanalları
+148,TR-HABER,Lider Haber,,2. Haber kanalları
+149,TR-HABER,Türk Haber,,2. Haber kanalları
+150,TR-HABER,Ekol TV,,2. Haber kanalları
+151,TR-HABER,Kanal 24,,2. Haber kanalları
+152,TR-HABER,Al Jazeera English,,2. Haber kanalları
+153,TR-HABER,Al Jazeera Arabic,,2. Haber kanalları
+154,TR-HABER,BBC News,,2. Haber kanalları
+155,TR-HABER,Sky News Arabia,,2. Haber kanalları
+156,TR-HABER,France 24 English,,2. Haber kanalları
+157,TR-HABER,France 24 Arabic,,2. Haber kanalları
+158,TR-HABER,Euronews,,2. Haber kanalları
+159,TR-HABER,Deutsche Welle English,,2. Haber kanalları
+160,TR-HABER,TRT World,,2. Haber kanalları
+161,TR-HABER,TV100,,2. Haber kanalları
+162,TR-HABER,Haber 7 TV,,2. Haber kanalları
+163,TR-HABER,Bloomberg TV,,2. Haber kanalları
+164,TR-HABER,CNBC International,,2. Haber kanalları
+165,TR-HABER,CNBC Europe,,2. Haber kanalları
+166,TR-HABER,Fox News,,2. Haber kanalları
+167,TR-HABER,Fox Business,,2. Haber kanalları
+168,TR-HABER,Sky News,,2. Haber kanalları
+169,TR-HABER,BBC World News,,2. Haber kanalları
+170,TR-HABER,CNN International,,2. Haber kanalları
+171,TR-HABER,Al Arabiya,,2. Haber kanalları
+172,TR-HABER,Al Hadath,,2. Haber kanalları
+173,TR-HABER,Al Mayadeen,,2. Haber kanalları
+174,TR-HABER,Al Ghad,,2. Haber kanalları
+175,TR-HABER,Al Jazeera Mubasher,,2. Haber kanalları
+176,TR-HABER,CGTN,,2. Haber kanalları
+177,TR-HABER,CGTN Arabic,,2. Haber kanalları
+178,TR-HABER,RT,,2. Haber kanalları
+179,TR-HABER,RT Arabic,,2. Haber kanalları
+180,TR-HABER,Euronews Türkçe,,2. Haber kanalları
+181,TR-HABER,Euronews Deutsch,,2. Haber kanalları
+182,TR-HABER,Euronews Français,,2. Haber kanalları
+183,TR-HABER,Euronews Español,,2. Haber kanalları
+184,TR-HABER,Euronews Italiano,,2. Haber kanalları
+185,TR-HABER,Euronews Russian,,2. Haber kanalları
+186,TR-HABER,Euronews Arabic,,2. Haber kanalları
+187,TR-HABER,DW Deutsch,,2. Haber kanalları
+188,TR-HABER,DW Arabia,,2. Haber kanalları
+189,TR-HABER,NHK World,,2. Haber kanalları
+190,TR-HABER,Press TV,,2. Haber kanalları
+191,TR-HABER,i24 News,,2. Haber kanalları
+192,TR-HABER,Newsmax,,2. Haber kanalları
+193,TR-HABER,ABC News Live,,2. Haber kanalları
+194,TR-HABER,CBS News 24/7,,2. Haber kanalları
+195,TR-HABER,NBC News Now,,2. Haber kanalları
+196,TR-HABER,C-SPAN,,2. Haber kanalları
+197,TR-ÇOCUK,TRT Çocuk,,7. Çocuk kanalları
+198,TR-ÇOCUK,Minika Çocuk,,7. Çocuk kanalları
+199,TR-ÇOCUK,Minika Go,,7. Çocuk kanalları
+200,TR-ÇOCUK,Nickelodeon,,7. Çocuk kanalları
+201,TR-ÇOCUK,Nick Jr.,,7. Çocuk kanalları
+202,TR-ÇOCUK,Nicktoons,,7. Çocuk kanalları
+203,TR-ÇOCUK,Cartoon Network,,7. Çocuk kanalları
+204,TR-ÇOCUK,Cartoonito,,7. Çocuk kanalları
+205,TR-ÇOCUK,Disney Junior,,7. Çocuk kanalları
+206,TR-ÇOCUK,CBeebies,,7. Çocuk kanalları
+207,TR-ÇOCUK,BabyTV,,7. Çocuk kanalları
+208,TR-ÇOCUK,Duck TV,,7. Çocuk kanalları
+209,TR-ÇOCUK,Moonbug Kids TV,,7. Çocuk kanalları
+210,TR-ÇOCUK,Azoomee,,7. Çocuk kanalları
+211,TR-ÇOCUK,Spacetoon,,7. Çocuk kanalları
+212,TR-ÇOCUK,TRT Diyanet Çocuk,,7. Çocuk kanalları
+213,TR-ÇOCUK,TRT Genç,,7. Çocuk kanalları
+214,TR-ÇOCUK,Disney Channel,,7. Çocuk kanalları
+215,TR-ÇOCUK,Disney XD,,7. Çocuk kanalları
+216,TR-ÇOCUK,Disney Cinemagic,,7. Çocuk kanalları
+217,TR-ÇOCUK,Boomerang,,7. Çocuk kanalları
+218,TR-ÇOCUK,JimJam,,7. Çocuk kanalları
+219,TR-ÇOCUK,BabyFirst,,7. Çocuk kanalları
+220,TR-ÇOCUK,Da Vinci Kids,,7. Çocuk kanalları
+221,TR-ÇOCUK,Pop,,7. Çocuk kanalları
+222,TR-ÇOCUK,Pop Max,,7. Çocuk kanalları
+223,TR-ÇOCUK,Tiny Pop,,7. Çocuk kanalları
+224,TR-ÇOCUK,CBBC,,7. Çocuk kanalları
+225,TR-ÇOCUK,Tiji,,7. Çocuk kanalları
+226,TR-ÇOCUK,Gulli,,7. Çocuk kanalları
+227,TR-ÇOCUK,Canal J,,7. Çocuk kanalları
+228,TR-ÇOCUK,Piwi+,,7. Çocuk kanalları
+229,TR-ÇOCUK,Boing,,7. Çocuk kanalları
+230,TR-ÇOCUK,Frisbee,,7. Çocuk kanalları
+231,TR-ÇOCUK,Super RTL,,7. Çocuk kanalları
+232,TR-ÇOCUK,Kika,,7. Çocuk kanalları
+233,TR-ÇOCUK,Kidsco,,7. Çocuk kanalları
+234,TR-ÇOCUK,Nick Jr. UK,,7. Çocuk kanalları
+235,TR-ÇOCUK,Nickelodeon Deutschland,,7. Çocuk kanalları
+236,TR-ÇOCUK,Cartoon Network UK,,7. Çocuk kanalları
+237,TR-ÇOCUK,Cartoon Network Europe,,7. Çocuk kanalları
+238,TR-ÇOCUK,Cartoon Network Arabic,,7. Çocuk kanalları
+239,TR-ÇOCUK,Nickelodeon Arabia,,7. Çocuk kanalları
+240,TR-ÇOCUK,Spacetoon Arabic,,7. Çocuk kanalları
+241,TR-ÇOCUK,Toyor Baby,,7. Çocuk kanalları
+242,TR-ÇOCUK,Toyor Al Janah,,7. Çocuk kanalları
+243,TR-ÇOCUK,Majid Kids TV,,7. Çocuk kanalları
+244,TR-ÇOCUK,Karameesh,,7. Çocuk kanalları
+245,TR-ÇOCUK,Jeem TV,,7. Çocuk kanalları
+246,TR-ÇOCUK,Baraem,,7. Çocuk kanalları
+247,TR-ÇOCUK,TRT EBA TV İlkokul,,7. Çocuk kanalları
+248,TR-BELGESEL,beIN İz,,"6. Belgesel, bilim ve doğa kanalları"
+249,TR-BELGESEL,beIN Home & Entertainment,,"6. Belgesel, bilim ve doğa kanalları"
+250,TR-BELGESEL,TRT Belgesel,,"6. Belgesel, bilim ve doğa kanalları"
+251,TR-BELGESEL,Tarih TV,,"6. Belgesel, bilim ve doğa kanalları"
+252,TR-BELGESEL,Discovery Channel,,"6. Belgesel, bilim ve doğa kanalları"
+253,TR-BELGESEL,Discovery Science,,"6. Belgesel, bilim ve doğa kanalları"
+254,TR-BELGESEL,Animal Planet,,"6. Belgesel, bilim ve doğa kanalları"
+255,TR-BELGESEL,National Geographic,,"6. Belgesel, bilim ve doğa kanalları"
+256,TR-BELGESEL,National Geographic Wild,,"6. Belgesel, bilim ve doğa kanalları"
+257,TR-BELGESEL,BBC Earth,,"6. Belgesel, bilim ve doğa kanalları"
+258,TR-BELGESEL,Viasat History,,"6. Belgesel, bilim ve doğa kanalları"
+259,TR-BELGESEL,Viasat Explore,,"6. Belgesel, bilim ve doğa kanalları"
+260,TR-BELGESEL,Viasat Nature,,"6. Belgesel, bilim ve doğa kanalları"
+261,TR-BELGESEL,Love Nature,,"6. Belgesel, bilim ve doğa kanalları"
+262,TR-BELGESEL,ID,,"6. Belgesel, bilim ve doğa kanalları"
+263,TR-BELGESEL,Crime + Investigation,,"6. Belgesel, bilim ve doğa kanalları"
+264,TR-BELGESEL,History,,"6. Belgesel, bilim ve doğa kanalları"
+265,TR-BELGESEL,Yaban TV,,"6. Belgesel, bilim ve doğa kanalları"
+266,TR-BELGESEL,Da Vinci,,"6. Belgesel, bilim ve doğa kanalları"
+267,TR-BELGESEL,English Club TV,,"6. Belgesel, bilim ve doğa kanalları"
+268,TR-BELGESEL,Nat Geo People,,"6. Belgesel, bilim ve doğa kanalları"
+269,TR-BELGESEL,Discovery Turbo,,"6. Belgesel, bilim ve doğa kanalları"
+270,TR-BELGESEL,Discovery Life,,"6. Belgesel, bilim ve doğa kanalları"
+271,TR-BELGESEL,Discovery Family,,"6. Belgesel, bilim ve doğa kanalları"
+272,TR-BELGESEL,Discovery World,,"6. Belgesel, bilim ve doğa kanalları"
+273,TR-BELGESEL,Smithsonian Channel,,"6. Belgesel, bilim ve doğa kanalları"
+274,TR-BELGESEL,CBS Reality,,"6. Belgesel, bilim ve doğa kanalları"
+275,TR-BELGESEL,Travel Channel,,"6. Belgesel, bilim ve doğa kanalları"
+276,TR-BELGESEL,H2,,"6. Belgesel, bilim ve doğa kanalları"
+277,TR-BELGESEL,History 2,,"6. Belgesel, bilim ve doğa kanalları"
+278,TR-BELGESEL,BBC Knowledge,,"6. Belgesel, bilim ve doğa kanalları"
+279,TR-BELGESEL,BBC Lifestyle,,"6. Belgesel, bilim ve doğa kanalları"
+280,TR-BELGESEL,BBC Brit,,"6. Belgesel, bilim ve doğa kanalları"
+281,TR-BELGESEL,Science Channel,,"6. Belgesel, bilim ve doğa kanalları"
+282,TR-BELGESEL,Nat Geo Abu Dhabi,,"6. Belgesel, bilim ve doğa kanalları"
+283,TR-BELGESEL,Nat Geo Kids,,"6. Belgesel, bilim ve doğa kanalları"
+284,TR-BELGESEL,Nat Geo Mundo,,"6. Belgesel, bilim ve doğa kanalları"
+285,TR-BELGESEL,Love Nature 4K,,"6. Belgesel, bilim ve doğa kanalları"
+286,TR-BELGESEL,Insight HD,,"6. Belgesel, bilim ve doğa kanalları"
+287,TR-BELGESEL,Travelxp,,"6. Belgesel, bilim ve doğa kanalları"
+288,TR-BELGESEL,Fashion TV,,"6. Belgesel, bilim ve doğa kanalları"
+289,TR-BELGESEL,Luxe TV,,"6. Belgesel, bilim ve doğa kanalları"
+290,TR-BELGESEL,Food Network,,"6. Belgesel, bilim ve doğa kanalları"
+291,TR-BELGESEL,Cooking Channel,,"6. Belgesel, bilim ve doğa kanalları"
+292,TR-BELGESEL,Tastemade,,"6. Belgesel, bilim ve doğa kanalları"
+293,TR-BELGESEL,RT Documentary,,"6. Belgesel, bilim ve doğa kanalları"
+294,TR-BELGESEL,Viasat Nature/History,,"6. Belgesel, bilim ve doğa kanalları"
+295,TR-BELGESEL,Sky Documentaries,,"6. Belgesel, bilim ve doğa kanalları"
+296,TR-BELGESEL,Sky Nature,,"6. Belgesel, bilim ve doğa kanalları"
+297,TR-BELGESEL,Sky History,,"6. Belgesel, bilim ve doğa kanalları"
+298,TR-BELGESEL,Quest,,"6. Belgesel, bilim ve doğa kanalları"
+299,TR-BELGESEL,Really,,"6. Belgesel, bilim ve doğa kanalları"
+300,TR-BELGESEL,Blaze,,"6. Belgesel, bilim ve doğa kanalları"
+301,TR-BELGESEL,Real Time,,"6. Belgesel, bilim ve doğa kanalları"
+302,TR-MÜZİK,Number1 TV,,8. Müzik kanalları
+303,TR-MÜZİK,Number1 Türk,,8. Müzik kanalları
+304,TR-MÜZİK,Number1 Rap,,8. Müzik kanalları
+305,TR-MÜZİK,Power TV,,8. Müzik kanalları
+306,TR-MÜZİK,Power Türk,,8. Müzik kanalları
+307,TR-MÜZİK,Dream Türk,,8. Müzik kanalları
+308,TR-MÜZİK,TRT Müzik,,8. Müzik kanalları
+309,TR-MÜZİK,TMB TV,,8. Müzik kanalları
+310,TR-MÜZİK,MCM Top,,8. Müzik kanalları
+311,TR-MÜZİK,Mezzo,,8. Müzik kanalları
+312,TR-MÜZİK,Cool Jazz,,8. Müzik kanalları
+313,TR-MÜZİK,Jazz Classics,,8. Müzik kanalları
+314,TR-MÜZİK,Classical Orchestral,,8. Müzik kanalları
+315,TR-MÜZİK,Classical Greats,,8. Müzik kanalları
+316,TR-MÜZİK,Deep Blues,,8. Müzik kanalları
+317,TR-MÜZİK,Hot Country UK,,8. Müzik kanalları
+318,TR-MÜZİK,Riddim,,8. Müzik kanalları
+319,TR-MÜZİK,MTV,,8. Müzik kanalları
+320,TR-MÜZİK,MTV Hits,,8. Müzik kanalları
+321,TR-MÜZİK,MTV 90s,,8. Müzik kanalları
+322,TR-MÜZİK,MTV 80s,,8. Müzik kanalları
+323,TR-MÜZİK,MTV Live,,8. Müzik kanalları
+324,TR-MÜZİK,MTV Rocks,,8. Müzik kanalları
+325,TR-MÜZİK,MTV Dance,,8. Müzik kanalları
+326,TR-MÜZİK,MTV Base,,8. Müzik kanalları
+327,TR-MÜZİK,MTV Music,,8. Müzik kanalları
+328,TR-MÜZİK,MTV Türkiye,,8. Müzik kanalları
+329,TR-MÜZİK,VH1,,8. Müzik kanalları
+330,TR-MÜZİK,VH1 Classic,,8. Müzik kanalları
+331,TR-MÜZİK,Trace Urban,,8. Müzik kanalları
+332,TR-MÜZİK,Trace Latina,,8. Müzik kanalları
+333,TR-MÜZİK,Trace Toca,,8. Müzik kanalları
+334,TR-MÜZİK,Trace Mziki,,8. Müzik kanalları
+335,TR-MÜZİK,Trace Gospel,,8. Müzik kanalları
+336,TR-MÜZİK,Trace Vanilla,,8. Müzik kanalları
+337,TR-MÜZİK,Trace Africa,,8. Müzik kanalları
+338,TR-MÜZİK,Kral TV,,8. Müzik kanalları
+339,TR-MÜZİK,Kral Pop TV,,8. Müzik kanalları
+340,TR-MÜZİK,Kral World,,8. Müzik kanalları
+341,TR-MÜZİK,Dream TV,,8. Müzik kanalları
+342,TR-MÜZİK,Stingray Classica,,8. Müzik kanalları
+343,TR-MÜZİK,Stingray Lite TV,,8. Müzik kanalları
+344,TR-MÜZİK,Stingray Qello,,8. Müzik kanalları
+345,TR-MÜZİK,Stingray Djazz,,8. Müzik kanalları
+346,TR-MÜZİK,Stingray Karaoke,,8. Müzik kanalları
+347,TR-MÜZİK,Mezzo Live HD,,8. Müzik kanalları
+348,TR-MÜZİK,Netd Müzik,,8. Müzik kanalları
+349,TR-MÜZİK,Deluxe Music,,8. Müzik kanalları
+350,TR-MÜZİK,Heart TV,,8. Müzik kanalları
+351,TR-MÜZİK,Clubbing TV,,8. Müzik kanalları
+352,TR-MÜZİK,Eska TV,,8. Müzik kanalları
+353,TR-MÜZİK,Polo TV,,8. Müzik kanalları
+354,TR-MÜZİK,Vox Music TV,,8. Müzik kanalları
+355,TR-MÜZİK,Rock TV,,8. Müzik kanalları
+356,TR-MÜZİK,Club MTV,,8. Müzik kanalları
+357,TR-DİNİ,VAV TV,,1. Ulusal ve genel yayın kanalları
+358,TR-DİNİ,Diyanet TV,,1. Ulusal ve genel yayın kanalları
+359,TR-DİNİ,Semerkand TV,,1. Ulusal ve genel yayın kanalları
+360,TR-DİNİ,Dost TV,,1. Ulusal ve genel yayın kanalları
+361,TR-SİNEMA,beIN Movies Premiere,,4. Sinema ve film kanalları
+362,TR-SİNEMA,beIN Movies Türk,,4. Sinema ve film kanalları
+363,TR-SİNEMA,beIN Movies Stars,,4. Sinema ve film kanalları
+364,TR-SİNEMA,MovieSmart Premium,,4. Sinema ve film kanalları
+365,TR-SİNEMA,MovieSmart Premium 2,,4. Sinema ve film kanalları
+366,TR-SİNEMA,MovieSmart Platin,,4. Sinema ve film kanalları
+367,TR-SİNEMA,MovieSmart Platin 2,,4. Sinema ve film kanalları
+368,TR-SİNEMA,MovieSmart Gold,,4. Sinema ve film kanalları
+369,TR-SİNEMA,MovieSmart Action,,4. Sinema ve film kanalları
+370,TR-SİNEMA,MovieSmart Fest,,4. Sinema ve film kanalları
+371,TR-SİNEMA,MovieSmart Family,,4. Sinema ve film kanalları
+372,TR-SİNEMA,MovieSmart Classic,,4. Sinema ve film kanalları
+373,TR-SİNEMA,MovieSmart Türk,,4. Sinema ve film kanalları
+374,TR-SİNEMA,Sinema TV,,4. Sinema ve film kanalları
+375,TR-SİNEMA,Sinema TV 2,,4. Sinema ve film kanalları
+376,TR-SİNEMA,Sinema Yerli,,4. Sinema ve film kanalları
+377,TR-SİNEMA,Sinema Yerli 2,,4. Sinema ve film kanalları
+378,TR-SİNEMA,Sinema Aksiyon,,4. Sinema ve film kanalları
+379,TR-SİNEMA,Sinema Aksiyon 2,,4. Sinema ve film kanalları
+380,TR-SİNEMA,Sinema Komedi,,4. Sinema ve film kanalları
+381,TR-SİNEMA,Sinema Aile,,4. Sinema ve film kanalları
+382,TR-SİNEMA,Sinema Aile 2,,4. Sinema ve film kanalları
+383,TR-SİNEMA,Sinema 1001,,4. Sinema ve film kanalları
+384,TR-SİNEMA,Sinema 1002,,4. Sinema ve film kanalları
+385,TR-SİNEMA,FilmBox,,4. Sinema ve film kanalları
+386,TR-SİNEMA,FilmScreen International,,4. Sinema ve film kanalları
+387,TR-SİNEMA,Movies 24,,4. Sinema ve film kanalları
+388,TR-SİNEMA,FX,,4. Sinema ve film kanalları
+389,TR-SİNEMA,Epic Drama,,4. Sinema ve film kanalları
+390,TR-SİNEMA,TV+ Keşfet Aksiyon,,4. Sinema ve film kanalları
+391,TR-SİNEMA,TV+ Keşfet Drama,,4. Sinema ve film kanalları
+392,TR-SİNEMA,beIN Movies Premiere 2,,4. Sinema ve film kanalları
+393,TR-SİNEMA,beIN Movies Stars 2,,4. Sinema ve film kanalları
+394,TR-SİNEMA,beIN Movies Action,,4. Sinema ve film kanalları
+395,TR-SİNEMA,beIN Movies Family,,4. Sinema ve film kanalları
+396,TR-SİNEMA,FilmBox Premium,,4. Sinema ve film kanalları
+397,TR-SİNEMA,FilmBox Action,,4. Sinema ve film kanalları
+398,TR-SİNEMA,FilmBox Family,,4. Sinema ve film kanalları
+399,TR-SİNEMA,FilmBox Arthouse,,4. Sinema ve film kanalları
+400,TR-SİNEMA,FilmBox Stars,,4. Sinema ve film kanalları
+401,TR-SİNEMA,Sony Movies,,4. Sinema ve film kanalları
+402,TR-SİNEMA,Sony Movies Action,,4. Sinema ve film kanalları
+403,TR-SİNEMA,Sony Movies Classic,,4. Sinema ve film kanalları
+404,TR-SİNEMA,Hallmark Channel,,4. Sinema ve film kanalları
+405,TR-SİNEMA,Hallmark Movies & Mysteries,,4. Sinema ve film kanalları
+406,TR-SİNEMA,Turner Classic Movies,,4. Sinema ve film kanalları
+407,TR-SİNEMA,Paramount Network,,4. Sinema ve film kanalları
+408,TR-SİNEMA,Studio Universal,,4. Sinema ve film kanalları
+409,TR-SİNEMA,MGM Channel,,4. Sinema ve film kanalları
+410,TR-SİNEMA,Cinemax,,4. Sinema ve film kanalları
+411,TR-SİNEMA,Starz,,4. Sinema ve film kanalları
+412,TR-SİNEMA,Showtime,,4. Sinema ve film kanalları
+413,TR-SİNEMA,Film4,,4. Sinema ve film kanalları
+414,TR-SİNEMA,Sky Cinema Premiere,,4. Sinema ve film kanalları
+415,TR-SİNEMA,Sky Cinema Action,,4. Sinema ve film kanalları
+416,TR-SİNEMA,Sky Cinema Comedy,,4. Sinema ve film kanalları
+417,TR-SİNEMA,Sky Cinema Family,,4. Sinema ve film kanalları
+418,TR-SİNEMA,Sky Cinema Drama,,4. Sinema ve film kanalları
+419,TR-SİNEMA,Sky Cinema Thriller,,4. Sinema ve film kanalları
+420,TR-SİNEMA,Sky Cinema Greats,,4. Sinema ve film kanalları
+421,TR-SİNEMA,Sky Cinema Select,,4. Sinema ve film kanalları
+422,TR-SİNEMA,Sky Cinema Hits,,4. Sinema ve film kanalları
+423,TR-SİNEMA,Cine Latino,,4. Sinema ve film kanalları
+424,TR-SİNEMA,Cinéfaz,,4. Sinema ve film kanalları
+425,TR-SİNEMA,Ciné+ Premier,,4. Sinema ve film kanalları
+426,TR-SİNEMA,Ciné+ Frisson,,4. Sinema ve film kanalları
+427,TR-SİNEMA,Ciné+ Club,,4. Sinema ve film kanalları
+428,TR-SİNEMA,Ciné+ Famiz,,4. Sinema ve film kanalları
+429,TR-SİNEMA,Ciné+ Emotion,,4. Sinema ve film kanalları
+430,TR-SİNEMA,Ciné+ Classic,,4. Sinema ve film kanalları
+431,TR-SİNEMA,Warner TV,,4. Sinema ve film kanalları
+432,TR-SİNEMA,Movies Now,,4. Sinema ve film kanalları
+433,TR-SİNEMA,Kino Polska,,4. Sinema ve film kanalları
+434,TR-DİZİ,beIN Series 1,,5. Dizi ve eğlence kanalları
+435,TR-DİZİ,beIN Series 2,,5. Dizi ve eğlence kanalları
+436,TR-DİZİ,DiziSmart Premium,,5. Dizi ve eğlence kanalları
+437,TR-DİZİ,DiziSmart Max,,5. Dizi ve eğlence kanalları
+438,TR-DİZİ,TLC,,5. Dizi ve eğlence kanalları
+439,TR-DİZİ,DMAX,,5. Dizi ve eğlence kanalları
+440,TR-DİZİ,Cosmo EN,,5. Dizi ve eğlence kanalları
+441,TR-DİZİ,BBC First,,5. Dizi ve eğlence kanalları
+442,TR-DİZİ,Comedy Central,,5. Dizi ve eğlence kanalları
+443,TR-DİZİ,E!,,5. Dizi ve eğlence kanalları
+444,TR-DİZİ,Fox Life,,5. Dizi ve eğlence kanalları
+445,TR-DİZİ,Lifetime,,5. Dizi ve eğlence kanalları
+446,TR-DİZİ,AXN,,5. Dizi ve eğlence kanalları
+447,TR-DİZİ,Universal TV,,5. Dizi ve eğlence kanalları
+448,TR-DİZİ,beIN Series Comedy,,5. Dizi ve eğlence kanalları
+449,TR-DİZİ,beIN Series Sci-Fi,,5. Dizi ve eğlence kanalları
+450,TR-DİZİ,CBS Drama,,5. Dizi ve eğlence kanalları
+451,TR-DİZİ,CBS Justice,,5. Dizi ve eğlence kanalları
+452,TR-DİZİ,Syfy,,5. Dizi ve eğlence kanalları
+453,TR-DİZİ,13th Street,,5. Dizi ve eğlence kanalları
+454,TR-DİZİ,Fox Crime,,5. Dizi ve eğlence kanalları
+455,TR-DİZİ,Sony Entertainment Television,,5. Dizi ve eğlence kanalları
+456,TR-DİZİ,Sony Channel,,5. Dizi ve eğlence kanalları
+457,TR-DİZİ,BBC One,,5. Dizi ve eğlence kanalları
+458,TR-DİZİ,BBC Two,,5. Dizi ve eğlence kanalları
+459,TR-DİZİ,BBC Three,,5. Dizi ve eğlence kanalları
+460,TR-DİZİ,BBC Four,,5. Dizi ve eğlence kanalları
+461,TR-DİZİ,ITV,,5. Dizi ve eğlence kanalları
+462,TR-DİZİ,ITV2,,5. Dizi ve eğlence kanalları
+463,TR-DİZİ,ITV3,,5. Dizi ve eğlence kanalları
+464,TR-DİZİ,ITV4,,5. Dizi ve eğlence kanalları
+465,TR-DİZİ,Channel 4,,5. Dizi ve eğlence kanalları
+466,TR-DİZİ,Channel 5,,5. Dizi ve eğlence kanalları
+467,TR-DİZİ,E4,,5. Dizi ve eğlence kanalları
+468,TR-DİZİ,More4,,5. Dizi ve eğlence kanalları
+469,TR-DİZİ,Dave,,5. Dizi ve eğlence kanalları
+470,TR-DİZİ,Gold,,5. Dizi ve eğlence kanalları
+471,TR-DİZİ,Drama,,5. Dizi ve eğlence kanalları
+472,TR-DİZİ,Alibi,,5. Dizi ve eğlence kanalları
+473,TR-DİZİ,Yesterday,,5. Dizi ve eğlence kanalları
+474,TR-DİZİ,W,,5. Dizi ve eğlence kanalları
+475,TR-DİZİ,Sky Atlantic,,5. Dizi ve eğlence kanalları
+476,TR-DİZİ,Sky Comedy,,5. Dizi ve eğlence kanalları
+477,TR-DİZİ,Sky Crime,,5. Dizi ve eğlence kanalları
+478,TR-DİZİ,Sky Witness,,5. Dizi ve eğlence kanalları
+479,TR-DİZİ,Sky Max,,5. Dizi ve eğlence kanalları
+480,TR-DİZİ,Sky Arts,,5. Dizi ve eğlence kanalları
+481,TR-DİZİ,FXX,,5. Dizi ve eğlence kanalları
+482,TR-DİZİ,FXM,,5. Dizi ve eğlence kanalları
+483,TR-DİZİ,Fox,,5. Dizi ve eğlence kanalları
+484,TR-YEREL,TV42,,10. Yerel ve bölgesel kanallar
+485,TR-YEREL,Kanal 3,,10. Yerel ve bölgesel kanallar
+486,TR-YEREL,TV Den,,10. Yerel ve bölgesel kanallar
+487,TR-YEREL,Bir TV,,10. Yerel ve bölgesel kanallar
+488,TR-YEREL,Egemax TV,,10. Yerel ve bölgesel kanallar
+489,TR-YEREL,Kanal 32,,10. Yerel ve bölgesel kanallar
+490,TR-YEREL,Kon TV,,10. Yerel ve bölgesel kanallar
+491,TR-YEREL,TV264,,10. Yerel ve bölgesel kanallar
+492,TR-YEREL,TV Kayseri,,10. Yerel ve bölgesel kanallar
+493,TR-YEREL,Ordu Altaş TV,,10. Yerel ve bölgesel kanallar
+494,TR-YEREL,Ekin Türk TV,,10. Yerel ve bölgesel kanallar
+495,TR-YEREL,Kanal Fırat,,10. Yerel ve bölgesel kanallar
+496,TR-YEREL,Çiftçi TV,,10. Yerel ve bölgesel kanallar
+497,TR-YEREL,Aksu TV,,10. Yerel ve bölgesel kanallar
+498,TR-YEREL,Kanal 26,,10. Yerel ve bölgesel kanallar
+499,TR-YEREL,Can Tempo TV,,10. Yerel ve bölgesel kanallar
+500,TR-YEREL,Eskişehir ES TV,,10. Yerel ve bölgesel kanallar
+501,TR-YEREL,Van65,,10. Yerel ve bölgesel kanallar
+502,TR-YEREL,ER TV,,10. Yerel ve bölgesel kanallar
+503,TR-YEREL,ON4 TV,,10. Yerel ve bölgesel kanallar
+504,TR-YEREL,Kanal 12,,10. Yerel ve bölgesel kanallar
+505,TR-YEREL,Kanal 15,,10. Yerel ve bölgesel kanallar
+506,TR-YEREL,GRT,,10. Yerel ve bölgesel kanallar
+507,TR-YEREL,BRTV,,10. Yerel ve bölgesel kanallar
+508,TR-YEREL,Kanal Urfa,,10. Yerel ve bölgesel kanallar
+509,TR-YEREL,Kanal 33,,10. Yerel ve bölgesel kanallar
+510,TR-YEREL,HRT TV,,10. Yerel ve bölgesel kanallar
+511,TR-YEREL,Güneydoğu TV,,10. Yerel ve bölgesel kanallar
+512,TR-YEREL,Line TV,,10. Yerel ve bölgesel kanallar
+513,TR-YEREL,Kanal V,,10. Yerel ve bölgesel kanallar
+514,TR-YEREL,ON6,,10. Yerel ve bölgesel kanallar
+515,TR-YEREL,AS TV,,10. Yerel ve bölgesel kanallar
+516,TR-YEREL,Kadırga TV,,10. Yerel ve bölgesel kanallar
+517,TR-YEREL,Ege TV,,10. Yerel ve bölgesel kanallar
+518,TR-YEREL,TV35,,10. Yerel ve bölgesel kanallar
+519,TR-YEREL,Kanal 35,,10. Yerel ve bölgesel kanallar
+520,TR-YEREL,Rumeli TV,,10. Yerel ve bölgesel kanallar
+521,TR-YEREL,TV52,,10. Yerel ve bölgesel kanallar
+522,TR-YEREL,Kanal 38,,10. Yerel ve bölgesel kanallar
+523,TR-YEREL,Kanal 54,,10. Yerel ve bölgesel kanallar
+524,TR-YEREL,Gün TV,,10. Yerel ve bölgesel kanallar
+525,TR-YEREL,Mevlana TV,,10. Yerel ve bölgesel kanallar
+526,TR-YEREL,Erciyes TV,,10. Yerel ve bölgesel kanallar
+527,TR-YEREL,Başkent TV,,10. Yerel ve bölgesel kanallar
+528,TR-YEREL,Kanal 27,,10. Yerel ve bölgesel kanallar
+529,TR-YEREL,TV 61,,10. Yerel ve bölgesel kanallar
+530,TR-YEREL,Kanal 61,,10. Yerel ve bölgesel kanallar
+531,TR-YEREL,Kanal S,,10. Yerel ve bölgesel kanallar
+532,TR-YEREL,Pamukkale TV,,10. Yerel ve bölgesel kanallar
+533,TR-YEREL,Kanal Denizli,,10. Yerel ve bölgesel kanallar
+534,TR-YEREL,Mersin TV,,10. Yerel ve bölgesel kanallar
+535,TR-YEREL,Akdeniz TV,,10. Yerel ve bölgesel kanallar
+536,TR-YEREL,Kanal Antalya,,10. Yerel ve bölgesel kanallar
+537,TR-YEREL,Sakarya TV,,10. Yerel ve bölgesel kanallar
+538,TR-YEREL,Bursa Hakimiyet TV,,10. Yerel ve bölgesel kanallar
+539,TR-YEREL,Malatya TV,,10. Yerel ve bölgesel kanallar
+540,TR-YEREL,Kanal 19,,10. Yerel ve bölgesel kanallar
+541,TR-YEREL,Kanal 7 Konya,,10. Yerel ve bölgesel kanallar
+542,TR-DİĞER,Deutsche Welle,,9. Yabancı ve uluslararası kanallar
+543,TR-DİĞER,TV5 Monde,,9. Yabancı ve uluslararası kanallar
+544,TR-DİĞER,Rai 1,,9. Yabancı ve uluslararası kanallar
+545,TR-DİĞER,Russia 24,,9. Yabancı ve uluslararası kanallar
+546,TR-DİĞER,NTV Mir,,9. Yabancı ve uluslararası kanallar
+547,TR-DİĞER,RTVI,,9. Yabancı ve uluslararası kanallar
+548,TR-DİĞER,Izvestiya,,9. Yabancı ve uluslararası kanallar
+549,TR-DİĞER,Moscow 24,,9. Yabancı ve uluslararası kanallar
+550,TR-DİĞER,Start World,,9. Yabancı ve uluslararası kanallar
+551,TR-DİĞER,Start Air,,9. Yabancı ve uluslararası kanallar
+552,TR-DİĞER,Domashniy International,,9. Yabancı ve uluslararası kanallar
+553,TR-DİĞER,Perets International,,9. Yabancı ve uluslararası kanallar
+554,TR-DİĞER,Crystal TV Prime,,9. Yabancı ve uluslararası kanallar
+555,TR-DİĞER,Crystal TV Xtra,,9. Yabancı ve uluslararası kanallar
+556,TR-DİĞER,Crystal TV Mega World,,9. Yabancı ve uluslararası kanallar
+557,TR-DİĞER,Footprint TV,,9. Yabancı ve uluslararası kanallar
+558,TR-DİĞER,Lumen Christian TV,,9. Yabancı ve uluslararası kanallar
+559,TR-DİĞER,AIT TV,,9. Yabancı ve uluslararası kanallar
+560,TR-DİĞER,GHC,,9. Yabancı ve uluslararası kanallar
+561,TR-DİĞER,Kids Arena,,9. Yabancı ve uluslararası kanallar
+562,TR-DİĞER,Arirang,,9. Yabancı ve uluslararası kanallar
+563,TR-DİĞER,Rai News 24,,9. Yabancı ve uluslararası kanallar
+564,TR-DİĞER,Rai 2,,9. Yabancı ve uluslararası kanallar
+565,TR-DİĞER,Rai 3,,9. Yabancı ve uluslararası kanallar
+566,TR-DİĞER,ZDF,,9. Yabancı ve uluslararası kanallar
+567,TR-DİĞER,ARD,,9. Yabancı ve uluslararası kanallar
+568,TR-DİĞER,RTL,,9. Yabancı ve uluslararası kanallar
+569,TR-DİĞER,RTL 2,,9. Yabancı ve uluslararası kanallar
+570,TR-DİĞER,Sat.1,,9. Yabancı ve uluslararası kanallar
+571,TR-DİĞER,ProSieben,,9. Yabancı ve uluslararası kanallar
+572,TR-DİĞER,VOX,,9. Yabancı ve uluslararası kanallar
+573,TR-DİĞER,Kabel Eins,,9. Yabancı ve uluslararası kanallar
+574,TR-DİĞER,Rossiya 1,,9. Yabancı ve uluslararası kanallar
+575,TR-DİĞER,Channel One Russia,,9. Yabancı ve uluslararası kanallar
+576,TR-DİĞER,REN TV,,9. Yabancı ve uluslararası kanallar
+577,TR-DİĞER,Mir 24,,9. Yabancı ve uluslararası kanallar
+578,TR-DİĞER,TF1,,9. Yabancı ve uluslararası kanallar
+579,TR-DİĞER,France 2,,9. Yabancı ve uluslararası kanallar
+580,TR-DİĞER,France 3,,9. Yabancı ve uluslararası kanallar
+581,TR-DİĞER,M6,,9. Yabancı ve uluslararası kanallar
+582,TR-DİĞER,Arte,,9. Yabancı ve uluslararası kanallar
+583,TR-DİĞER,TVE Internacional,,9. Yabancı ve uluslararası kanallar
+584,TR-DİĞER,RTP Internacional,,9. Yabancı ve uluslararası kanallar
+585,TR-DİĞER,TVP Polonia,,9. Yabancı ve uluslararası kanallar
+586,TR-DİĞER,MBC 1,,9. Yabancı ve uluslararası kanallar
+587,TR-DİĞER,MBC 2,,9. Yabancı ve uluslararası kanallar
+588,TR-DİĞER,MBC 3,,9. Yabancı ve uluslararası kanallar
+589,TR-DİĞER,MBC 4,,9. Yabancı ve uluslararası kanallar
+590,TR-DİĞER,MBC Masr,,9. Yabancı ve uluslararası kanallar
+591,TR-DİĞER,Dubai TV,,9. Yabancı ve uluslararası kanallar
+592,TR-DİĞER,Abu Dhabi TV,,9. Yabancı ve uluslararası kanallar
+593,TR-DİĞER,Sharjah TV,,9. Yabancı ve uluslararası kanallar
+594,TR-DİĞER,Al Hurra,,9. Yabancı ve uluslararası kanallar
+595,TR-DİĞER,LBC,,9. Yabancı ve uluslararası kanallar
+596,TR-DİĞER,Nile TV,,9. Yabancı ve uluslararası kanallar
+597,TR-DİĞER,Kurdistan24,,9. Yabancı ve uluslararası kanallar
+598,TR-DİĞER,Rudaw,,9. Yabancı ve uluslararası kanallar
+599,TR-DİĞER,NRT,,9. Yabancı ve uluslararası kanallar
+600,TR-DİĞER,Zagros TV,,9. Yabancı ve uluslararası kanallar
+601,TR-DİĞER,AzTV,,9. Yabancı ve uluslararası kanallar
+602,TR-DİĞER,ITV Azerbaijan,,9. Yabancı ve uluslararası kanallar
+603,TR-DİĞER,Space TV,,9. Yabancı ve uluslararası kanallar
+604,TR-DİĞER,CBC Azerbaijan,,9. Yabancı ve uluslararası kanallar
+605,TR-DİĞER,Khabar 24,,9. Yabancı ve uluslararası kanallar
+606,TR-DİĞER,Belarus 24,,9. Yabancı ve uluslararası kanallar
+607,TR-DİĞER,RTS Srbija,,9. Yabancı ve uluslararası kanallar
+608,TR-DİĞER,BHT 1,,9. Yabancı ve uluslararası kanallar
+609,TR-DİĞER,FTV,,9. Yabancı ve uluslararası kanallar
+610,TR-DİĞER,ERT World,,9. Yabancı ve uluslararası kanallar
+611,TR-DİĞER,Kanal 5,,9. Yabancı ve uluslararası kanallar
+612,TR-DİĞER,Dubai One,,9. Yabancı ve uluslararası kanallar

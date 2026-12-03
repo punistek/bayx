@@ -85,6 +85,9 @@ M3U_BACKUPS             = 1   # tr.m3u'da kanal başına en fazla kaç yedek kay
 MIN_PUBLISH_SCORE       = 35
 # zirhli.m3u tr.m3u'ya yazılırken grup adları kendi kategorilerimize çevrilsin mi?
 # (Ad, logo, adres, sıra AYNEN kalır; yalnızca "ULUSAL ➤ DİNİ" → "TR-DİNİ" gibi düzeltme.)
+# tr.m3u: True → tüm kanallar (zırhlılar dahil) kategori + liste sırasıyla tek parça yazılır.
+# False → eski davranış: zırhlı kayıtlar en üstte, ardından otomatik liste.
+M3U_SORTED = True
 ARMOR_NORMALIZE_GROUPS  = True  # bundan düşük puanlı kaynak yayınlanmaz (zırhlılar hariç)
 
 # ================================================================= güvenli yayın (koruma)
@@ -198,11 +201,20 @@ CRED_QUERY_KEYS = {"username", "password", "user", "pass", "pwd", "passwd", "mac
 CRED_PATH_SKIP  = {"hls", "live", "stream", "streams", "tv", "channel", "channels", "play",
                    "video", "media", "cdn", "content", "out", "v1", "v2", "api", "tr", "iptv", "ch"}
 
+# Kanal adı ne olursa olsun uygunsuz içerik verdiği görülen YAYIN sunucuları (alt alan adları
+# dahil). Bu sunuculardaki hiçbir adres listeye alınmaz. Uygulamada da aynı liste var
+# (tv_models.dart → kTvBlockedHosts).
+BLOCKED_STREAM_HOSTS = (
+    "iptvmate.net",   # 2026-12-04: spor/çocuk kanalı adları altında +18 reklam yayını
+)
+
 # ================================================================= kalite kapısı
 YASAKLI_SET = {
     # yetişkin
     "adult", "xxx", "+18", "yetişkin", "yetiskin", "porn", "pink", "redlight",
     "playboy", "penthouse", "vivid", "hustler", "erotic", "erotik", "forbidden", "sikis",
+    # şifreli (açılmayan) yayınlar: "136 NATURE TIME / ŞİFRELİ"
+    "şifreli", "sifreli", "şıfreli", "şifrelı",
     # film / dizi / VOD (canlı TV değil)
     "film", "movie", "movies", "dizi", "diziler", "dizileri", "series", "sinema",
     "vod", "yesilcam", "yeşilçam", "belgesel diziler", "netflix", "exxen", "gain",
@@ -219,7 +231,9 @@ YASAKLI_SET = {
 VOD_URL_HINTS = ["/movie/", "/movies/", "/series/", "/vod/", "/film/"]
 
 JUNK_NAME_RE = _re.compile(
-    r"(svg|xmlns|viewbox|data:|base64|\bhttp\b|%3c|3csvg|</|/>|\bwww\b|\.png|\.jpg|\.svg)",
+    r"(svg|xmlns|viewbox|data:|base64|\bhttp\b|%3c|3csvg|</|/>|\bwww\b|\.png|\.jpg|\.svg"
+    # liste dosyası adları ("ULUSAL M3U", "get.php?username=…") ve "D48F0DCCE2A0…" gibi anlamsız kodlar
+    r"|\bm3u8?\b|\.m3u|get\.?php|^\s*[0-9a-f]{12,}\s*$)",
     _re.I)
 MAX_NAME_LEN = 46
 MIN_LETTER_RATIO = 0.45
@@ -232,11 +246,16 @@ TR_HINTS = ("tr", "turk", "türk", "turkiye", "türkiye", "turkey", "trt", "trt1
 
 # ================================================================= isim temizleme
 STRIP_TAGS_RE = _re.compile(
-    r"\b(FHD|UHD|HD|SD|4K|8K|HEVC|H265|H264|RAW|PLUS|VIP|MOBILE|HQ|LQ|BACKUP|YEDEK\s*\d*|ALT|TEST|"
+    r"\b(FULL\s?HD|FHD|UHD|HDD|HDR|HD|SD|4K|8K|HEVC|H265|H264|RAW|PLUS|VIP|MOBILE|HQ|LQ|BACKUP|YEDEK\s*\d*|ALT|TEST|"
     r"(?:1080|720|576|480|360|240)P|\d{2,3}FPS|FPS|CANLI|LIVE|"
     r"EUROPE|EURO|\bEUR\b|\bEU\b)\b", _re.I)
 # Baştaki ülke/kategori önekleri: "TR:", "TR |", "[TR]", "TR-", "TÜRKİYE:" ...
 PREFIX_RE = _re.compile(r"^\s*(?:\|?\s*(?:TR|TUR|TURK|TÜRK|TURKIYE|TÜRKİYE|TURKEY)\s*[:|\-»]+\s*)+", _re.I)
+# Ada yapışık kanal numarası: "2704 - NUMBER ONE TÜRK", "136 NATURE TIME" ("24 TV", "360" korunur:
+# tireli her numara, tiresizse yalnız 3-4 haneli ve ardından en az 4 harf varsa atılır).
+LEAD_NUM_RE = _re.compile(r"^\s*(?:\d{1,4}\s*[-–]\s*|\d{3,4}\s+(?=\S*[^\W\d_]{4}))", _re.UNICODE)
+# Sondaki gereksiz ekler: "TRT SPOR TR", "ÇİFTÇİ TV ULUSAL"
+TRAIL_TAG_RE = _re.compile(r"\s+(?:TR|ULUSAL)\s*$", _re.I)
 YEDEK_GLUED_RE = _re.compile(r"(YEDEK|BACKUP|ALT)\s*\d*$", _re.I)   # "ATVYEDEK46" → "ATV"
 BRACKETS_RE = _re.compile(r"\[.*?\]|\(.*?\)|\{.*?\}")
 SITE_RE     = _re.compile(r"\b[\w\-]+\.(com|net|org|tv|site|online|club|info|xyz|me|io|live|stream)\b", _re.I)
@@ -252,7 +271,9 @@ G_ULUSAL, G_HABER, G_SPOR = "TR-ULUSAL", "TR-HABER", "TR-SPOR"
 G_COCUK, G_BELGESEL, G_MUZIK = "TR-ÇOCUK", "TR-BELGESEL", "TR-MÜZİK"
 G_DINI, G_YEREL, G_SINEMA, G_DIZI = "TR-DİNİ", "TR-YEREL", "TR-SİNEMA", "TR-DİZİ"
 DEFAULT_GROUP = "TR-DİĞER"
-GROUP_ORDER = [G_ULUSAL, G_HABER, G_SPOR, G_COCUK, G_BELGESEL, G_MUZIK, G_DINI,
+# Uygulamadaki sıra: Tümü · Ulusal · Spor · Haber · Çocuk · Belgesel · Müzik · Dini · Sinema ·
+# Dizi · Yerel · Diğer  ("Tümü" uygulamanın kendi sekmesi). Uygulamadaki kTvGroupOrder ile aynı olmalı.
+GROUP_ORDER = [G_ULUSAL, G_SPOR, G_HABER, G_COCUK, G_BELGESEL, G_MUZIK, G_DINI,
                G_SINEMA, G_DIZI, G_YEREL, DEFAULT_GROUP]
 
 # Anahtar kelime → kategori. SIRA ÖNEMLİ: ilk eşleşen kazanır (ör. "ULUSAL ➤ DİNİ" → DİNİ).

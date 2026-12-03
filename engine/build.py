@@ -70,6 +70,16 @@ def load_armor(reg):
         lines = lines[1:]
     block = "\n".join(lines).strip("\n")
     chans = parse.parse(raw, source=C.ARMOR_FILE)
+    # Başında #EXTINF olmayan çıplak LİSTE adresleri (ulusal.m3u, get.php?username=…) kanal
+    # değildir: listede "ULUSAL M3U", "GET PHP USERNAME…" diye çıkıyorlardı.
+    before = len(chans)
+    chans = [c for c in chans
+             if not (clean.has_credentials(c.url) or clean.blocked_host(c.url)
+                     or re.search(r"\.m3u(?:\?|$)", c.url.split("#")[0], re.I)
+                     # #EXTINF'siz satırın adı dosya adıdır: "taraftarium24_kanallar.m3u8"
+                     or re.search(r"\.m3u8?$", (c.name or "").strip(), re.I))]
+    if len(chans) != before:
+        log.info("Zırhlı liste: %d liste adresi/şifreli kayıt kanal sayılmadı", before - len(chans))
     for c in chans:
         c.armored = True
         c.raw_name = c.name
@@ -322,11 +332,6 @@ def assemble(reg, chans, probes, recs):
     for c, p, r in zip(chans, probes, recs):
         groups[c.cid].append((c, p, r))
 
-    armor_order = {}
-    for c in chans:
-        if c.armored and c.cid not in armor_order:
-            armor_order[c.cid] = len(armor_order)
-
     channels = []
     for cid, items in groups.items():
         if not cid:
@@ -370,6 +375,9 @@ def assemble(reg, chans, probes, recs):
         name = meta.get("name") if known else names.most_common(1)[0][0]
         group = meta.get("group") if known else grp.most_common(1)[0][0]
         gidx = C.GROUP_ORDER.index(group) if group in C.GROUP_ORDER else 99
+        # Sıra: kategori → kanal listesindeki (Excel) sıra → listede olmayanlar ada göre.
+        # (Eskiden zırhlı kanallar kategoriden bağımsız en başa geçiyordu.)
+        order = meta.get("order", 10**6) if known else 10**6
         channels.append({
             "id": cid,
             "name": name,
@@ -381,8 +389,7 @@ def assemble(reg, chans, probes, recs):
             "status": best["status"] if best else "dead",
             "score": best["score"] if best else 0,
             "sources": keep,
-            "_order": (0 if armored else 1, armor_order.get(cid, 0), gidx,
-                       meta.get("order", 999), name),
+            "_order": (gidx, order, clean.fold(name)),
         })
     channels.sort(key=lambda ch: ch["_order"])
     return channels
