@@ -45,6 +45,9 @@ class Probe:
     reason: str = ""
     kind: str = ""                # hls | dash | ts | ?
     latency_ms: int = 0
+    # Açılış süresi: oynatıcının ilk görüntüyü alana kadar yaptığı istekler (HLS: ana liste +
+    # varyant + ilk parça). Kaynak sıralamasında hız ölçüsü budur (latency_ms yalnız ilk istek).
+    startup_ms: int = 0
     http: int = 0
     width: int = 0
     height: int = 0
@@ -279,8 +282,10 @@ def _pick_variant(variants):
 def _probe_once(url, headers, insecure):
     p = Probe(url=url, _headers=dict(headers or {}))
     t = C.TEST_TIMEOUT
+    t_start = time.monotonic()
     code, ct, body, final, ms = _get(url, headers, C.MANIFEST_MAX_BYTES, t, insecure)
     p.http, p.latency_ms = code, ms
+    p.startup_ms = ms
     if code in BLOCK_CODES:
         raise _Fail("blocked", f"http {code}", code)
     if code not in (200, 206):
@@ -348,6 +353,7 @@ def _probe_once(url, headers, insecure):
             raise _Fail("dead", "segment not media")
         if not p.encrypted and audio_only_bytes(b4):
             raise _Fail("dead", "radio (audio only)")
+        p.startup_ms = int((time.monotonic() - t_start) * 1000)
         p._media_url, p._seq, p._last_seg = media_url, m["seq"], m["segs"][-1]
         p._target, p._t = m["target"] or 6.0, time.monotonic()
         p.status, p.reason = "ok", "hls segment ok"

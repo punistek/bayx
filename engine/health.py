@@ -108,6 +108,7 @@ class UrlState:
         t = now_ts()
         rec["runs"] = (rec.get("runs", []) + [{
             "t": t, "s": p.status, "r": C.REGION, "ms": p.latency_ms,
+            "st": getattr(p, "startup_ms", 0) or p.latency_ms,
         }])[-C.HISTORY_LEN:]
         if p.ok:
             rec["fails_row"] = 0
@@ -163,6 +164,21 @@ def reliability(runs):
         s_sum += w * (1.0 if r["s"] == "ok" else 0.6 if r["s"] == "unstable"
                       else 0.3 if r["s"] == "blocked" else 0.0)
     return s_sum / w_sum
+
+
+def reliability_pct(rec):
+    """Kaynağın açılma yüzdesi (son HISTORY_LEN test, yeniler ağır basar): 0..100."""
+    return int(round(100 * reliability(rec.get("runs"))))
+
+
+def startup_ms(rec, p=None, last=5):
+    """Açılış süresi: son `last` BAŞARILI testin ortancası (tek ölçüm sapabilir)."""
+    vals = [r.get("st") or r.get("ms") or 0 for r in (rec.get("runs") or [])
+            if r.get("s") in ("ok", "unstable")][-last:]
+    vals = sorted(v for v in vals if v > 0)
+    if not vals:
+        return getattr(p, "startup_ms", 0) or getattr(p, "latency_ms", 0) or 0
+    return vals[len(vals) // 2]
 
 
 def score(rec, p):

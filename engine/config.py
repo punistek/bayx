@@ -85,6 +85,13 @@ M3U_BACKUPS             = 1   # tr.m3u'da kanal başına en fazla kaç yedek kay
 MIN_PUBLISH_SCORE       = 35
 # zirhli.m3u tr.m3u'ya yazılırken grup adları kendi kategorilerimize çevrilsin mi?
 # (Ad, logo, adres, sıra AYNEN kalır; yalnızca "ULUSAL ➤ DİNİ" → "TR-DİNİ" gibi düzeltme.)
+# Bu kategorilerde kanalın kaynakları HIZ + GÜVENİLİRLİĞE göre sıralanır:
+#   önce açılma yüzdesi (5'lik dilimler: %100-96 aynı dilim), dilim içinde en hızlı açılan önce;
+#   1080p'den büyük (4K) kaynaklar dilimin sonuna (ağır, TV kutularında geç açılıyor).
+# Diğer kategoriler eskisi gibi puana (score) göre sıralanır.
+SPEED_SORT_GROUPS = {"TR-ULUSAL", "TR-SPOR", "TR-BELGESEL"}
+SPEED_SORT_BAND   = 5      # yüzde dilimi
+
 # tr.m3u: True → tüm kanallar (zırhlılar dahil) kategori + liste sırasıyla tek parça yazılır.
 # False → eski davranış: zırhlı kayıtlar en üstte, ardından otomatik liste.
 M3U_SORTED = True

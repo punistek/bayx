@@ -16,7 +16,8 @@ from . import site_providers
 from . import budget
 from . import config as C
 from .fetch import get_json, get_text
-from .health import SourceState, UrlState, geo_grace, stream_key
+from .health import (SourceState, UrlState, geo_grace, reliability_pct, startup_ms,
+                     stream_key)
 
 log = logging.getLogger("build")
 
@@ -356,15 +357,21 @@ def assemble(reg, chans, probes, recs):
             srcs.append({
                 "url": c.url, "headers": c.headers or {}, "score": sc, "status": status,
                 "reason": p.reason, "latency_ms": p.latency_ms, "kind": p.kind,
+                "reliability": reliability_pct(r), "startup_ms": startup_ms(r, p),
                 "width": p.width or r.get("width", 0), "height": p.height or r.get("height", 0),
                 "vcodec": p.vcodec or r.get("vcodec", ""), "audio": p.has_audio,
                 "progress": p.progress, "tls_insecure": p.tls_insecure,
                 "armored": c.armored, "last_ok": r.get("last_ok", 0),
                 "_m3u_extra": c.extra,
             })
-        # iyi olan önce; eşit puanda zırhlı önce
         rank = {"ok": 0, "unstable": 1, "geo": 2}
-        srcs.sort(key=lambda s: (rank.get(s["status"], 3), -s["score"], not s["armored"]))
+        group = meta.get("group") if known else grp.most_common(1)[0][0]
+        if group in C.SPEED_SORT_GROUPS:
+            # Ulusal / Spor / Belgesel: güvenilir + en hızlı açılan kaynak 1. sırada
+            srcs.sort(key=lambda s: _speed_key(s, rank))
+        else:
+            # iyi olan önce; eşit puanda zırhlı önce
+            srcs.sort(key=lambda s: (rank.get(s["status"], 3), -s["score"], not s["armored"]))
         working = [s for s in srcs if s["status"] in rank]
         if not working and not armored:
             continue
@@ -373,7 +380,6 @@ def assemble(reg, chans, probes, recs):
             keep += [s for s in srcs if s["armored"] and s not in keep]
         best = keep[0] if keep and keep[0]["status"] in rank else None
         name = meta.get("name") if known else names.most_common(1)[0][0]
-        group = meta.get("group") if known else grp.most_common(1)[0][0]
         gidx = C.GROUP_ORDER.index(group) if group in C.GROUP_ORDER else 99
         # Sıra: kategori → kanal listesindeki (Excel) sıra → listede olmayanlar ada göre.
         # (Eskiden zırhlı kanallar kategoriden bağımsız en başa geçiyordu.)
@@ -393,6 +399,14 @@ def assemble(reg, chans, probes, recs):
         })
     channels.sort(key=lambda ch: ch["_order"])
     return channels
+
+
+def _speed_key(s, rank):
+    """Hız sıralaması: durum → açılma yüzdesi dilimi (yüksek önce) → 4K sona →
+    açılış süresi (kısa önce) → puan. Ölçümü olmayan (0 ms) kaynak dilimin sonuna."""
+    band = (100 - s.get("reliability", 0)) // C.SPEED_SORT_BAND     # %100-96 → 0, %95-91 → 1
+    ms = s.get("startup_ms") or 10**6
+    return (rank.get(s["status"], 3), band, (s.get("height") or 0) > 1080, ms, -s["score"])
 
 
 # ============================================================== ana akış
