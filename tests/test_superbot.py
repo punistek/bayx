@@ -114,7 +114,9 @@ def test_official_defs_file_is_valid():
     names = {d["name"] for d in defs}
     assert {"Show TV", "Kanal D", "TV8", "NTV", "Star TV"} <= names
     for d in defs:
-        assert d["page"].startswith("https://")
+        assert d.get("page") or d.get("urls") or d.get("url")
+        for u in [d.get("page"), d.get("url"), *(d.get("urls") or [])]:
+            assert u is None or u.startswith("https://")
 
 
 def test_rules_json_roundtrip():

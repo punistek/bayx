@@ -178,6 +178,13 @@ FAMELACK_TR = "https://raw.githubusercontent.com/famelack/famelack-data/main/tv/
 # Kanalların KENDİ resmî canlı yayın sayfalarından güncel adres çözümü (official.py).
 OFFICIAL_FILE = "official_sources.json"
 OFFICIAL_ENABLED = _env_bool("OFFICIAL_ENABLED", True)
+# Sayfa kodunda adres yoksa (JavaScript ile geliyorsa) sayfayı gerçek tarayıcıda açıp
+# oynatıcının istediği .m3u8 adresini ağ trafiğinden yakala (Playwright kuruluysa).
+OFFICIAL_BROWSER = _env_bool("OFFICIAL_BROWSER", True)
+OFFICIAL_BROWSER_BUDGET_SEC = _env_int("OFFICIAL_BROWSER_BUDGET_SEC", 240)  # tüm tarayıcı turu
+OFFICIAL_BROWSER_WAIT_SEC = _env_int("OFFICIAL_BROWSER_WAIT_SEC", 12)      # kanal başına bekleme
+# Son sağlam resmî adresler (sayfa bir tur açılmazsa bunlar denenir).
+OFFICIAL_MEMORY = os.path.join(STATE_DIR, "official.json")
 
 # Kardeş sunucu kuralları: aynı yayının bilinen ikinci adresi. Bir adres listede
 # görülünce kardeşi de aday olarak test edilir (ana adres düşerse yedek hazır olur).

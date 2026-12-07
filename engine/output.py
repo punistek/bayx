@@ -205,6 +205,7 @@ def build_report(channels, st, healthy, m3u_n, armor, reg):
             why = Counter(s["reason"] for s in c["sources"]).most_common(1)
             R.append(f"- {c['name']} — {len(c['sources'])} kayıt · {why[0][0] if why else '?'}")
         R += ["", "</details>"]
+    R += official_report()
     R += ["", "## Gruplara göre sağlam kanallar", ""]
     for g, n in sorted(groups.items(), key=lambda x: -x[1]):
         R.append(f"- **{g}:** {n}")
@@ -226,6 +227,40 @@ def build_report(channels, st, healthy, m3u_n, armor, reg):
             R.append(f"- {r}: {n}")
     R += ["", f"_iptv-org ile zenginleştirilen kanal: {reg.enriched}_", ""]
     return "\n".join(R)
+
+
+def official_report():
+    """RAPOR.md "Resmî kaynaklar": kanal kanal nasıl bulundu, test sonucu ne oldu."""
+    from . import official
+    rep = official.REPORT
+    if not rep:
+        return []
+    rows, n_ok, n_fail = [], 0, 0
+    for name in sorted(rep):
+        r = rep[name]
+        how = ", ".join(dict.fromkeys(r.get("how") or [])) or "—"
+        tests = r.get("test") or {}
+        oks = [u for u, (st, _) in tests.items() if st in OK_SET]
+        if oks:
+            n_ok += 1
+            res = f"✅ {len(oks)}/{len(tests)} adres sağlam"
+        elif tests:
+            n_fail += 1
+            why = Counter(reason.split(":")[0] for _, reason in tests.values()).most_common(1)[0][0]
+            res = f"❌ adres bulundu ama yayın açılmadı ({why})"
+        elif r.get("urls"):
+            res = "⏳ test edilmedi (süre doldu, karantinada ya da adres ön elemede düştü)"
+        else:
+            n_fail += 1
+            res = "⚠️ " + (r.get("reason") or "adres bulunamadı")
+        rows.append(f"| {name} | {how} | {res} |")
+    return ["", "## Resmî kaynaklar", "",
+            f"Kanalların kendi sitelerinden: **{n_ok}** kanal sağlam · **{n_fail}** sorunlu "
+            f"(toplam {len(rep)} tanım, official_sources.json). "
+            "Nasıl: sayfa = sayfa kodundan · tarayıcı = sayfa gerçek tarayıcıda açılıp yakalandı · "
+            "sabit = kanalın kendi sunucusundaki sabit adres · hafıza = son sağlam adres.",
+            "", "<details><summary>Kanal kanal</summary>", "",
+            "| Kanal | Nasıl bulundu | Sonuç |", "|---|---|---|"] + rows + ["", "</details>"]
 
 
 def _has_cred(url):

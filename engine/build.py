@@ -461,6 +461,7 @@ def run(opts=None):
     deep_pass(to_test, probes, url_state, st, opts)
 
     recs = [url_state.record(c, p) for c, p in zip(to_test, probes)]
+    official.annotate(to_test, probes)   # resmî kaynak raporu + son sağlam adres hafızası
     for p in probes:
         st.status[p.status] += 1
         if not p.ok:
@@ -488,6 +489,7 @@ def run(opts=None):
     if st.publish or opts.state_only:
         url_state.save()
         src_state.save()
+        official.save_memory()
     else:
         # Toplu başarısızlık büyük ihtimalle ağ/GitHub sorunu: hafızaya "ölü" yazıp
         # sağlam adresleri karantinaya sokmayalım.
