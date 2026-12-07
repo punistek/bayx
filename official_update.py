@@ -168,6 +168,8 @@ def patch_m3u(text, changed):
             if c.extra:
                 extra_by_url[c.url] = c.extra
     for ch in changed:
+        if ch.get("gizli") or ch.get("yasak"):
+            continue                       # yönetim gizledi / yasakladı: tr.m3u'ya girmez
         working = [s for s in ch["sources"] if s.get("status") in OK_SET][:1 + C.M3U_BACKUPS]
         if not working:
             continue

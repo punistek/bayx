@@ -22,6 +22,7 @@ from engine import extra_sources, official  # noqa: E402
 def _no_external_sources(monkeypatch):
     monkeypatch.setattr(C, "OFFICIAL_ENABLED", False)
     monkeypatch.setattr(C, "FAMELACK_TR", "")
+    monkeypatch.setattr(C, "KANAL_DUZEN_URL", "")      # yönetimin kanal düzeni: sunucuya gidilmez
     # Bir test bayrakları açsa bile gerçek ağa gitmesin:
     monkeypatch.setattr(official, "resolve_one", lambda d: None)
     monkeypatch.setattr(extra_sources, "famelack", lambda url=None: [])

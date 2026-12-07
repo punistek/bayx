@@ -11,7 +11,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as FutTimeout
 from dataclasses import dataclass, field
 
-from . import clean, extra_sources, guard, identity, json_lists, liveness, official, output, parse, siblings, sources
+from . import clean, extra_sources, guard, identity, json_lists, kanal_duzen, liveness, official, output, parse, siblings, sources
 from . import site_providers
 from . import budget
 from . import config as C
@@ -477,6 +477,7 @@ def run(opts=None):
     st.source_yield = dict(yield_.most_common(15))
 
     channels = assemble(reg, to_test, probes, recs)
+    channels = kanal_duzen.apply(channels, kanal_duzen.load())   # yönetimin sırası / gizli / yasak
     healthy = sum(1 for ch in channels if ch["status"] in ("ok", "unstable", "geo"))
 
     fetch_args = (st.sources_ok, st.sources_total) if opts.fetch_sources else (None, None)

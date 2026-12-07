@@ -186,6 +186,14 @@ OFFICIAL_BROWSER_WAIT_SEC = _env_int("OFFICIAL_BROWSER_WAIT_SEC", 12)      # kan
 # Son sağlam resmî adresler (sayfa bir tur açılmazsa bunlar denenir).
 OFFICIAL_MEMORY = os.path.join(STATE_DIR, "official.json")
 
+# Yönetimin kanal düzeni (yönetim uygulaması → Kanal Düzenle): sıra, kategori, gizli, yasak.
+# Boş bırakılırsa kapalı. Sunucuya ulaşılamazsa son kopya (KANAL_DUZEN_STATE) kullanılır.
+KANAL_DUZEN_URL = os.environ.get(
+    "KANAL_DUZEN_URL",
+    "https://script.google.com/macros/s/AKfycbxWmpfiF2n_w0_dVgy3CPAnczRUi-rm8_QR1U6H_JVinXw-7tHuJ9vytbgsJXHnFXIt/exec"
+    "?action=kanalduzen")
+KANAL_DUZEN_STATE = os.path.join(STATE_DIR, "kanal_duzen.json")
+
 # Kardeş sunucu kuralları: aynı yayının bilinen ikinci adresi. Bir adres listede
 # görülünce kardeşi de aday olarak test edilir (ana adres düşerse yedek hazır olur).
 # (desen, şablon) — şablonda \1, \2 … desenin grupları.

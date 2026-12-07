@@ -49,6 +49,8 @@ def build_m3u(channels, armor_block, armor=None):
         parts.append(armor_block)
     lines, n = [], 0
     for ch in channels:
+        if ch.get("gizli") or ch.get("yasak"):
+            continue                       # yönetim gizledi / yasakladı (kanal_duzen.py)
         working = [s for s in ch["sources"] if s["status"] in OK_SET]
         if ch["armored"]:
             if any(s["armored"] for s in working):
@@ -74,6 +76,8 @@ def _build_m3u_sorted(parts, channels):
     Zırhlı kanal hiç sağlam kaynağı olmasa da düşmez: zırhlı adresiyle yazılır."""
     lines, n = [], 0
     for ch in channels:
+        if ch.get("gizli") or ch.get("yasak"):
+            continue                       # yönetim gizledi / yasakladı (kanal_duzen.py)
         working = [s for s in ch["sources"] if s["status"] in OK_SET]
         extra = working[:1 + C.M3U_BACKUPS]
         if not extra and ch["armored"]:
