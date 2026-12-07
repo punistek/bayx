@@ -49,3 +49,4 @@ https://raw.githubusercontent.com/kodlama155-ctrl/tv/main/a.m3u
 https://raw.githubusercontent.com/qazim/IPTV/main/TurkAzeri.m3u
 https://raw.githubusercontent.com/kodlama155-ctrl/tv/main/browser_discovered.m3u
 https://raw.githubusercontent.com/akifdepoozel-crypto/car-tv-turkiye/main/CAR_TV_Turkiye_Tum_130_Calisan_Final.m3u
+https://gist.githubusercontent.com/mmmvural-ship-it/74d2288a312ebc4f230a58246368d4c7/raw/channels.json
