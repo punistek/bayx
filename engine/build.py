@@ -11,7 +11,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as FutTimeout
 from dataclasses import dataclass, field
 
-from . import clean, extra_sources, guard, identity, liveness, official, output, parse, siblings, sources
+from . import clean, extra_sources, guard, identity, json_lists, liveness, official, output, parse, siblings, sources
 from . import site_providers
 from . import budget
 from . import config as C
@@ -61,8 +61,11 @@ class RunStats:
 
 
 # ============================================================== zırhlı liste
-def load_armor(reg):
-    """zirhli.m3u: (ham_blok, kanallar). Blok tr.m3u'ya BİREBİR yazılır."""
+def load_armor(reg, fetch=True):
+    """zirhli.m3u: (ham_blok, kanallar). Blok tr.m3u'ya BİREBİR yazılır.
+
+    ".json" ile biten satırlar kanal değil KANAL LİSTESİDİR: içindeki her kanal zırhlı
+    kayıt olur (json_lists.load_armor_json). fetch=False → indirmeden son kopya."""
     if not os.path.exists(C.ARMOR_FILE):
         return "", []
     raw = open(C.ARMOR_FILE, encoding="utf-8").read()
@@ -71,6 +74,11 @@ def load_armor(reg):
         lines = lines[1:]
     block = "\n".join(lines).strip("\n")
     chans = parse.parse(raw, source=C.ARMOR_FILE)
+    # JSON kanal listeleri (ör. gist'teki channels.json): adresin kendisi kanal değil.
+    json_urls = list(dict.fromkeys(c.url for c in chans if json_lists.is_json_url(c.url)))
+    if json_urls:
+        chans = [c for c in chans if not json_lists.is_json_url(c.url)]
+        chans += json_lists.load_armor_json(json_urls, fetch=fetch)
     # Başında #EXTINF olmayan çıplak LİSTE adresleri (ulusal.m3u, get.php?username=…) kanal
     # değildir: listede "ULUSAL M3U", "GET PHP USERNAME…" diye çıkıyorlardı.
     before = len(chans)
@@ -116,6 +124,11 @@ def fetch_source(item):
         group = "Filbox" if "/filbox/world/" in url else "Filbox TR"
         return url, kind, [parse.Channel(name, url, group=group, source=url)]
     if not re.search(r"^\s*#EXTINF:", txt, re.MULTILINE | re.IGNORECASE):
+        # m3u değil: JSON kanal listesi olabilir ({"name", "streamUrl", "backupUrl" …})
+        if txt.lstrip()[:1] in ("[", "{"):
+            chans = json_lists.parse_json(txt, source=url)
+            if chans is not None:
+                return url, kind, chans
         return url, kind, None
     return url, kind, parse.parse(txt, source=url)
 
@@ -417,6 +430,8 @@ def run(opts=None):
     url_state, src_state = UrlState(), SourceState()
     reg = identity.load_registry(get_json if opts.fetch_sources else None)
 
+    # Zırhlı JSON listeleri her modda indirilir (tek küçük dosya; --test-only Türkiye
+    # doğrulamasında da kanallar eksik kalmasın). Açılmazsa son sağlam kopya kullanılır.
     armor_block, armor = load_armor(reg)
     armor_urls = {stream_key(c.url, c.headers) for c in armor}
     cands = gather(reg, opts, st, src_state, url_state, armor_urls)

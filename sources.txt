@@ -7,6 +7,7 @@
 #   https://github.com/kullanici/depo/tree/main/klasor  → yalnızca o klasör
 #   https://github.com/kullanici/depo/blob/main/tr.m3u  → tek dosya (raw'a çevrilir)
 #   https://gist.github.com/kullanici/abc123def         → gist içindeki m3u dosyaları
+#   https://.../channels.json                           → JSON kanal listesi (name / streamUrl / backupUrl …)
 #
 # Buraya eklenen kaynaklar karantinaya alınmaz, her çalışmada taranır.
 # Kullanıcı adı/şifre içeren panel adresleri (get.php?username=..., /user/pass/123)

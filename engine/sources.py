@@ -164,7 +164,7 @@ def gist_m3u_urls(user, gid):
     if not j:
         return [f"https://gist.githubusercontent.com/{user}/{gid}/raw"]
     return [f["raw_url"] for name, f in (j.get("files") or {}).items()
-            if name.lower().endswith(M3U_EXT) or "mpegurl" in (f.get("type") or "")]
+            if name.lower().endswith(M3U_EXT + (".json",)) or "mpegurl" in (f.get("type") or "")]
 
 
 SLUG_RE = re.compile(r"^([\w.-]+)/([\w.-]+)$")
