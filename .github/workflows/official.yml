@@ -1,0 +1,66 @@
+name: Resmî Kaynak Tazeleme
+
+# Kanalların kendi sitelerindeki (Show, Kanal D, Halk TV, TRT…) güncel yayın adresini saatte bir
+# çözer, sağlık testinden geçirir ve sağlamsa channels.json + tr.m3u'da o kanalın en üstüne koyar.
+# Başka hiçbir kanala dokunmaz. Tam liste taraması (update.yml) 6 saatte bir ayrıca çalışır.
+on:
+  schedule:
+    - cron: '47 * * * *'          # saatte bir
+  workflow_dispatch:
+
+concurrency:
+  group: resmi-kaynak
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  tazele:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Kütüphaneler + tarayıcı
+        run: |
+          pip install -r requirements.txt playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Testler
+        run: python -m pytest -q tests/test_official.py
+
+      # Son sağlam resmî adres hafızası (state/official.json) "durum" dalında
+      - name: Hafızayı yükle
+        run: bash .github/scripts/durum.sh load || mkdir -p state
+
+      - name: Resmî adresleri çöz ve test et
+        run: python official_update.py --resolve 2>&1 | tee resmi.log
+
+      - name: Uygula ve kaydet
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cp state/official_live.json /tmp/official_live.json 2>/dev/null || { echo "Sonuç yok"; exit 0; }
+          for i in 1 2 3; do
+            # Her denemede EN GÜNCEL listeye yamala (tam güncelleme arada yayınlamış olabilir)
+            git fetch -q origin "${GITHUB_REF_NAME}"
+            git reset -q --hard "origin/${GITHUB_REF_NAME}"
+            mkdir -p state && cp /tmp/official_live.json state/official_live.json
+            python official_update.py --apply
+            git add tr.m3u channels.json
+            if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
+            git commit -q -m "Resmî kaynaklar tazelendi ($(date -u +'%d-%m-%Y %H:%M') UTC)"
+            git push -q && exit 0
+            sleep $((i * 5))
+          done
+          echo "Push başarısız"; exit 1
+
+      - name: Özet
+        if: always()
+        run: '[ -f resmi.log ] && { echo "## Resmî kaynaklar"; echo; echo "\`\`\`"; grep -E "✅|—|Resmî" resmi.log; echo "\`\`\`"; } >> "$GITHUB_STEP_SUMMARY" || true'
