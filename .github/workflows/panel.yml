@@ -2,6 +2,8 @@ name: Canlı Spor Panel
 
 # config.e-droid.net'teki "CANLI SPOR PANEL" adreslerini bulur -> paneller.json
 # (uygulamadaki Panel 1/Panel 2 WebView istasyonları). Hafif iş: maclar.json ile aynı desen.
+# Aynı iş içinde betmatiktv156.com'un 7/24 kanal listesi de bulunur -> betmatik.json
+# (uygulamadaki TV Kanalları istasyonuna katılır, bkz. engine/betmatik.py).
 on:
   schedule:
     - cron: '7 */2 * * *'        # 2 saatte bir
@@ -30,10 +32,14 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Panel testleri
-        run: python -m pytest -q tests/test_panels.py
+        run: python -m pytest -q tests/test_panels.py tests/test_betmatik.py
 
       - name: Panel adreslerini bul
         run: python panel_update.py
+
+      - name: Betmatik kanallarını bul
+        run: python betmatik_update.py
+        continue-on-error: true   # ISP engeli/domain değişimi paneller.json'u durdurmasın
 
       - name: Kaydet
         run: |
@@ -41,6 +47,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           [ -f paneller.json ] || { echo "paneller.json yok"; exit 0; }
           git add paneller.json
+          [ -f betmatik.json ] && git add betmatik.json || true
           if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
           git commit -q -m "Panel adresleri güncellendi ($(date -u +'%d-%m-%Y %H:%M') UTC)"
           for i in 1 2 3; do
