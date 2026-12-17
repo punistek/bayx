@@ -7,7 +7,7 @@ import pytest
 
 from engine.site_providers import collect
 from engine.site_providers.common import Page, safe_url, extract_stream
-from engine.site_providers import atom, andro, selcuk, xsport, palazzo, zeus, trgoals
+from engine.site_providers import atom, andro, selcuk, xsport, palazzo, zeus, trgoals, kacakspor5
 from engine.parse import parse, write_m3u
 
 
@@ -88,6 +88,42 @@ def test_palazzo_plaintext_player():
     out = palazzo.discover(c, {'base_url':'https://palazzo.test/', 'channels':{'601':'beIN Sports 1'}})
     assert len(out) == 1 and out[0].url == 'https://cdn.test/sp1.m3u8'
     assert out[0].headers['Referer'] == 'https://p.test/'
+
+
+def test_kacakspor5_reads_cards_and_resolves_api():
+    # Kanal kimliği/adı sayfadan okunur (conf['channels'] verilmezse); sonra
+    # her biri için sitenin kendi JSON API'si (stream-resolve) çağrılır.
+    c = FakeClient({
+        'https://kacakspor5.test/':
+            '<a class="single-match-row" data-name="beIN Sports 1" title="beIN Sports 1" '
+            'data-stream="androstreamlivebs1" href="/channel/bein-sports-1-canli-izle">x</a>',
+        'https://kacakspor5.test/api/v1/stream-resolve?id=androstreamlivebs1':
+            '{"ok":true,"stream_url":"https://andro.test/checklist/batutest.m3u8","id":"androstreamlivebs1"}',
+    })
+    out = kacakspor5.discover(c, {'base_url': 'https://kacakspor5.test/'})
+    assert len(out) == 1
+    assert out[0].name == 'beIN Sports 1'
+    assert out[0].url == 'https://andro.test/checklist/batutest.m3u8'
+    assert out[0].headers['Referer'] == 'https://kacakspor5.test/'
+
+
+def test_kacakspor5_channels_override_skips_page_scrape():
+    c = FakeClient({
+        'https://kacakspor5.test/': '<html>no cards here</html>',
+        'https://kacakspor5.test/api/v1/stream-resolve?id=xyz':
+            '{"ok":true,"stream_url":"https://andro.test/checklist/xyz.m3u8"}',
+    })
+    out = kacakspor5.discover(c, {'base_url': 'https://kacakspor5.test/', 'channels': {'xyz': 'S Sport 1'}})
+    assert len(out) == 1 and out[0].name == 'S Sport 1'
+
+
+def test_kacakspor5_bad_api_response_is_skipped():
+    c = FakeClient({
+        'https://kacakspor5.test/':
+            '<a data-name="beIN Sports 1" data-stream="androstreamlivebs1">x</a>',
+        'https://kacakspor5.test/api/v1/stream-resolve?id=androstreamlivebs1': '{"ok":false}',
+    })
+    assert kacakspor5.discover(c, {'base_url': 'https://kacakspor5.test/'}) == []
 
 
 def test_palazzo_aes_html_if_available():
