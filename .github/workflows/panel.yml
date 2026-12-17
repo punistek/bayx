@@ -1,0 +1,50 @@
+name: Canlı Spor Panel
+
+# config.e-droid.net'teki "CANLI SPOR PANEL" adreslerini bulur -> paneller.json
+# (uygulamadaki Panel 1/Panel 2 WebView istasyonları). Hafif iş: maclar.json ile aynı desen.
+on:
+  schedule:
+    - cron: '7 */2 * * *'        # 2 saatte bir
+  workflow_dispatch:
+
+concurrency:
+  group: panel-listesi
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  paneller:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Kütüphaneler
+        run: pip install -r requirements.txt
+
+      - name: Panel testleri
+        run: python -m pytest -q tests/test_panels.py
+
+      - name: Panel adreslerini bul
+        run: python panel_update.py
+
+      - name: Kaydet
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          [ -f paneller.json ] || { echo "paneller.json yok"; exit 0; }
+          git add paneller.json
+          if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
+          git commit -q -m "Panel adresleri güncellendi ($(date -u +'%d-%m-%Y %H:%M') UTC)"
+          for i in 1 2 3; do
+            git pull -q --rebase -X theirs && git push -q && exit 0
+            sleep $((i * 5))
+          done
+          echo "Push başarısız"; exit 1
