@@ -119,11 +119,6 @@
           "url": "https://deathless.pantonum1.workers.dev/eu2.m3u8"
         }
       ]
-    },
-    "kacakspor5": {
-      "enabled": true,
-      "base_url": "https://www.kacakspor5.com",
-      "domain_candidates": []
     }
   }
 }
