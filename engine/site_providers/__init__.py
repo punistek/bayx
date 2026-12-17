@@ -14,13 +14,13 @@ import logging
 import os
 from collections import Counter
 
-from . import selcuk, atom, andro, xsport, palazzo, zeus, trgoals
+from . import selcuk, atom, andro, xsport, palazzo, zeus, trgoals, kacakspor5
 from .common import Client, static_list
 
 log = logging.getLogger('site_providers')
 PROVIDERS = {
     'selcuk': selcuk, 'atom': atom, 'andro': andro, 'xsport': xsport,
-    'palazzo': palazzo, 'zeus': zeus, 'trgoals': trgoals,
+    'palazzo': palazzo, 'zeus': zeus, 'trgoals': trgoals, 'kacakspor5': kacakspor5,
 }
 DEFAULT_CONFIG = 'site_providers.json'
 
