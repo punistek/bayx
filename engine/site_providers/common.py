@@ -160,6 +160,24 @@ def origin_of(url):
     return f'{p.scheme}://{p.netloc}'
 
 
+def static_list(provider, conf):
+    """conf['streams']: [{"name":..,"url":..,"referer":"","origin":""}, ...] -> Channel listesi.
+
+    Kazıma yok; kullanıcı tarafından girilmiş sabit HLS adresleri (ör. trgoals).
+    YENİ bir sabit-liste kaynağı eklemek Python modülü GEREKTİRMEZ: site_providers.json'daki
+    "static_sources" altına bir girdi eklemek yeterlidir (bkz. __init__.py: collect()).
+    """
+    result = []
+    for ch in conf.get('streams', []):
+        if not isinstance(ch, dict):
+            continue
+        out = item(provider, ch.get('name', provider), ch.get('url'),
+                   referer=ch.get('referer', ''), origin=ch.get('origin', ''))
+        if out:
+            result.append(out)
+    return result
+
+
 def try_get(client, url, headers=None):
     if not url:
         return None

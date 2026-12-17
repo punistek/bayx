@@ -9,13 +9,14 @@ kullanmadan önce update_list.py ile test edilmelidir.
 """
 import argparse
 import logging
-from engine.site_providers import PROVIDERS, collect
+from engine.site_providers import PROVIDERS, collect, load_config
 from engine.parse import write_m3u
 
 
 def main():
+    static_names = list((load_config().get('static_sources') or {}))
     p = argparse.ArgumentParser()
-    p.add_argument('--provider', choices=['all', *PROVIDERS], default='all')
+    p.add_argument('--provider', choices=['all', *PROVIDERS, *static_names], default='all')
     p.add_argument('--output', default='site_candidates.m3u')
     p.add_argument('--dry-run', action='store_true', help='liste dosyası oluşturma')
     args = p.parse_args()

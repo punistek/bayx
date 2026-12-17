@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-NetV Gold (config.e-droid.net) kataloğundaki "CANLI SPOR PANEL" / "CANLI SPOR
-PANEL 2" girdilerini bulur -> paneller.json.
+NetV Gold (config.e-droid.net) kataloğundaki "CANLI SPOR PANEL" tarzı panel
+menü girdilerini bulur -> paneller.json.
 
 PuuStream TV uygulaması bu adresleri WebView'de açar (eklenti/medya adresi DEĞİL,
 kaynağın kendi maç listesi + player sayfası, bkz. uygulamadaki tv_panels.dart).
@@ -9,12 +9,17 @@ Kaynak go: kimliğini (idgo) değiştirebilir (atom -> atom100 gibi); biz görü
 başlık metnine göre buluyoruz, kimlik değişse de takip ederiz. Format hiç
 tanınmazsa eski paneller.json'a DOKUNULMAZ (uygulama son iyi adreste kalır).
 
+Hangi panellerin aranacağı panel_sites.json'dan okunur (bkz. load_site_defs).
+YENİ BİR PANEL EKLEMEK İÇİN KOD DEĞİŞTİRMEK GEREKMEZ: panel_sites.json'a bir
+satır eklemek yeterlidir; uygulama derlenmez, yalnız bot tarafı güncellenir.
+
 Çıktı (paneller.json):
   {"version":1, "generated_at":<sn>, "panels":[
      {"id":"panel1","title":"Panel 1","url":"https://..."},
-     {"id":"panel2","title":"Panel 2","url":"https://..."}]}
+     {"id":"panel2","title":"Panel 2","url":"https://..."}, ...]}
 """
 import json
+import os
 import re
 import time
 
@@ -22,15 +27,33 @@ CONFIG_URL = ("https://config.e-droid.net/srv/config.php?v=224&vname=9.8&idapp=4
               "&cod_g=&gp=0&am=0&idl=tr&pa_env=1&pa=TR&pn=com.bynetvgoldv11&fus=&aid=0000000000000000")
 CONFIG_UA = "Android Vinebre Software"
 
-# Başlık metninden bulunamazsa düşülen son bilinen go: kimlikleri.
-FALLBACK_GO_IDS = {"panel1": "atom", "panel2": "ardaspor1"}
+# panel_sites.json okunamazsa (silinmiş/bozuk) kullanılan son bilinen varsayılan liste.
+_DEFAULT_SITE_DEFS = [
+    {"id": "panel1", "title": "Panel 1", "match": "CANLI SPOR PANEL", "fallback_go_id": "atom"},
+    {"id": "panel2", "title": "Panel 2", "match": "CANLI SPOR PANEL 2", "fallback_go_id": "ardaspor1"},
+]
 
-_TITLES = {"panel1": "Panel 1", "panel2": "Panel 2"}
+SITE_DEFS_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                               "panel_sites.json")
 
 _ANCHOR_RE = re.compile(
     r'<a\s+href=["\']?go:([A-Za-z0-9_]+)["\']?[^>]*>((?:(?!</a>).)*?)</a>',
     re.IGNORECASE | re.DOTALL,
 )
+
+
+def load_site_defs(path=None):
+    """panel_sites.json'daki panel tanımlarını okur. Dosya yoksa/bozuksa varsayılana döner."""
+    p = path or SITE_DEFS_FILE
+    try:
+        with open(p, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        sites = data.get("sites")
+        if isinstance(sites, list) and sites:
+            return sites
+    except (OSError, ValueError, AttributeError):
+        pass
+    return _DEFAULT_SITE_DEFS
 
 
 def _parse_config(raw):
@@ -58,28 +81,38 @@ def _idgo2id(m):
     return out
 
 
-def _title_go_ids(raw):
-    """Başlık metnine göre go: kimlikleri (idgo kimliği değişse de bulur)."""
+def _title_go_ids(raw, site_defs):
+    """Başlık metnine göre go: kimlikleri (idgo kimliği değişse de bulur).
+
+    Bir menü girdisinin metni birden fazla tanıma uyabilir (ör. "CANLI SPOR
+    PANEL 2" içinde "CANLI SPOR PANEL" de geçer) — bu yüzden en UZUN (en
+    özgül) eşleşen tanım kazanır, "PANEL 2" "PANEL"den önce denenir.
+    """
+    by_len = sorted(site_defs, key=lambda s: -len(s.get('match') or ''))
     found = {}
     for mm in _ANCHOR_RE.finditer(raw):
         go_id, inner = mm.group(1), mm.group(2) or ""
-        if 'CANLI SPOR PANEL 2' in inner:
-            found.setdefault('panel2', go_id)
-        elif 'CANLI SPOR PANEL' in inner:
-            found.setdefault('panel1', go_id)
+        for s in by_len:
+            match = s.get('match')
+            if match and match in inner:
+                found.setdefault(s['id'], go_id)
+                break
     return found
 
 
-def resolve(raw):
+def resolve(raw, site_defs=None):
     """Config metninden panel listesini çıkar. Format tanınmazsa None (eski dosyaya dokunulmaz)."""
+    if site_defs is None:
+        site_defs = load_site_defs()
     if not raw or 'idseccs' not in raw:
         return None
     m = _parse_config(raw)
     idgo2id = _idgo2id(m)
-    title_go = _title_go_ids(raw)
+    title_go = _title_go_ids(raw, site_defs)
     out = []
-    for pid, title in _TITLES.items():
-        go_id = title_go.get(pid) or FALLBACK_GO_IDS.get(pid)
+    for s in site_defs:
+        pid, title = s['id'], s['title']
+        go_id = title_go.get(pid) or s.get('fallback_go_id')
         sid = idgo2id.get(go_id) if go_id else None
         url = m.get('s%s_url' % sid) if sid else None
         if url:

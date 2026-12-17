@@ -112,6 +112,27 @@ def test_trgoals_configured_static_only():
     assert len(out) == 1 and out[0].source == 'site:trgoals'
 
 
+def test_static_sources_new_site_needs_no_python_module():
+    # site_providers.json'a "static_sources" altında yeni bir kaynak eklemek,
+    # PROVIDERS'a Python modülü kaydetmeden collect() tarafından bulunmalı.
+    config = {'enabled': True, 'providers': {}, 'static_sources': {
+        'yeni_kaynak': {'enabled': True, 'streams': [
+            {'name': 'Yeni Kanal', 'url': 'https://cdn.test/yeni.m3u8', 'referer': 'https://yeni.test/'},
+        ]}
+    }}
+    out = collect(config=config, client=FakeClient({}))
+    assert len(out) == 1
+    assert out[0].source == 'site:yeni_kaynak'
+    assert out[0].headers['Referer'] == 'https://yeni.test/'
+    # devre dışı bırakılan statik kaynak hiç işlenmez
+    config['static_sources']['yeni_kaynak']['enabled'] = False
+    assert not collect(config=config, client=FakeClient({}))
+    # --provider ile tek bir statik kaynak seçilebilmeli (site_scan.py'nin kullandığı yol)
+    config['static_sources']['yeni_kaynak']['enabled'] = True
+    only = collect(config=config, only='yeni_kaynak', client=FakeClient({}))
+    assert len(only) == 1 and only[0].source == 'site:yeni_kaynak'
+
+
 def test_all_providers_and_disabled_and_m3u_headers():
     config = {'enabled':True,'providers':{'trgoals':{'enabled':True,'streams':[
         {'name':'TRT Spor','url':'https://cdn.test/trt.m3u8','referer':'https://site.test/'},

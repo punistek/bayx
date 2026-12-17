@@ -1,0 +1,17 @@
+{
+  "_comment": "engine/panels.py burayı okur. Yeni bir NetV Gold panel menüsü (örn. 'CANLI SPOR PANEL 3') eklemek için TEK yapılacak şey: buraya bir satır eklemek. Python koduna dokunulmaz, uygulama derlenmez; bot bir sonraki panel_update.py çalışmasında paneller.json'a yeni panelı ekler.",
+  "sites": [
+    {
+      "id": "panel1",
+      "title": "Panel 1",
+      "match": "CANLI SPOR PANEL",
+      "fallback_go_id": "atom"
+    },
+    {
+      "id": "panel2",
+      "title": "Panel 2",
+      "match": "CANLI SPOR PANEL 2",
+      "fallback_go_id": "ardaspor1"
+    }
+  ]
+}
