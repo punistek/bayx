@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "catalog_base_url": "https://raw.githubusercontent.com/punistek/bayx/main/",
+  "sources": [
+    {
+      "id": "panel3",
+      "title": "Betmatik",
+      "enabled": true,
+      "adapter": "betmatik",
+      "base_url": "https://betmatiktv156.com/",
+      "catalog_url": "https://data-reality.com/channels.php",
+      "min_channels": 10
+    }
+  ]
+}
