@@ -14,10 +14,12 @@ import time
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
-from engine.web_panels import parse_betmatik_catalog, render_catalog
+from engine.web_panels import (parse_betmatik_catalog, parse_taraftarium_catalog,
+                               is_taraftarium_player_page, render_catalog)
 
 log = logging.getLogger("web-panels")
-ADAPTERS = {"betmatik": parse_betmatik_catalog}
+ADAPTERS = {"betmatik": parse_betmatik_catalog,
+            "taraftarium": parse_taraftarium_catalog}
 
 
 def read_json(path):
@@ -100,6 +102,8 @@ def update(config, manifest, root, getter):
             probe = getter(rows[0]["url"], headers={"Referer": page_base})
             if not probe or "<html" not in probe.lower():
                 raise ValueError("örnek kanal HTML sayfası okunamadı")
+            if src.get("adapter") == "taraftarium" and not is_taraftarium_player_page(probe):
+                raise ValueError("bağımsız player sayfası doğrulanamadı")
             atomic_write(cached, render_catalog(rows))
             log.info("%s (%s): %d kanal, örnek HTML sayfası OK", pid, title, len(rows))
         except Exception as exc:

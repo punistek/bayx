@@ -10,6 +10,15 @@
       "base_url": "https://betmatiktv156.com/",
       "catalog_url": "https://data-reality.com/channels.php",
       "min_channels": 10
+    },
+    {
+      "id": "panel4",
+      "title": "Taraftarium",
+      "enabled": true,
+      "adapter": "taraftarium",
+      "base_url": "https://taraftarium24-244.top/",
+      "catalog_url": "https://teletv15.top/load/channels.php",
+      "min_channels": 6
     }
   ]
 }
