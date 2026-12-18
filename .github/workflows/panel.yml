@@ -35,12 +35,19 @@ jobs:
       - name: Panel adreslerini bul
         run: python panel_update.py
 
+      - name: Web panel katalog testleri
+        run: python -m unittest discover -s tests -p test_web_panels.py
+
+      - name: Web panel kataloglarını güncelle
+        run: python web_panel_update.py
+
       - name: Kaydet
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           [ -f paneller.json ] || { echo "paneller.json yok"; exit 0; }
           git add paneller.json
+          [ ! -d web_panels ] || git add web_panels/
           if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
           git commit -q -m "Panel adresleri güncellendi ($(date -u +'%d-%m-%Y %H:%M') UTC)"
           for i in 1 2 3; do
