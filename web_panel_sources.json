@@ -28,6 +28,16 @@
       "base_url": "https://patronhd10.cfd/",
       "catalog_url": "https://patronsports2.cfd/channels.php",
       "min_channels": 20
+    },
+    {
+      "id": "panel6",
+      "title": "SelçukSports",
+      "enabled": true,
+      "adapter": "selcuksports",
+      "base_url": "https://www.selcuksportshda84a2b6cef.xyz/",
+      "catalog_url": "https://www.selcuksportshda84a2b6cef.xyz/",
+      "player_base_url": "https://main.uxsyplayer6859599e6c.click/",
+      "min_channels": 20
     }
   ]
 }

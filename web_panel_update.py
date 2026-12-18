@@ -16,12 +16,14 @@ from urllib.parse import urljoin, urlsplit
 
 from engine.web_panels import (parse_betmatik_catalog, parse_taraftarium_catalog,
                                is_taraftarium_player_page, parse_patronhd_catalog,
-                               is_patronhd_player_page, render_catalog)
+                               is_patronhd_player_page, parse_selcuk_catalog,
+                               is_selcuk_player_page, render_catalog)
 
 log = logging.getLogger("web-panels")
 ADAPTERS = {"betmatik": parse_betmatik_catalog,
             "taraftarium": parse_taraftarium_catalog,
-            "patronhd": parse_patronhd_catalog}
+            "patronhd": parse_patronhd_catalog,
+            "selcuksports": parse_selcuk_catalog}
 
 
 def read_json(path):
@@ -84,6 +86,12 @@ def update(config, manifest, root, getter):
         if not is_https_url(page_base) or not is_https_url(catalog_url):
             log.warning("%s: URL geçersiz", pid)
             continue
+        adapter_base = page_base
+        if src.get("adapter") == "selcuksports":
+            adapter_base = src.get("player_base_url", "")
+            if not is_https_url(adapter_base):
+                log.warning("%s: player_base_url geçersiz", pid)
+                continue
         relative = f"web_panels/{pid}.html"
         cached = Path(root) / relative
         old_count = cached_count(cached)
@@ -96,7 +104,7 @@ def update(config, manifest, root, getter):
             })
             if not raw:
                 raise ValueError("kanal katalogu HTTP cevabı alınamadı")
-            rows = adapter(raw, page_base)
+            rows = adapter(raw, adapter_base)
             log.info("%s: ayrıştırılan kanal=%d, gerekli en az=%d", pid, len(rows), minimum)
             if len(rows) < minimum:
                 raise ValueError(f"eksik katalog ({len(rows)}/{minimum})")
@@ -107,6 +115,8 @@ def update(config, manifest, root, getter):
             if src.get("adapter") == "taraftarium" and not is_taraftarium_player_page(probe):
                 raise ValueError("bağımsız player sayfası doğrulanamadı")
             if src.get("adapter") == "patronhd" and not is_patronhd_player_page(probe):
+                raise ValueError("bağımsız player sayfası doğrulanamadı")
+            if src.get("adapter") == "selcuksports" and not is_selcuk_player_page(probe):
                 raise ValueError("bağımsız player sayfası doğrulanamadı")
             atomic_write(cached, render_catalog(rows))
             log.info("%s (%s): %d kanal, örnek HTML sayfası OK", pid, title, len(rows))

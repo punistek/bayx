@@ -163,6 +163,93 @@ def parse_patronhd_catalog(raw, base_url):
     return out
 
 
+class _SelcukCards(HTMLParser):
+    """Read only the provider's named 7/24 channel anchors."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.rows = []
+        self.href = None
+        self.field = None
+        self.name = []
+        self.schedule = []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "a":
+            self._finish()
+            self.href = a.get("data-url")
+        elif self.href is not None:
+            if tag == "div" and "name" in _classes(a):
+                self.field = "name"
+            elif tag == "time" and "time" in _classes(a):
+                self.field = "time"
+
+    def handle_data(self, data):
+        if self.href is not None:
+            if self.field == "name":
+                self.name.append(data)
+            elif self.field == "time":
+                self.schedule.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self._finish()
+        elif (tag == "div" and self.field == "name"
+              or tag == "time" and self.field == "time"):
+            self.field = None
+
+    def _finish(self):
+        if self.href and "".join(self.schedule).strip() == "7/24":
+            self.rows.append((" ".join("".join(self.name).split()), self.href))
+        self.href = self.field = None
+        self.name, self.schedule = [], []
+
+
+_SELCUK_FRAGMENT_KEYS = {
+    "poster", "reklamResim", "reklamGidis",
+    "watermark", "watermarkLink", "referrer",
+}
+
+
+def parse_selcuk_catalog(html, player_base_url):
+    """Read standalone HTTPS document URLs, never stream URLs.
+
+    The public player display configuration supplied in the catalogue is
+    preserved verbatim; no session credentials or extra parameters accepted.
+    """
+    parser = _SelcukCards()
+    parser.feed(html or "")
+    parser.close()
+    base = urlsplit(player_base_url)
+    seen, out = set(), []
+    for name, href in parser.rows:
+        if not name or name.casefold().replace(" ", "").startswith("test"):
+            continue
+        try:
+            u = urlsplit(href)
+            query = parse_qs(u.query, keep_blank_values=True)
+            fragment = parse_qs(u.fragment, keep_blank_values=True, strict_parsing=True)
+            if (u.scheme != "https" or u.hostname != base.hostname
+                    or u.port != base.port or u.username or u.password
+                    or u.path != "/index.php" or set(query) != {"id"}
+                    or len(query["id"]) != 1
+                    or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", query["id"][0])
+                    or len(u.fragment) > 8192
+                    or not set(fragment).issubset(_SELCUK_FRAGMENT_KEYS)
+                    or any(len(values) != 1 for values in fragment.values())):
+                continue
+            # Do not rewrite the public display configuration or invent a referer.
+            url = urlunsplit((u.scheme, u.netloc, u.path, u.query, u.fragment))
+        except (ValueError, TypeError):
+            continue
+        key = (name.casefold(), url)
+        if key not in seen:
+            seen.add(key)
+            out.append({"name": name, "url": url})
+    return out
+
+
 class _PlayerPage(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -190,6 +277,34 @@ def is_taraftarium_player_page(html):
 def is_patronhd_player_page(html):
     """PatronHD documents observed in the HAR use a standalone Clappr layout."""
     return is_taraftarium_player_page(html)
+
+
+class _SelcukPlayerPage(_PlayerPage):
+    def __init__(self):
+        super().__init__()
+        self.video = False
+
+    def handle_starttag(self, tag, attrs):
+        super().handle_starttag(tag, attrs)
+        if tag == "video":
+            self.video = True
+        a = dict(attrs)
+        if tag == "div" and a.get("id") in ("player", "video-player", "jwplayer", "videoPlayer"):
+            self.player = True
+
+
+def is_selcuk_player_page(html):
+    """Conservative structural check; not a live playback test.
+
+    Exact player engine has not been established from the supplied catalogue.
+    """
+    if not html or "<html" not in html.lower():
+        return False
+    p = _SelcukPlayerPage()
+    p.feed(html)
+    p.close()
+    marker = bool(re.search(r"Clappr\.Player|jwplayer\s*\(|videojs\s*\(|new\s+(?:Hls|Playerjs|Artplayer|Plyr)\s*\(", html))
+    return not p.site_layout and (p.video or (p.player and marker))
 
 
 def render_catalog(channels):

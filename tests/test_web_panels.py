@@ -4,7 +4,8 @@ import unittest
 from pathlib import Path
 from engine.web_panels import (parse_betmatik_catalog, parse_taraftarium_catalog,
                                is_taraftarium_player_page, parse_patronhd_catalog,
-                               is_patronhd_player_page, render_catalog)
+                               is_patronhd_player_page, parse_selcuk_catalog,
+                               is_selcuk_player_page, render_catalog)
 from web_panel_update import update
 
 ROOT = "https://example.test/"
@@ -235,6 +236,135 @@ class PatronHDPanelTest(unittest.TestCase):
             result = update(cfg, BASE, tmp, getter)
             self.assertEqual(result["panels"][-1]["id"], "panel5")
             self.assertEqual(path.read_text(encoding="utf-8"), seed)
+
+
+SELCUK = "https://selcuk-player.example.test/"
+SELCUK_SOURCE = {"id": "panel6", "title": "SelçukSports", "adapter": "selcuksports",
+                 "base_url": "https://selcuk.example.test/",
+                 "catalog_url": "https://selcuk.example.test/",
+                 "player_base_url": SELCUK, "min_channels": 2}
+SELCUK_CFG = {**CFG, "sources": [*PATRON_CFG["sources"], SELCUK_SOURCE]}
+
+
+def selcuk_card(name, url, time="7/24"):
+    from html import escape
+    return (f'<a href="javascript:void(0);" data-url="{escape(url, quote=True)}">'
+            f'<div class="icon"><i class="icon-tv"></i></div>'
+            f'<div class="name">{name}</div><time class="time">{time}</time></a>')
+
+
+SELCUK_CAT = "".join(selcuk_card(f"Örnek TV {i}", SELCUK + f"index.php?id=tv{i}")
+                     for i in range(1, 4))
+
+
+class SelcukPanelTest(unittest.TestCase):
+    def test_select_only_724_rows_and_deduplicate(self):
+        raw = SELCUK_CAT + SELCUK_CAT + selcuk_card("Maç", SELCUK + "index.php?id=match", "20:00")
+        raw += selcuk_card("Undefined TV", "Undefined channel.")
+        rows = parse_selcuk_catalog(raw, SELCUK)
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(rows[0], {"name": "Örnek TV 1", "url": SELCUK + "index.php?id=tv1"})
+
+    def test_preserve_public_player_fragment_and_escape_html(self):
+        from html.parser import HTMLParser
+        fragment = "poster=https%3A%2F%2Fimg.example.test%2Fcover.webp&watermark=https%3A%2F%2Fimg.example.test%2Fw.png"
+        url = SELCUK + "index.php?id=tv1#" + fragment
+        rows = parse_selcuk_catalog(selcuk_card("Kanal 1", url), SELCUK)
+        self.assertEqual(rows[0]["url"], url)
+        class Cards(HTMLParser):
+            def handle_starttag(self, tag, attrs):
+                if dict(attrs).get("class") == "gold-card":
+                    self.url = dict(attrs).get("data-url")
+        rendered = render_catalog(rows)
+        parser = Cards()
+        parser.feed(rendered)
+        self.assertEqual(parser.url, url)
+        self.assertIn("&amp;watermark=", rendered)
+
+    def test_reject_invalid_urls_and_unknown_fragment_parameters(self):
+        urls = [
+            "https://other.test/index.php?id=one", "/index.php?id=one",
+            SELCUK + "stream.m3u8?id=one", SELCUK + "index.php?id=",
+            SELCUK + "index.php?id=a&id=b", SELCUK + "index.php?id=a&token=x",
+            SELCUK + "index.php?id=a#token=x",
+            SELCUK + "index.php?id=a#poster=x&poster=y",
+            SELCUK + "index.php?id=a#poster",
+            "http://selcuk-player.example.test/index.php?id=a",
+            "https://user:pass@selcuk-player.example.test/index.php?id=a",
+        ]
+        self.assertEqual(parse_selcuk_catalog("".join(selcuk_card("Bad", u) for u in urls), SELCUK), [])
+
+    def test_standalone_structural_check(self):
+        self.assertTrue(is_selcuk_player_page(PLAYER))
+        self.assertTrue(is_selcuk_player_page('<html><body><video></video></body></html>'))
+        self.assertFalse(is_selcuk_player_page('<html><div id="player"></div></html>'))
+        self.assertFalse(is_selcuk_player_page('<html>403</html>'))
+        self.assertFalse(is_selcuk_player_page(PLAYER.replace("<body>", "<body><header>Site</header>")))
+
+    def test_append_panel6_preserves_first_five_and_old_cache_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            def initial_get(url, headers):
+                if url == CFG["sources"][0]["catalog_url"]:
+                    return CAT
+                if url == TARA_SOURCE["catalog_url"]:
+                    return TARA_CAT
+                if url == PATRON_SOURCE["catalog_url"]:
+                    return PATRON_CAT
+                return PLAYER
+            first = update(PATRON_CFG, BASE, tmp, initial_get)
+            self.assertEqual([p["id"] for p in first["panels"]], [f"panel{i}" for i in range(1, 6)])
+            paths = [Path(tmp) / f"web_panels/panel{i}.html" for i in (3, 4, 5)]
+            before = [p.read_bytes() for p in paths]
+            seen = []
+            def getter(url, headers):
+                if url == SELCUK_SOURCE["catalog_url"]:
+                    seen.append(headers)
+                    return SELCUK_CAT
+                if url.startswith(SELCUK):
+                    seen.append(headers)
+                    return PLAYER
+                return None
+            second = update(SELCUK_CFG, first, tmp, getter)
+            self.assertEqual(second["panels"][:5], first["panels"])
+            self.assertEqual(second["panels"][5]["id"], "panel6")
+            self.assertEqual(before, [p.read_bytes() for p in paths])
+            self.assertEqual(seen[0], {"Origin": "https://selcuk.example.test", "Referer": SELCUK_SOURCE["base_url"]})
+            self.assertEqual(seen[1], {"Referer": SELCUK_SOURCE["base_url"]})
+            p6 = Path(tmp) / "web_panels/panel6.html"
+            seed = p6.read_bytes()
+            third = update(SELCUK_CFG, second, tmp, lambda *a, **kw: None)
+            self.assertEqual(third, second)
+            self.assertEqual(p6.read_bytes(), seed)
+            self.assertEqual(before, [p.read_bytes() for p in paths])
+
+    def test_invalid_player_no_new_catalog(self):
+        cfg = {**CFG, "sources": [SELCUK_SOURCE]}
+        with tempfile.TemporaryDirectory() as tmp:
+            def getter(url, headers):
+                return SELCUK_CAT if url == SELCUK_SOURCE["catalog_url"] else "<html>403</html>"
+            self.assertEqual(update(cfg, BASE, tmp, getter), BASE)
+            self.assertFalse((Path(tmp) / "web_panels/panel6.html").exists())
+
+    def test_invalid_player_keeps_seed(self):
+        cfg = {**CFG, "sources": [SELCUK_SOURCE]}
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "web_panels/panel6.html"
+            p.parent.mkdir()
+            seed = render_catalog(parse_selcuk_catalog(SELCUK_CAT, SELCUK))
+            p.write_text(seed, encoding="utf-8")
+            def getter(url, headers):
+                return SELCUK_CAT if url == SELCUK_SOURCE["catalog_url"] else "<html>403</html>"
+            result = update(cfg, BASE, tmp, getter)
+            self.assertEqual(result["panels"][-1]["id"], "panel6")
+            self.assertEqual(p.read_text(encoding="utf-8"), seed)
+
+    def test_invalid_player_origin_does_not_request(self):
+        bad = {**SELCUK_SOURCE, "player_base_url": "http://invalid.test/"}
+        cfg = {**CFG, "sources": [bad]}
+        with tempfile.TemporaryDirectory() as tmp:
+            def getter(*args, **kwargs):
+                self.fail("Unexpected network request")
+            self.assertEqual(update(cfg, BASE, tmp, getter), BASE)
 
 
 if __name__ == "__main__":
