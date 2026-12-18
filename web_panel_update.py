@@ -10,6 +10,7 @@ import json
 import logging
 import os
 import re
+import time
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
@@ -89,7 +90,10 @@ def update(config, manifest, root, getter):
                 "Origin": f"{u.scheme}://{u.netloc}",
                 "Referer": page_base,
             })
+            if not raw:
+                raise ValueError("kanal katalogu HTTP cevabı alınamadı")
             rows = adapter(raw, page_base)
+            log.info("%s: ayrıştırılan kanal=%d, gerekli en az=%d", pid, len(rows), minimum)
             if len(rows) < minimum:
                 raise ValueError(f"eksik katalog ({len(rows)}/{minimum})")
             # Yalnız normal HTML sayfasını kontrol et; medya isteği YOK.
@@ -99,11 +103,15 @@ def update(config, manifest, root, getter):
             atomic_write(cached, render_catalog(rows))
             log.info("%s (%s): %d kanal, örnek HTML sayfası OK", pid, title, len(rows))
         except Exception as exc:
-            log.warning("%s: yenilenemedi (%s), önbellek=%d", pid, type(exc).__name__, old_count)
+            # Kendi kontrollü ValueError mesajlarımız saf tanı metnidir.
+            detail = str(exc) if isinstance(exc, ValueError) else type(exc).__name__
+            log.warning("%s: yenilenemedi (%s), önbellek=%d", pid, detail, old_count)
         if cached_count(cached) > 0:
             out.append({"id": pid, "title": title, "url": urljoin(base, relative),
                         "managed_by": "web_panels"})
             used.add(pid)
+            log.info("%s: manifestte aktif, kayıt=%d", pid, cached_count(cached))
+    log.info("Manifest panel sırası: %s", ", ".join(str(p.get("id")) for p in out))
     return {**manifest, "panels": out}
 
 
@@ -114,11 +122,36 @@ def main():
     root = Path(args.root)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     # Orijinal botun normal doğrulanmış HTTPS istemcisi; sertifika atlama YOK.
-    from engine.fetch import make_session, get_text
+    from engine.fetch import make_session
+    import requests
     with make_session(verify=True, retries=1) as session:
         def getter(url, headers):
-            return get_text(url, session=session, timeout=12,
-                            max_bytes=2 * 1024 * 1024, headers=headers)
+            u = urlsplit(url)
+            label = f"{u.hostname}{u.path}"
+            try:
+                with session.get(url, timeout=12, stream=True, headers=headers,
+                                 allow_redirects=True) as response:
+                    final = urlsplit(response.url)
+                    # Ne URL sorgu verisi ne çerez ne de sayfa içeriği loglanır.
+                    log.info("HTTP %s %d (son adres: %s%s)", label,
+                             response.status_code, final.hostname, final.path)
+                    if response.status_code != 200 or final.scheme != "https":
+                        return None
+                    body = bytearray()
+                    deadline = time.monotonic() + 25
+                    for chunk in response.iter_content(65536):
+                        body.extend(chunk)
+                        if len(body) > 2 * 1024 * 1024 or time.monotonic() > deadline:
+                            log.warning("%s: yanıt boyut/süre sınırını aştı", label)
+                            return None
+                    log.info("%s: %d bayt", label, len(body))
+                    try:
+                        return body.decode(response.encoding or "utf-8", "replace")
+                    except LookupError:
+                        return body.decode("utf-8", "replace")
+            except requests.RequestException as exc:
+                log.warning("%s: bağlantı hatası %s", label, type(exc).__name__)
+                return None
         path = root / "paneller.json"
         updated = update(read_json(root / "web_panel_sources.json"), read_json(path),
                          root, getter)
