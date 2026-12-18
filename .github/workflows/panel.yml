@@ -2,7 +2,6 @@ name: Canlı Spor Panel
 
 # config.e-droid.net'teki "CANLI SPOR PANEL" adreslerini bulur -> paneller.json
 # (uygulamadaki Panel 1/Panel 2 WebView istasyonları). Hafif iş: maclar.json ile aynı desen.
-# Betmatik + Taraftarium TV listesi -> mevcut APK ile uyumlu betmatik.json.
 on:
   schedule:
     - cron: '7 */2 * * *'        # 2 saatte bir
@@ -18,7 +17,7 @@ permissions:
 jobs:
   paneller:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
@@ -30,31 +29,18 @@ jobs:
       - name: Kütüphaneler
         run: pip install -r requirements.txt
 
-      - name: Taraftarium için Chromium
-        run: |
-          python -m pip install 'playwright>=1.49,<2'
-          python -m playwright install --with-deps chromium
-        continue-on-error: true   # Betmatik ve eski kayıtlar korunur
-
       - name: Panel testleri
-        run: python -m pytest -q tests/test_panels.py tests/test_betmatik.py tests/test_taraftarium.py
+        run: python -m pytest -q tests/test_panels.py
 
       - name: Panel adreslerini bul
         run: python panel_update.py
-        continue-on-error: true   # Bir panel hatası diğer kaynakları durdurmasın
-
-      - name: Betmatik + Taraftarium kanallarını birleştir
-        env:
-          TARAFTARIUM_URL: ${{ vars.TARAFTARIUM_URL }}
-        run: python betmatik_update.py
-        continue-on-error: true   # ISP engeli/domain değişimi paneller.json'u durdurmasın
 
       - name: Kaydet
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          [ -f paneller.json ] && git add paneller.json || true
-          [ -f betmatik.json ] && git add betmatik.json || true
+          [ -f paneller.json ] || { echo "paneller.json yok"; exit 0; }
+          git add paneller.json
           if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
           git commit -q -m "Panel adresleri güncellendi ($(date -u +'%d-%m-%Y %H:%M') UTC)"
           for i in 1 2 3; do
