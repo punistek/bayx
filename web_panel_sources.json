@@ -19,6 +19,15 @@
       "base_url": "https://taraftarium24-244.top/",
       "catalog_url": "https://teletv15.top/load/channels.php",
       "min_channels": 6
+    },
+    {
+      "id": "panel5",
+      "title": "PatronHD",
+      "enabled": true,
+      "adapter": "patronhd",
+      "base_url": "https://patronhd10.cfd/",
+      "catalog_url": "https://patronsports2.cfd/channels.php",
+      "min_channels": 20
     }
   ]
 }

@@ -3,6 +3,8 @@
 Medya/manifest adresleri, oturum bilgileri, iframe içeriği veya reklamlar
 toplanmaz. Uygulama zaten paneller.json ve gold-card şablonunu okur.
 """
+import json
+import re
 from html import escape
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit, parse_qs, urlunsplit
@@ -117,6 +119,50 @@ def parse_taraftarium_catalog(html, base_url):
     return out
 
 
+def parse_patronhd_catalog(raw, base_url):
+    """Read the standalone HTML player links in the JSON TV catalogue.
+
+    Preserve distinct channel names, including provider-declared aliases
+    that point at the same page. Do not accept media URLs or extra parameters.
+    """
+    try:
+        records = json.loads(raw or "")
+        base = urlsplit(base_url)
+    except (ValueError, TypeError):
+        return []
+    if not isinstance(records, list) or base.scheme != "https" or not base.hostname:
+        return []
+    seen, out = set(), []
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+        name, href = record.get("Mac"), record.get("URL")
+        if not isinstance(name, str) or not isinstance(href, str):
+            continue
+        name = " ".join(name.split())
+        if not name or name.casefold().replace(" ", "").startswith("test"):
+            continue
+        try:
+            u = urlsplit(urljoin(base_url, href))
+            query = parse_qs(u.query, keep_blank_values=True)
+            if (u.scheme != "https" or u.hostname != base.hostname
+                    or u.port != base.port or u.username or u.password
+                    or u.path != "/ch.html" or set(query) != {"id"}
+                    or len(query["id"]) != 1
+                    or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", query["id"][0])):
+                continue
+            # Regenerate the single allowed parameter; do not retain arbitrary
+            # URL query text or fragments supplied by the catalogue.
+            url = urlunsplit((u.scheme, u.netloc, u.path, "id=" + query["id"][0], ""))
+        except (ValueError, TypeError):
+            continue
+        key = (name.casefold(), url)
+        if key not in seen:
+            seen.add(key)
+            out.append({"name": name, "url": url})
+    return out
+
+
 class _PlayerPage(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -139,6 +185,11 @@ def is_taraftarium_player_page(html):
     parser.feed(html)
     parser.close()
     return parser.player and not parser.site_layout
+
+
+def is_patronhd_player_page(html):
+    """PatronHD documents observed in the HAR use a standalone Clappr layout."""
+    return is_taraftarium_player_page(html)
 
 
 def render_catalog(channels):

@@ -1,8 +1,10 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
 from engine.web_panels import (parse_betmatik_catalog, parse_taraftarium_catalog,
-                               is_taraftarium_player_page, render_catalog)
+                               is_taraftarium_player_page, parse_patronhd_catalog,
+                               is_patronhd_player_page, render_catalog)
 from web_panel_update import update
 
 ROOT = "https://example.test/"
@@ -141,6 +143,98 @@ class TaraftariumPanelTest(unittest.TestCase):
             second = update(cfg, first, tmp, site_get)
             self.assertEqual(second, first)
             self.assertEqual(p4.read_bytes(), before)
+
+
+PATRON = "https://patron.example.test/"
+PATRON_SOURCE = {"id": "panel5", "title": "PatronHD", "adapter": "patronhd",
+                 "base_url": PATRON, "catalog_url": "https://api.example.test/patron",
+                 "min_channels": 2}
+PATRON_CFG = {**CFG, "sources": [*TARA_CFG["sources"], PATRON_SOURCE]}
+PATRON_CAT = json.dumps([
+    {"Mac": "Örnek Kanal 1", "URL": "/ch.html?id=one"},
+    {"Mac": "Örnek Kanal 2", "URL": "/ch.html?id=two"},
+    {"Mac": "Örnek Kanal 3", "URL": "/ch.html?id=three"},
+])
+
+
+class PatronHDPanelTest(unittest.TestCase):
+    def test_json_catalog_and_aliases(self):
+        records = json.loads(PATRON_CAT)
+        records.extend([records[0], {"Mac": "Alternatif ad", "URL": "/ch.html?id=one"}])
+        rows = parse_patronhd_catalog(json.dumps(records), PATRON)
+        self.assertEqual(len(rows), 4)
+        self.assertEqual(rows[0], {"name": "Örnek Kanal 1", "url": PATRON + "ch.html?id=one"})
+        self.assertEqual(rows[-1]["url"], rows[0]["url"])
+
+    def test_reject_wrong_json(self):
+        for raw in ("", "not json", "<html>403</html>", "{}", "null"):
+            self.assertEqual(parse_patronhd_catalog(raw, PATRON), [])
+
+    def test_reject_non_player_urls(self):
+        bad = ["https://other.test/ch.html?id=one", "/stream.m3u8?id=one",
+               "/channel?id=one", "/ch.html?id=", "/ch.html?id=a&id=b",
+               "/ch.html?id=one&token=secret", "http://patron.example.test/ch.html?id=one",
+               "/ch.html?id=bad%20id", "https://user:pass@patron.example.test/ch.html?id=one"]
+        records = [{"Mac": "Bad", "URL": url} for url in bad]
+        records += [{"Mac": "test1", "URL": "/ch.html?id=test"}, None, {"Mac": "Bad", "URL": 1}]
+        self.assertEqual(parse_patronhd_catalog(json.dumps(records), PATRON), [])
+
+    def test_standalone_page(self):
+        self.assertTrue(is_patronhd_player_page(PLAYER))
+        self.assertFalse(is_patronhd_player_page("<html>403</html>"))
+        self.assertFalse(is_patronhd_player_page(PLAYER.replace("<body>", "<body><nav>Site</nav>")))
+
+    def test_panel5_only_and_old_caches_unchanged(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            def initial_get(url, headers):
+                if url == CFG["sources"][0]["catalog_url"]:
+                    return CAT
+                if url == TARA_SOURCE["catalog_url"]:
+                    return TARA_CAT
+                return PLAYER
+            first = update(TARA_CFG, BASE, tmp, initial_get)
+            self.assertEqual([r["id"] for r in first["panels"]], ["panel1", "panel2", "panel3", "panel4"])
+            paths = [Path(tmp) / f"web_panels/panel{i}.html" for i in (3, 4)]
+            old = [p.read_bytes() for p in paths]
+
+            def get5(url, headers):
+                if url == PATRON_SOURCE["catalog_url"]:
+                    return PATRON_CAT
+                if url.startswith(PATRON):
+                    return PLAYER
+                return None
+
+            second = update(PATRON_CFG, first, tmp, get5)
+            self.assertEqual(second["panels"][:4], first["panels"])
+            self.assertEqual(second["panels"][-1]["id"], "panel5")
+            self.assertEqual([p.read_bytes() for p in paths], old)
+            path5 = Path(tmp) / "web_panels/panel5.html"
+            old5 = path5.read_bytes()
+            third = update(PATRON_CFG, second, tmp, lambda url, headers: None)
+            self.assertEqual(third, second)
+            self.assertEqual(path5.read_bytes(), old5)
+            self.assertEqual([p.read_bytes() for p in paths], old)
+
+    def test_bad_new_player_does_not_activate_without_cache(self):
+        cfg = {**CFG, "sources": [PATRON_SOURCE]}
+        with tempfile.TemporaryDirectory() as tmp:
+            def getter(url, headers):
+                return PATRON_CAT if url == PATRON_SOURCE["catalog_url"] else "<html><header>Site</header></html>"
+            self.assertEqual(update(cfg, BASE, tmp, getter), BASE)
+            self.assertFalse((Path(tmp) / "web_panels/panel5.html").exists())
+
+    def test_bad_refresh_retains_seed(self):
+        cfg = {**CFG, "sources": [PATRON_SOURCE]}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "web_panels/panel5.html"
+            path.parent.mkdir()
+            seed = render_catalog(parse_patronhd_catalog(PATRON_CAT, PATRON))
+            path.write_text(seed, encoding="utf-8")
+            def getter(url, headers):
+                return PATRON_CAT if url == PATRON_SOURCE["catalog_url"] else "<html>403</html>"
+            result = update(cfg, BASE, tmp, getter)
+            self.assertEqual(result["panels"][-1]["id"], "panel5")
+            self.assertEqual(path.read_text(encoding="utf-8"), seed)
 
 
 if __name__ == "__main__":
