@@ -1,6 +1,4 @@
 {
   "version": 1,
-  "sources": [
-    {"id": "betmatik", "url": "https://raw.githubusercontent.com/punistek/bayx/main/betmatik.json"}
-  ]
+  "sources": []
 }
