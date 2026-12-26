@@ -1,13 +1,13 @@
 #EXTM3U x-tvg-url="https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz"
 # --- GÜNCEL CANLI LİSTE (26-12-2026 02:03) · 1058 kayıt --- #
 #EXTINF:-1 tvg-id="TRT1.tr" tvg-name="TRT 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/TRT_1_logo_%282021-%29.svg/960px-TRT_1_logo_%282021-%29.svg.png" group-title="TR-ULUSAL",TRT 1
-http://wfkw2mpa.otttv.pw/iptv/PMZPTBMAVXQUAP/4001/index.m3u8
+https://tv-trt1.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TRT1.tr" tvg-name="TRT 1 (Yedek 1)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/TRT_1_logo_%282021-%29.svg/960px-TRT_1_logo_%282021-%29.svg.png" group-title="TR-ULUSAL",TRT 1 (Yedek 1)
-http://wfkw2mpa.otttv.pw/iptv/PMZPTBMAVXQUAP/2283/index.m3u8
+http://wfkw2mpa.otttv.pw/iptv/PMZPTBMAVXQUAP/4001/index.m3u8
 #EXTINF:-1 tvg-id="TRT2.tr" tvg-name="TRT 2" tvg-logo="https://i.imgur.com/iOCQdyD.png" group-title="TR-ULUSAL",TRT 2
-http://cdn.alenkara.workers.dev/ID=2005305132.m3u8
+https://tv-trt2.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TRT2.tr" tvg-name="TRT 2 (Yedek 1)" tvg-logo="https://i.imgur.com/iOCQdyD.png" group-title="TR-ULUSAL",TRT 2 (Yedek 1)
-http://176.65.153.35:6001/play/a028/index.m3u8
+http://cdn.alenkara.workers.dev/ID=2005305132.m3u8
 #EXTINF:-1 tvg-id="TRTTurk.tr" tvg-name="TRT Türk" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/TRT_T%C3%BCrk_logo.svg/960px-TRT_T%C3%BCrk_logo.svg.png" group-title="TR-ULUSAL",TRT Türk
 https://tv-trtturk.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TRTTurk.tr" tvg-name="TRT Türk (Yedek 1)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/TRT_T%C3%BCrk_logo.svg/960px-TRT_T%C3%BCrk_logo.svg.png" group-title="TR-ULUSAL",TRT Türk (Yedek 1)
@@ -458,7 +458,7 @@ https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e.m3u8?tv=1
 http://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e.m3u8
 #EXTINF:-1 tvg-id="BloombergHT.tr" tvg-name="Bloomberg HT" tvg-logo="https://i.imgur.com/bmkXfIE.png" group-title="TR-HABER",Bloomberg HT
 #EXTVLCOPT:http-referrer=https://www.bloomberght.com/
-https://ciner.daioncdn.net/bloomberght/bloomberght.m3u8?e=1649424566&st=4Y790MeXScF5LDOhVNykUQ&tv=1&app=201b9556-b11c-4d92-b264-f21fd24e9aaf&ce=3&ppid=b83daaa3a5131e8845c5527f2ae438d7&dfp_paln=AQzzBGQEe6dyBPfjroImDKj5bcF0KIDc4T8XHovo4v1dH2XXv5e32RvX7oFBUc_L77F6p8H_9y8Lh51WwJivrJog0XRGkj3pD6CkgfgCKmyQAhYENulOrm-oL1b7XmWv72VH4By7TKH8_qlH5wr7rGuX6Jz9pSNwrr9h9OGpi8LIJm8f6UHJsQ5FxmKUGnFvY0aMjvLn_7282AfqIB2nOyTetapZ_VoV1jBMtodH9hIsskmX0PhLpQeiqVAb48ylUntTBd44mD9z9YQiih4fDNhyl0lrI5CiA90l3VYFQuKqMzX9kHM23-1d5M-rRhwND8Ek5ZVFJf5kVQ5r8EzgdWOfQB8PdpJhrMgTLFHS2e4xMuME6Sv9YzSYzFbJGRMEYuTGlCo16wF7yqvLm6nH82hlizRI45RcyDjAgEdpmxOzWj38u_mX-98mj7YZ9A2q98KM9Kg4B_vpRcQNQiqDk5WpxOS4FTy3fMISEFFlE1peZzk-kDdyEq7XfRpgGpwzbPjh-52YmE4YkvoO0Ko88NE0WOjBI98ie9pa7zWVMhT6vKeT43CLK7OCsynLTVukHR2Rrvp2XHnkzjma_SsinKJvUxeqNPCcLlTMHSPCMF7CLz6WWsLkdnEIUvydRAb8WFSD9wMwmzBPo9rBcAMEoXnXOTjRG3TwWzwvh4R4s8gabaDvgkeUAWesX1LYPR8sD_Lq1WAsaHFrToz9WQ0_W8y1BaiDLSvofbrMFS95lkTcKgvyAF76Tsi3FPttIs1Fsd8sc0mXQvXeds_PndmTUzeNgc8wGFNn99eYgkWsPQ3IKXdiLy-K7oMD0oVs-7WCPr7asYCK0baAB9TfovmzLzSmm35dkfuJc1ZMV8FtGqV12BjJRFqcgwfFnQ1wRzTiJsYp-PILOzIYHFyROsbu-NTlBkwAlI3e80NRZlW8_LnyK5MsH_OQ4MrmqymBwbFB9we-TxAeukZHsHmLtSMqFy6v7NKgqVN-3V3LRWTWb2lT7Tnds-T1AbptaDxo-WP2ENLAsu8O2M2yBmrUN91MmlmUEeot9ZZVpS-_cihcDVa9Hdy3v7uFgnHmd8YKQXd4HcFtZYKIPMbIKnezwL4L-lT72xzefrkaW1gThBlfsjoYPHyQH1sOzoVWjFVLKMqnDvw3IAMajE-Bs8Pula9W0bD7g9s1wmDLNMVTRH6s5KBCdPMsgw..
+https://ciner.daioncdn.net/bloomberght/bloomberght.m3u8?e=1649424566&st=4Y790MeXScF5LDOhVNykUQ&tv=1&app=201b9556-b11c-4d92-b264-f21fd24e9aaf&ce=3&ppid=4c84d0dd68970c9e3f00149477bf4fcb&dfp_paln=AQzzBGQEZjsc1SuyrX0XxbEtWBru20V12Zn5Yye4OUSCwGsBOvwIajbCZrWBIWTkzakkp4eJSVCcxbLc6ZZMSmQQwTk7HxbhurA4MZnTYyOOrLp7iZKUSxQwj7JXJr6URWFqoKO3PEm8guexQ9njXuVTJuCpzWr-slnVVm799JNIU2aHmJCGMTaZPcaTu7sDjOx5FkU30kargHZGPx30R0C_2ebIyrluOWyMXoMnvt7LziL2Y8AEw1TaC8_MflWaRGQseFZ4x7P_ukgDYUsKbqdFKG1VrPaMas_PcRR-psKzaJgi2vTHzJwB_TC_gCgauHHi3Z0GLmDOX023oN9tf-Hi7mRPggDB_65BM7xH7-NDZwWYItadxFbcyQ8upQ-l6yho61EcyE0eCdgn0mMOBuCzKK_Bj0Vv_QMJWgb4-J-u-SSe1Zh1n1ut_Ug7NUdJ15RLsW5a66Dcirm0rjcCGk30Xx8SYGCFTfRL7aZhtsuJbgLaKwAPY-uOeXlg6nblDE32szc9j1kfEKSUkQLjP2XDjlL3JQ2tV8XudIjymfnwKj1oPVTzRjkpTy-NXj-5EBwPoKBevfpN5aUsl_-VJpcvFu8uXyho8lBocLY4zTkymaV3fqz1YjKkK3PMOHJhELgOKNCgGVSYNu1r31j3BTe5afSHxR5ZWMnH1qY4011HC2lsFDV17zhQjkq_3ove9-kVR01jGg-EcvCBQoYsLlGkqreFH1VJqGsn_6CFQfPguLLgga29H7aEnEa7lmqc_qbB5uI5xKyfaNpFL4cklR7n6wQwJUr6uH_zJiWVbqFqZghW_zlmvQKctWhPq3EJmjqiVVuCz7Mf_D5LbImCHEhjqHR1IFewQMMM61o8us8v94H_bKAaDv9aVTfe8x8fYj35qd9G6e62ZrWB2KxYyIh6Ysz2qA2P2wYkieKODcgVHWhXW5JXXyY8gVHPrtYtB8Q6-WryNQxPzbFwga2ekkt5tkivGKCAYUM5Ei3qAYUJBzxQFf9qSwcHf4DYwG4-k5mhS4fLyJg0WR0twhYuk97LlRlWoqhBSNCVHjxK_2zBSFOSP35sMTMkbi0VY2uZcIeqDi2Z8yS-q7wnfrSl4tosCjca2akg2Arw7nc8ROU_h0KLKvIIzZSJfd5uBNhDAHfrkrzvqvTqPCmkOTIAR5jQIhaQVpZjs-WMt7l4l-SwkL4xw9d-0Nhuo5r1fq1YIio.
 #EXTINF:-1 tvg-id="BloombergHT.tr" tvg-name="Bloomberg HT (Yedek 1)" tvg-logo="https://i.imgur.com/bmkXfIE.png" group-title="TR-HABER",Bloomberg HT (Yedek 1)
 https://tv.ensonhaber.com/bloomberght/bloomberght.m3u8
 #EXTINF:-1 tvg-id="Ekoturk.tr" tvg-name="Ekotürk" tvg-logo="https://www.dsmart.com.tr/epg/images/0x60/5ffc18c6cfef0b15933a8b65" group-title="TR-HABER",Ekotürk
