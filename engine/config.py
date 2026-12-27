@@ -228,6 +228,9 @@ CRED_PATH_SKIP  = {"hls", "live", "stream", "streams", "tv", "channel", "channel
 # (tv_models.dart → kTvBlockedHosts).
 BLOCKED_STREAM_HOSTS = (
     "iptvmate.net",   # 2026-12-04: spor/çocuk kanalı adları altında +18 reklam yayını
+    "vexiumis.top",   # 2026-12-27: OlDom/BaltTV listesinden gelen panel, borcu bitince "ödeme yap" uyarısı basıyor
+    "otttv.pw",       # 2026-12-27: aynı panel ailesi, aynı sorun
+    "rostelekom.xyz", # 2026-12-27: aynı panel ailesi, aynı sorun
 )
 
 # ================================================================= kalite kapısı
