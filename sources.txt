@@ -12,7 +12,6 @@
 # Buraya eklenen kaynaklar karantinaya alınmaz, her çalışmada taranır.
 # Kullanıcı adı/şifre içeren panel adresleri (get.php?username=..., /user/pass/123)
 # güvenlik nedeniyle herkese açık listeye ALINMAZ.
-https://79.76.50.223/get.php?username=iOS&password=SiNETECH&type=m3u_plus
 https://raw.githubusercontent.com/punistek/pars-web-config1/refs/heads/main/output/vavoo.m3u
 https://raw.githubusercontent.com/mehmetey03/METV/refs/heads/main/zeus.m3u
 https://raw.githubusercontent.com/mehmetey03/METV/refs/heads/main/ulusal.m3u
