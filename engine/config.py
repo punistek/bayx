@@ -233,6 +233,7 @@ BLOCKED_STREAM_HOSTS = (
     "rostelekom.xyz",   # 2026-12-27: aynı panel ailesi, aynı sorun
     "89.187.191.41",    # 2026-12-30: A2 (Yedek 1), aynı panel ailesi (bkz. SUSPECT_SERVER_HEADERS), Rusça "ödeme yapın" uyarısı
     "rossteleccom.net", # 2026-12-30: ATV kanalında görülen, rostelekom.xyz ile aynı Rusça "ödeme yapın" panel ailesi; Server başlığı vermiyor, SUSPECT_SERVER_HEADERS'a yakalanmıyor
+    "ottrast.com",      # 2026-12-30: TRT 1/ATV/360/Kanal D vb. 64 kanalın asıl kaynağıydı; iki ayrı panel hesabı da (Q5MK5AD8A8ZBUA, 3FZR3L5RF7YZ4V) artık segment içinde aynı Rusça "ödeme yapın" ekranını veriyor — domain tamamen ölmüş
 )
 
 # Yukarıdaki host listesi reaktif: her yeni panel alan adı/IP'si tek tek elle eklenmek zorunda.
