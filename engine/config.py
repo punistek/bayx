@@ -227,10 +227,19 @@ CRED_PATH_SKIP  = {"hls", "live", "stream", "streams", "tv", "channel", "channel
 # dahil). Bu sunuculardaki hiçbir adres listeye alınmaz. Uygulamada da aynı liste var
 # (tv_models.dart → kTvBlockedHosts).
 BLOCKED_STREAM_HOSTS = (
-    "iptvmate.net",   # 2026-12-04: spor/çocuk kanalı adları altında +18 reklam yayını
-    "vexiumis.top",   # 2026-12-27: OlDom/BaltTV listesinden gelen panel, borcu bitince "ödeme yap" uyarısı basıyor
-    "otttv.pw",       # 2026-12-27: aynı panel ailesi, aynı sorun
-    "rostelekom.xyz", # 2026-12-27: aynı panel ailesi, aynı sorun
+    "iptvmate.net",     # 2026-12-04: spor/çocuk kanalı adları altında +18 reklam yayını
+    "vexiumis.top",     # 2026-12-27: OlDom/BaltTV listesinden gelen panel, borcu bitince "ödeme yap" uyarısı basıyor
+    "otttv.pw",         # 2026-12-27: aynı panel ailesi, aynı sorun
+    "rostelekom.xyz",   # 2026-12-27: aynı panel ailesi, aynı sorun
+    "89.187.191.41",    # 2026-12-30: A2 (Yedek 1), aynı panel ailesi (bkz. SUSPECT_SERVER_HEADERS), Rusça "ödeme yapın" uyarısı
+)
+
+# Yukarıdaki host listesi reaktif: her yeni panel alan adı/IP'si tek tek elle eklenmek zorunda.
+# Bu panel ailesinin paylaştığı tek sabit iz, HTTP yanıtındaki "Server" başlığıdır (ör. "Streamer 26.10").
+# Resmî yayıncıların CDN'leri (ercdn.net, trt.com.tr, Cloudflare, Google…) bu başlığı vermez; bu yüzden
+# eşleşen her adres, alan adı/IP'si daha önce hiç görülmemiş olsa bile otomatik elenir (liveness.py).
+SUSPECT_SERVER_HEADERS = (
+    "streamer",   # 2026-12-30: iptvmate.net/vexiumis.top/otttv.pw/rostelekom.xyz/89.187.191.41 ailesinin imzası
 )
 
 # ================================================================= kalite kapısı

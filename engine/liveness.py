@@ -84,7 +84,7 @@ class _Fail(Exception):
 
 # ======================================================================== HTTP
 def _get(url, headers, max_bytes, timeout, insecure=False, rng=None):
-    """(status, content_type, body_bytes, final_url, elapsed_ms)."""
+    """(status, content_type, body_bytes, final_url, elapsed_ms, server_header)."""
     sess = PLAYER_INSECURE if insecure else PLAYER
     h = dict(headers or {})
     if rng:
@@ -99,7 +99,8 @@ def _get(url, headers, max_bytes, timeout, insecure=False, rng=None):
             if len(buf) >= max_bytes or time.monotonic() > deadline:
                 break
         ms = int((time.monotonic() - t0) * 1000)
-        return r.status_code, r.headers.get("Content-Type", "").lower(), bytes(buf), r.url, ms
+        return (r.status_code, r.headers.get("Content-Type", "").lower(), bytes(buf), r.url, ms,
+                r.headers.get("Server", "").lower())
 
 
 def _text(b):
@@ -283,13 +284,15 @@ def _probe_once(url, headers, insecure):
     p = Probe(url=url, _headers=dict(headers or {}))
     t = C.TEST_TIMEOUT
     t_start = time.monotonic()
-    code, ct, body, final, ms = _get(url, headers, C.MANIFEST_MAX_BYTES, t, insecure)
+    code, ct, body, final, ms, server = _get(url, headers, C.MANIFEST_MAX_BYTES, t, insecure)
     p.http, p.latency_ms = code, ms
     p.startup_ms = ms
     if code in BLOCK_CODES:
         raise _Fail("blocked", f"http {code}", code)
     if code not in (200, 206):
         raise _Fail("dead", f"http {code}", code)
+    if server and any(s in server for s in C.SUSPECT_SERVER_HEADERS):
+        raise _Fail("dead", f"suspect panel server header: {server}")
     head = _text(body[:2048]).lstrip("﻿ \r\n\t")
     up = head[:200].upper()
 
@@ -307,7 +310,7 @@ def _probe_once(url, headers, insecure):
             last_err = None
             for v in ordered[:2]:                     # en iyi varyant olmazsa bir alt kalite
                 try:
-                    c2, _, b2, f2, _ = _get(v["url"], headers, C.MANIFEST_MAX_BYTES, t, insecure)
+                    c2, _, b2, f2, _, _ = _get(v["url"], headers, C.MANIFEST_MAX_BYTES, t, insecure)
                 except requests.RequestException as e:
                     last_err = _Fail("dead", f"variant: {type(e).__name__}")
                     continue
@@ -327,8 +330,8 @@ def _probe_once(url, headers, insecure):
             # bazı sunucular master içinde tekrar master döndürür
             nested = parse_master(media_text, media_url)
             if nested:
-                c3, _, b3, f3, _ = _get(_pick_variant(nested)[0]["url"], headers,
-                                        C.MANIFEST_MAX_BYTES, t, insecure)
+                c3, _, b3, f3, _, _ = _get(_pick_variant(nested)[0]["url"], headers,
+                                           C.MANIFEST_MAX_BYTES, t, insecure)
                 if c3 in (200, 206):
                     media_url, m = f3, parse_media(_text(b3), f3)
             if not m["segs"]:
@@ -343,8 +346,8 @@ def _probe_once(url, headers, insecure):
             raise _Fail("dead", "radio (audio only)")
         # canlı uca yakın segment (son segment henüz yazılıyor olabilir → sondan 2.)
         seg = m["segs"][-2] if len(m["segs"]) >= 2 else m["segs"][-1]
-        c4, ct4, b4, _, _ = _get(seg, headers, C.SEGMENT_READ_BYTES, t, insecure,
-                                 rng=C.SEGMENT_READ_BYTES)
+        c4, ct4, b4, _, _, _ = _get(seg, headers, C.SEGMENT_READ_BYTES, t, insecure,
+                                    rng=C.SEGMENT_READ_BYTES)
         if c4 in BLOCK_CODES:
             raise _Fail("blocked", f"segment http {c4}", c4)
         if c4 not in (200, 206):
@@ -440,8 +443,8 @@ def recheck(p):
     if rest > 0:
         time.sleep(rest)
     try:
-        code, _, body, final, _ = _get(p._media_url, p._headers, C.MANIFEST_MAX_BYTES,
-                                       C.TEST_TIMEOUT, p.tls_insecure)
+        code, _, body, final, _, _ = _get(p._media_url, p._headers, C.MANIFEST_MAX_BYTES,
+                                          C.TEST_TIMEOUT, p.tls_insecure)
     except Exception:
         p.status, p.reason, p.progress = "unstable", "recheck failed", None
         return p
