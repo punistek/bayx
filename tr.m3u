@@ -18,8 +18,6 @@ http://01d742e3.ottrast.com/iptv/Q5MK5AD8A8ZBUA/2261/index.m3u8
 http://01d742e3.ottrast.com/iptv/Q5MK5AD8A8ZBUA/2296/index.m3u8
 #EXTINF:-1 tvg-id="A2TV.tr" tvg-name="A2" tvg-logo="https://iatv.tmgrup.com.tr/site/v2/a2tv/i/a2tv-logo.png" group-title="TR-ULUSAL",A2
 http://01d742e3.ottrast.com/iptv/Q5MK5AD8A8ZBUA/2260/index.m3u8
-#EXTINF:-1 tvg-id="A2TV.tr" tvg-name="A2 (Yedek 1)" tvg-logo="https://iatv.tmgrup.com.tr/site/v2/a2tv/i/a2tv-logo.png" group-title="TR-ULUSAL",A2 (Yedek 1)
-http://a3fc2fc5.rossteleccom.net/iptv/8T2MH6W8ZDP8PZXZ4RMX7P6Q/2260/index.m3u8
 #EXTINF:-1 tvg-id="KanalD.tr" tvg-name="Kanal D" tvg-logo="https://i.imgur.com/9o1atM6.png" group-title="TR-ULUSAL",Kanal D
 http://01d742e3.ottrast.com/iptv/Q5MK5AD8A8ZBUA/2326/index.m3u8
 #EXTINF:-1 tvg-id="KanalD.tr" tvg-name="Kanal D (Yedek 1)" tvg-logo="https://i.imgur.com/9o1atM6.png" group-title="TR-ULUSAL",Kanal D (Yedek 1)
@@ -724,8 +722,6 @@ https://amg01753-narrativeentert-tinypop-samsunguk-hvvb7.amagi.tv/playlist/amg01
 https://playlist.fasttvcdn.com/pl/rfrk9821hdy9dayo8wfyha/cizgi-film-tv/playlist/0.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="178 CARTON NETWORK" tvg-logo="https://resmim.net/cdn/2026/07/30/Eg5hTM.png" group-title="TR-ÇOCUK",178 CARTON NETWORK
 http://sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw/iptv/DEZWG4KWUAEXFK/6846/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="CARTOON NETWORK TÜRKÇE" tvg-logo="https://kedysmt.github.io/files/logos/cocuk/cartoonnetwork.png" group-title="TR-ÇOCUK",CARTOON NETWORK TÜRKÇE
-http://cb286df8.rossteleccom.net/iptv/ZCWPCL9K3LR827/6846/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="ÇİZGİ48 TV" tvg-logo="https://i.hizliresim.com/nt1zogtq.png" group-title="TR-ÇOCUK",ÇİZGİ48 TV
 https://ip44.radyotelekomtv.com:3810/live/cizgitvlive.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="SAT7 KİDS" tvg-logo="https://i.postimg.cc/bNfW9g8H/38736982-ico.png" group-title="TR-ÇOCUK",SAT7 KİDS
@@ -957,8 +953,6 @@ https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/u_stream_5c9e2aa
 #EXTVLCOPT:http-user-agent=okhttp/4.12.0
 #EXTVLCOPT:http-referrer=https://twitter.com
 https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/broadcast_5c9e17cd59e8b.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="47" tvg-name="NR1 TURK (Yedek 1)" tvg-logo="https://m.prectv49.sbs/uploads/cache/channel_thumb/uploads/jpg/6a1816b24244ae99036e04ea13af3663.jpg" group-title="TR-MÜZİK",NR1 TURK (Yedek 1)
-http://a3fc2fc5.rossteleccom.net/iptv/8T2MH6W8ZDP8PZXZ4RMX7P6Q/2267/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="NR1 TV" tvg-logo="" group-title="TR-MÜZİK",NR1 TV
 https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/broadcast_5c9e17cd59e8b.smil/chunklist.m3u8
 #EXTINF:-1 tvg-id="Number1Ask.tr@SD" tvg-name="NUMBER 1 ASK" tvg-logo="https://i.imgur.com/slwbux7.png" group-title="TR-MÜZİK",NUMBER 1 ASK

@@ -29,7 +29,7 @@ from urllib.parse import urljoin
 
 import requests
 
-from . import config as C
+from . import clean, config as C
 from .fetch import PLAYER, PLAYER_INSECURE
 
 ERROR_WORDS = ("expired", "invalid", "unauthorized", "bad token", "denied",
@@ -281,6 +281,8 @@ def _pick_variant(variants):
 
 # ================================================================ kademe 1
 def _probe_once(url, headers, insecure):
+    if clean.blocked_host(url):
+        raise _Fail("dead", "blocked stream host")
     p = Probe(url=url, _headers=dict(headers or {}))
     t = C.TEST_TIMEOUT
     t_start = time.monotonic()

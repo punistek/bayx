@@ -232,6 +232,7 @@ BLOCKED_STREAM_HOSTS = (
     "otttv.pw",         # 2026-12-27: aynı panel ailesi, aynı sorun
     "rostelekom.xyz",   # 2026-12-27: aynı panel ailesi, aynı sorun
     "89.187.191.41",    # 2026-12-30: A2 (Yedek 1), aynı panel ailesi (bkz. SUSPECT_SERVER_HEADERS), Rusça "ödeme yapın" uyarısı
+    "rossteleccom.net", # 2026-12-30: ATV kanalında görülen, rostelekom.xyz ile aynı Rusça "ödeme yapın" panel ailesi; Server başlığı vermiyor, SUSPECT_SERVER_HEADERS'a yakalanmıyor
 )
 
 # Yukarıdaki host listesi reaktif: her yeni panel alan adı/IP'si tek tek elle eklenmek zorunda.
