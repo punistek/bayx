@@ -1,6 +1,6 @@
 # PuuStream IPTV Motoru — Güncelleme Raporu
 
-**Tarih:** 31-12-2026 09:23 (TSİ) · **Test bölgesi:** github · **Süre:** 12 dk 29 sn
+**Tarih:** 31-12-2026 17:39 (TSİ) · **Test bölgesi:** github · **Süre:** 13 dk 49 sn
 
 ✅ **Yayınlandı.** Koruma: kontroller geçti
 
@@ -8,19 +8,19 @@
 
 | | |
 |---|---|
-| Sağlam kanal (en az 1 çalışan kaynak) | **701** |
-| Yedek kaynağı olan kanal (≥2 sağlam) | 321 |
-| tr.m3u otomatik bölüm kaydı | 1033 |
-| Test edilen adres | 2938 (derin/FFprobe: 500) |
-| Sonuç | ✅ 2440 sağlam · ⚠️ 59 kararsız · 🚫 172 engelli · ❌ 267 ölü |
-| Karantinada (bu tur atlandı) | 3820 |
-| Kaynak listesi | 506/556 indirildi |
+| Sağlam kanal (en az 1 çalışan kaynak) | **730** |
+| Yedek kaynağı olan kanal (≥2 sağlam) | 334 |
+| tr.m3u otomatik bölüm kaydı | 1075 |
+| Test edilen adres | 3560 (derin/FFprobe: 500) |
+| Sonuç | ✅ 2447 sağlam · ⚠️ 76 kararsız · 🚫 308 engelli · ❌ 729 ölü |
+| Karantinada (bu tur atlandı) | 6837 |
+| Kaynak listesi | 817/866 indirildi |
 | Site çözücüleri (7 spor kaynağı) | 63 aday (sağlık testine tabi) |
-| Aday (hafızadan geri çağrılan) | 6702 (915) |
-| Resmî site çözücüleri · JSON veritabanı · kardeş sunucu | 31 · 162 · 153 aday |
-| Türk listesi sayılan kaynak | 339 |
+| Aday (hafızadan geri çağrılan) | 10341 (720) |
+| Resmî site çözücüleri · JSON veritabanı · kardeş sunucu | 31 · 162 · 152 aday |
+| Türk listesi sayılan kaynak | 352 |
 | Yabancı olduğu için indirilmeyen dosya | 1234 |
-| Elenen | credential: 10973, paid: 4646, banned: 78570, foreign: 46676 |
+| Elenen | credential: 56325, paid: 6472, banned: 102822, foreign: 83257 |
 
 ## Zırhlı kanallar
 
@@ -46,7 +46,7 @@
 
 ## Resmî kaynaklar
 
-Kanalların kendi sitelerinden: **19** kanal sağlam · **9** sorunlu (toplam 32 tanım, official_sources.json). Nasıl: sayfa = sayfa kodundan · tarayıcı = sayfa gerçek tarayıcıda açılıp yakalandı · sabit = kanalın kendi sunucusundaki sabit adres · hafıza = son sağlam adres.
+Kanalların kendi sitelerinden: **19** kanal sağlam · **6** sorunlu (toplam 32 tanım, official_sources.json). Nasıl: sayfa = sayfa kodundan · tarayıcı = sayfa gerçek tarayıcıda açılıp yakalandı · sabit = kanalın kendi sunucusundaki sabit adres · hafıza = son sağlam adres.
 
 <details><summary>Kanal kanal</summary>
 
@@ -65,19 +65,19 @@ Kanalların kendi sitelerinden: **19** kanal sağlam · **9** sorunlu (toplam 32
 | Show TV | sayfa | ✅ 1/1 adres sağlam |
 | Star TV | sayfa | ✅ 2/2 adres sağlam |
 | TGRT Haber | sayfa | ✅ 1/1 adres sağlam |
-| TRT 1 | sabit | ✅ 1/2 adres sağlam |
+| TRT 1 | sabit | ✅ 2/2 adres sağlam |
 | TRT 2 | sabit | ✅ 1/1 adres sağlam |
 | TRT 3 | sabit | ⏳ test edilmedi (süre doldu, karantinada ya da adres ön elemede düştü) |
 | TRT Arabi | sabit | ✅ 1/1 adres sağlam |
 | TRT Avaz | sabit | ✅ 1/1 adres sağlam |
-| TRT Belgesel | sabit | ❌ adres bulundu ama yayın açılmadı (http 403) |
+| TRT Belgesel | sabit | ⏳ test edilmedi (süre doldu, karantinada ya da adres ön elemede düştü) |
 | TRT Diyanet Çocuk | sabit | ✅ 1/1 adres sağlam |
 | TRT Genç | sabit | ✅ 1/1 adres sağlam |
 | TRT Haber | sabit | ✅ 1/1 adres sağlam |
 | TRT Kurdî | sabit | ✅ 1/1 adres sağlam |
 | TRT Müzik | sabit | ✅ 1/1 adres sağlam |
-| TRT Spor | sabit | ❌ adres bulundu ama yayın açılmadı (http 403) |
-| TRT Spor Yıldız | sabit | ❌ adres bulundu ama yayın açılmadı (http 403) |
+| TRT Spor | sabit | ⏳ test edilmedi (süre doldu, karantinada ya da adres ön elemede düştü) |
+| TRT Spor Yıldız | sabit | ⏳ test edilmedi (süre doldu, karantinada ya da adres ön elemede düştü) |
 | TRT Türk | sabit | ✅ 1/1 adres sağlam |
 | TRT World | sabit | ✅ 1/1 adres sağlam |
 | TRT Çocuk | sabit | ❌ adres bulundu ama yayın açılmadı (http 403) |
@@ -89,15 +89,15 @@ Kanalların kendi sitelerinden: **19** kanal sağlam · **9** sorunlu (toplam 32
 
 ## Gruplara göre sağlam kanallar
 
-- **TR-DİĞER:** 203
-- **TR-YEREL:** 136
-- **TR-MÜZİK:** 79
-- **TR-HABER:** 77
-- **TR-ULUSAL:** 63
-- **TR-BELGESEL:** 40
-- **TR-SPOR:** 39
-- **TR-ÇOCUK:** 31
-- **TR-DİNİ:** 18
+- **TR-DİĞER:** 213
+- **TR-YEREL:** 135
+- **TR-MÜZİK:** 85
+- **TR-HABER:** 78
+- **TR-ULUSAL:** 67
+- **TR-SPOR:** 42
+- **TR-BELGESEL:** 41
+- **TR-ÇOCUK:** 33
+- **TR-DİNİ:** 21
 - **TR-SİNEMA:** 9
 - **TR-DİZİ:** 6
 
@@ -105,58 +105,58 @@ Kanalların kendi sitelerinden: **19** kanal sağlam · **9** sorunlu (toplam 32
 
 | Kanal | Puan | Sağlam kaynak | Çözünürlük | Açılış |
 |---|---|---|---|---|
-| TRT 1 | 100 | 6 | 1080p | 350 ms |
-| Kanal D | 100 | 6 | 1080p | 298 ms |
-| Show TV | 100 | 6 | 1080p | 153 ms |
-| Show Türk | 100 | 5 | 1080p | 450 ms |
-| Kanal 7 Avrupa | 100 | 6 | 1080p | 221 ms |
-| 360 | 100 | 6 | 1080p | 349 ms |
-| TV5 | 100 | 1 | 1080p | 867 ms |
-| GZT TV | 100 | 2 | 1080p | 417 ms |
-| Akit TV | 100 | 1 | 1080p | 162 ms |
-| Bi Kanal | 100 | 4 | 1080p | 643 ms |
-| TGRT EU | 100 | 6 | 1080p | 199 ms |
-| ATV Avrupa | 100 | 3 | 1080p | 318 ms |
-| Ton TV | 100 | 6 | 1080p | 404 ms |
-| ATV ALANYA | 100 | 4 | 1080p | 477 ms |
-| TRT ARABIA | 100 | 1 | 1080p | 330 ms |
-| TV8 Int | 100 | 1 | 1080p | 313 ms |
-| TÜRKMENELI TV | 100 | 1 | 1080p | 351 ms |
-| HT Spor | 100 | 6 | 1080p | 169 ms |
-| TJK TV | 100 | 1 | 1080p | 451 ms |
-| Trace Sport Stars | 100 | 6 | 1080p | 438 ms |
+| Kanal D | 100 | 6 | 1080p | 137 ms |
+| Show TV | 100 | 6 | 1080p | 116 ms |
+| Show Türk | 100 | 5 | 1080p | 427 ms |
+| Kanal 7 Avrupa | 100 | 6 | 1080p | 213 ms |
+| Teve2 | 100 | 6 | 1080p | 121 ms |
+| 360 | 100 | 6 | 1080p | 242 ms |
+| TV5 | 100 | 1 | 1080p | 639 ms |
+| GZT TV | 100 | 2 | 1080p | 299 ms |
+| Akit TV | 100 | 3 | 1080p | 138 ms |
+| TYT Türk | 100 | 2 | 1080p | 605 ms |
+| TGRT EU | 100 | 6 | 1080p | 153 ms |
+| ATV Avrupa | 100 | 3 | 1080p | 128 ms |
+| Ton TV | 100 | 6 | 1080p | 280 ms |
+| ATV ALANYA | 100 | 4 | 1080p | 340 ms |
+| TRT ARABIA | 100 | 1 | 1080p | 757 ms |
+| TV8 Int | 100 | 1 | 1080p | 507 ms |
+| TRT Kurdî | 100 | 6 | 1080p | 121 ms |
+| TÜRKMENELI TV | 100 | 1 | 1080p | 324 ms |
+| VT KISUM TRT | 100 | 1 | 1080p | 670 ms |
+| HT Spor | 100 | 6 | 1080p | 115 ms |
 
 ## En verimli kaynaklar
 
-- 181 sağlam · `https://raw.githubusercontent.com/YosemiteSam6/turkiye-iptv-m3u-m3u8/main/kanallar.m3u`
-- 120 sağlam · `official:https://www.bloomberght.com/tv`
-- 117 sağlam · `https://raw.githubusercontent.com/buharkentli009/turkije-iptv/main/Turkey-gecategoriseerd.m3u`
-- 98 sağlam · `https://raw.githubusercontent.com/LaurenceBarness/turkce-iptv-listesi-2/main/242319.m3u`
+- 257 sağlam · `https://raw.githubusercontent.com/YosemiteSam6/turkiye-iptv-m3u-m3u8/main/kanallar.m3u`
+- 122 sağlam · `official:https://www.bloomberght.com/tv`
+- 109 sağlam · `https://gist.githubusercontent.com/mmmvural-ship-it/74d2288a312ebc4f230a58246368d4c7/raw/channels.json`
+- 97 sağlam · `https://raw.githubusercontent.com/LaurenceBarness/turkce-iptv-listesi-2/main/242319.m3u`
+- 89 sağlam · `https://raw.githubusercontent.com/mehmetey03/METV/refs/heads/main/ulusal2.m3u`
 - 87 sağlam · `https://raw.githubusercontent.com/mehmetey03/METV/refs/heads/main/ulusal3.m3u`
-- 86 sağlam · `https://raw.githubusercontent.com/mehmetey03/METV/refs/heads/main/ulusal2.m3u`
-- 75 sağlam · `https://raw.githubusercontent.com/woodyytalo/playlist.canais.turcos/github/workflows/atualizar-logos.yml/historico-links/antes-de-alteracoes/2026-11-14_20-55-41_UTC/Backup.m3u8`
-- 67 sağlam · `https://raw.githubusercontent.com/woodyytalo/playlist.canais.turcos/github/workflows/atualizar-logos.yml/Backup%203.m3u`
+- 66 sağlam · `https://raw.githubusercontent.com/woodyytalo/playlist.canais.turcos/github/workflows/atualizar-logos.yml/Backup%203.m3u`
 - 65 sağlam · `https://raw.githubusercontent.com/lee-kimyuang/TBRT_TV/HEAD/Azerbaycan%20Full.m3u8`
 - 62 sağlam · `https://raw.githubusercontent.com/raalbatros/iptv/HEAD/176.m3u`
-- 59 sağlam · `https://gist.githubusercontent.com/mmmvural-ship-it/74d2288a312ebc4f230a58246368d4c7/raw/channels.json`
-- 58 sağlam · `https://raw.githubusercontent.com/woodyytalo/playlist.canais.turcos/github/workflows/atualizar-logos.yml/Backup%201.m3u`
-- 54 sağlam · `https://raw.githubusercontent.com/kodlama155-ctrl/tv/main/discovered.m3u`
 - 52 sağlam · `https://raw.githubusercontent.com/OlDom/BaltTV/main/LV%2B%2B.m3u`
-- 49 sağlam · `https://raw.githubusercontent.com/kodlama155-ctrl/tv/main/turkuvaz_discovered.m3u`
+- 50 sağlam · `https://raw.githubusercontent.com/kodlama155-ctrl/tv/main/turkuvaz_discovered.m3u`
+- 50 sağlam · `https://raw.githubusercontent.com/buharkentli009/turkije-iptv/main/Turkey-gecategoriseerd.m3u`
+- 49 sağlam · `https://raw.githubusercontent.com/woodyytalo/playlist.canais.turcos/github/workflows/atualizar-logos.yml/Backup%201.m3u`
+- 48 sağlam · `https://raw.githubusercontent.com/woodyytalo/playlist.canais.turcos/github/workflows/atualizar-logos.yml/Backup.m3u`
+- 44 sağlam · `https://raw.githubusercontent.com/kodlama155-ctrl/tv/main/discovered.m3u`
 
 ## Ölü/engelli nedenleri
 
-- http 403: 96
-- suspect panel server header: 72
-- variant http 403: 60
-- connect: 53
-- http 404: 50
-- timeout: 45
-- ffprobe: 16
-- http 429: 16
-- segment http 403: 13
-- http 410: 4
-- http 502: 4
-- variant: 3
+- radio: 436
+- http 403: 235
+- variant http 403: 71
+- suspect panel server header: 71
+- timeout: 59
+- connect: 42
+- http 404: 33
+- not media: 24
+- http 429: 10
+- http 504: 9
+- segment not media: 8
+- ffprobe: 7
 
 _iptv-org ile zenginleştirilen kanal: 186_
